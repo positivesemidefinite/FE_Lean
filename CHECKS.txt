@@ -1,0 +1,617 @@
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Incremental compilation followed by independent kernel replay.
+Collected 41687 declarations from 1358 modules
+Kernel accepted ThreeXors.Paper.general_construction
+Kernel accepted CompactFE.Dynamic.Construction.reduction
+Kernel accepted CompactFE.Dynamic.Construction.correct_families
+Kernel accepted CompactFE.Binary.list_from_lwe
+Kernel accepted CompactFE.Hint.hint_from_lwe
+Kernel accepted CompactFE.Weak.shallow_from_lwe
+Kernel accepted CompactFE.Arrays.enough
+Kernel accepted Pke.NormalForm.Retire.lift_referee
+Kernel accepted CompactFE.Modular.identity
+Kernel accepted CompactFE.Arrays.from_arithmetic
+Kernel accepted CompactFE.Arrays.at_both
+Kernel accepted CompactFE.Arrays.small_programs
+Kernel accepted CompactFE.Dynamic.Construction.scheduled
+Kernel accepted CompactFE.Dynamic.Extension.sufficient
+Kernel accepted CompactFE.Dynamic.Construction.circuit_reduction
+Kernel accepted CompactFE.Interval.raw_cost
+Kernel accepted CompactFE.Dynamic.Draw.indexed_secure
+Kernel accepted CompactFE.Topology.compile
+Kernel accepted CompactFE.Dynamic.Construction.instantiate
+Kernel accepted CompactFE.Dynamic.Construction.built_secure
+Kernel accepted CompactFE.Dynamic.Construction.unbounded
+Kernel accepted CompactFE.Dynamic.Construction.narrow
+Kernel accepted CompactFE.Dynamic.Construction.security_from_costs
+Kernel accepted CompactFE.Dynamic.Construction.families
+Kernel accepted CompactFE.Dynamic.Construction.linked
+Kernel accepted CompactFE.Approx.pi_bounds
+Kernel accepted CompactFE.Approx.weight_bounds
+Kernel accepted CompactFE.Approx.fibre_bounds
+Kernel accepted CompactFE.Approx.quota_bound
+Kernel accepted CompactFE.Approx.table_bound
+Kernel accepted CompactFE.Approx.table_time
+Kernel accepted CompactFE.Machine.parameters
+Kernel accepted CompactFE.Machine.weights_time
+Kernel accepted CompactFE.Machine.sampler_uniform
+Kernel accepted CompactFE.Machine.raw_time
+Kernel accepted CompactFE.Machine.tag_time
+Kernel accepted CompactFE.Stretch.wires_uniform
+Kernel accepted CompactFE.Stretch.start_uniform
+Kernel accepted CompactFE.Machine.produce_time
+Kernel accepted CompactFE.Machine.path_time
+Kernel accepted CompactFE.Machine.mask_time
+Kernel accepted CompactFE.Machine.tape_time
+Kernel accepted CompactFE.Machine.pads_time
+Kernel accepted CompactFE.Parser.candidate_enc
+Kernel accepted CompactFE.Parser.read_request
+Kernel accepted CompactFE.Parser.request_uniform
+Kernel accepted CompactFE.Parser.eval_uniform
+Kernel accepted CompactFE.Machine.Sample.bind
+Kernel accepted CompactFE.Machine.random_circuits
+Kernel accepted CompactFE.Machine.samplable_tests
+Kernel accepted CompactFE.Machine.sample_ticks
+Kernel accepted CompactFE.PairMachine.score_eq
+Kernel accepted CompactFE.PairMachine.step_advice
+Kernel accepted CompactFE.PairMachine.fibre_tests
+Kernel accepted CompactFE.MonitorMachine.monitor_eq
+Kernel accepted CompactFE.MonitorMachine.transition_tests
+Kernel accepted CompactFE.MonitorMachine.monitor_tests
+Kernel accepted CompactFE.Dynamic.Construction.tag_uniform
+Kernel accepted CompactFE.Dynamic.Construction.setup_uniform
+Kernel accepted CompactFE.Dynamic.Construction.issue_uniform
+Kernel accepted CompactFE.Dynamic.Construction.encrypt_uniform
+Kernel accepted CompactFE.Dynamic.Construction.decrypt_uniform
+Kernel accepted CompactFE.Dynamic.Construction.program_machines
+Kernel accepted CompactFE.Dynamic.Construction.program_families
+Kernel accepted CompactFE.Dynamic.Construction.reader_width_time
+Kernel accepted CompactFE.Dynamic.Construction.beforeLaw_eq
+Kernel accepted CompactFE.Dynamic.Construction.tag_eventually
+Kernel accepted CompactFE.Dynamic.Construction.send_eventually
+Kernel accepted CompactFE.Dynamic.Construction.read_budget
+Kernel accepted CompactFE.Dynamic.Construction.read_fits
+Kernel accepted CompactFE.Dynamic.Construction.controller_of_printers
+Kernel accepted CompactFE.Dynamic.Construction.checked_family
+Kernel accepted CompactFE.Dynamic.Construction.reduced_families
+Kernel accepted CompactFE.GC.explicit_correct
+Kernel accepted CompactFE.Dynamic.load_store
+Kernel accepted CompactFE.Dynamic.store_time
+Kernel accepted CompactFE.Dynamic.load_time
+Kernel accepted CompactFE.GC.net_time
+Kernel accepted CompactFE.GC.decode_time
+Kernel accepted CompactFE.AnyInput.network_time
+Kernel accepted CompactFE.Machine.readSheet_time
+Kernel accepted CompactFE.GC.table_time
+Kernel accepted CompactFE.GC.encode_time
+Kernel accepted CompactFE.Machine.encode_sheet
+Kernel accepted CompactFE.Machine.encode_string
+Kernel accepted CompactFE.Machine.cut_time
+Kernel accepted CompactFE.Machine.punctured_time
+Kernel accepted CompactFE.Machine.wrap_time
+Kernel accepted CompactFE.Dynamic.Construction.decoder_uniform
+Kernel accepted CompactFE.Dynamic.Construction.garble_time
+Kernel accepted CompactFE.Dynamic.Construction.missing_time
+Kernel accepted CompactFE.Dynamic.Construction.after_time
+Kernel accepted CompactFE.Dynamic.Construction.replaced_time
+Kernel accepted CompactFE.Dynamic.Construction.new_reply_time
+Kernel accepted CompactFE.Dynamic.Construction.shared_eventually
+Kernel accepted CompactFE.Dynamic.Construction.tape_budget
+Kernel accepted CompactFE.Dynamic.Construction.tape_fits
+Kernel accepted CompactFE.Dynamic.Construction.tables_time
+Kernel accepted CompactFE.Dynamic.Construction.post_time
+Kernel accepted CompactFE.Dynamic.Construction.visible_time
+Kernel accepted CompactFE.Dynamic.Construction.release_time
+Kernel accepted CompactFE.Dynamic.Construction.mask_test
+Kernel accepted CompactFE.Dynamic.Construction.literal_budget
+Kernel accepted CompactFE.Dynamic.Construction.table_fits
+Kernel accepted CompactFE.Dynamic.Construction.further_of_printing
+Kernel accepted CompactFE.Dynamic.Construction.all_controllers
+Kernel accepted CompactFE.Dynamic.Construction.printing_secure
+Kernel accepted CompactFE.Dynamic.Construction.algorithms_suffice
+Kernel accepted CompactFE.Dynamic.Construction.algorithm_families
+Kernel accepted CompactFE.Machine.write_time
+Kernel accepted CompactFE.Machine.read_time
+Kernel accepted CompactFE.Machine.Sample.pi
+Kernel accepted CompactFE.Machine.Sample.branch
+Kernel accepted CompactFE.Machine.indexed_time
+Kernel accepted CompactFE.Machine.indexed_decode
+Kernel accepted CompactFE.Machine.publish_time
+Kernel accepted CompactFE.Machine.job_issue
+Kernel accepted CompactFE.Machine.job_eval
+Kernel accepted CompactFE.Machine.layout_real
+Kernel accepted CompactFE.Machine.layout_issue
+Kernel accepted CompactFE.Machine.layout_eval
+Kernel accepted CompactFE.Machine.parameter_time
+Kernel accepted CompactFE.Machine.publication_time
+Kernel accepted CompactFE.Dynamic.extend_description
+Kernel accepted CompactFE.Dynamic.Extension.issue_time
+Kernel accepted CompactFE.Dynamic.Extension.eval_time
+Kernel accepted CompactFE.Dynamic.Extension.shape_time
+Kernel accepted CompactFE.Dynamic.Method.issue_time
+Kernel accepted CompactFE.Dynamic.Method.width_time
+Kernel accepted CompactFE.Dynamic.Method.eval_time
+Kernel accepted CompactFE.Dynamic.Construction.source_printing
+Kernel accepted CompactFE.Dynamic.Construction.source_algorithms
+Kernel accepted CompactFE.Dynamic.Construction.satisfies_of_compiler
+Kernel accepted CompactFE.Dynamic.Construction.theorem41_of_compiler
+Kernel accepted CompactFE.Topology.uniform_topology
+Kernel accepted CompactFE.Topology.filled_topology
+Kernel accepted CompactFE.Small.padded_run
+Kernel accepted CompactFE.Small.padded_time
+Kernel accepted CompactFE.Small.uniform_description
+Kernel accepted CompactFE.Dynamic.direct_description
+Kernel accepted CompactFE.Dynamic.direct_parameters
+Kernel accepted CompactFE.Dynamic.direct_jobs
+Kernel accepted CompactFE.Dynamic.Construction.sender_topology
+Kernel accepted CompactFE.Dynamic.Construction.reader_topology
+Kernel accepted CompactFE.Dynamic.Construction.request_bound
+Kernel accepted CompactFE.Dynamic.Construction.uniform_programs
+Kernel accepted CompactFE.Dynamic.Construction.fill_public_time
+Kernel accepted CompactFE.Dynamic.Construction.fill_secret_time
+Kernel accepted CompactFE.Dynamic.Construction.direct_pair
+Kernel accepted CompactFE.Topology.Local.separate
+Kernel accepted CompactFE.Topology.Local.port_correct
+Kernel accepted CompactFE.Topology.Local.port_time
+Kernel accepted CompactFE.Topology.Local.at_input
+Kernel accepted CompactFE.Topology.Local.at_gate
+Kernel accepted CompactFE.Topology.Local.at_previous
+Kernel accepted CompactFE.Topology.Local.at_block
+Kernel accepted CompactFE.Topology.Local.at_row
+Kernel accepted CompactFE.Topology.Local.correct
+Kernel accepted CompactFE.Topology.Local.rows_time
+Kernel accepted CompactFE.Topology.Local.piece_time
+Kernel accepted CompactFE.Topology.Local.eval_time
+Kernel accepted CompactFE.Topology.Local.piece_bound
+Kernel accepted CompactFE.Topology.Local.Input.small
+Kernel accepted CompactFE.Topology.Local.Input.fast
+Kernel accepted CompactFE.Topology.Local.Input.budget
+Kernel accepted CompactFE.Topology.Local.Input.enough
+Kernel accepted CompactFE.Topology.ordered_job
+Kernel accepted CompactFE.Topology.generator
+Kernel accepted CompactFE.Topology.generated
+Kernel accepted CompactFE.Topology.Generated.position
+Kernel accepted CompactFE.Topology.Generated.code_time
+Kernel accepted CompactFE.Topology.Generated.shape_time
+Kernel accepted CompactFE.Topology.Generated.wire_time
+Kernel accepted CompactFE.Topology.above
+Kernel accepted CompactFE.Topology.combine
+Kernel accepted CompactFE.Topology.fits_time
+Kernel accepted CompactFE.Topology.Combined.scale
+Kernel accepted CompactFE.Topology.Combined.built
+Kernel accepted CompactFE.Topology.Combined.compiled
+Kernel accepted CompactFE.Topology.Combined.adapted
+Kernel accepted CompactFE.Topology.choose_method
+Kernel accepted CompactFE.Topology.Choice.width
+Kernel accepted CompactFE.Topology.Choice.eval
+Kernel accepted CompactFE.Topology.with_filling
+Kernel accepted CompactFE.Dynamic.Construction.sender_choice
+Kernel accepted CompactFE.Dynamic.Construction.reader_choice
+Kernel accepted CompactFE.Dynamic.Construction.publicSize
+Kernel accepted CompactFE.Dynamic.Construction.uniform_choice
+Kernel accepted CompactFE.Dynamic.Construction.UniformChoice.compiler
+Kernel accepted CompactFE.Dynamic.Construction.UniformChoice.scales
+Kernel accepted CompactFE.Dynamic.Construction.public_lengths
+Kernel accepted CompactFE.Dynamic.Construction.public_allowance
+Kernel accepted CompactFE.Dynamic.Construction.UniformChoice.width
+Kernel accepted CompactFE.Dynamic.Construction.UniformChoice.evaluation
+Kernel accepted CompactFE.Dynamic.Construction.UniformChoice.range
+Kernel accepted CompactFE.Dynamic.Construction.UniformChoice.costed
+Kernel accepted CompactFE.Dynamic.Construction.compiler_exists
+Kernel accepted CompactFE.theorem41
+Kernel replay completed.
+'CompactFE.finite_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.public_from_lwe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.hidden_pads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.net_decrypt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.ciphertext_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Ingredients.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Programs.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Literals.privacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Programs.finite_selective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Programs.finite_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.negligible_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.split_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Stretch.step_from_lwe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Stretch.shaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.privacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.supplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.obfuscations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Target.request_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.wire_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.specified_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.two_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeXors.Paper.run_describe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Mixed.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Mixed.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Concrete.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Target.dim_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Target.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Target.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Local.exchangeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Local.privacyAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Variable.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Variable.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Variable.selective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.AnyInput.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.AnyInput.privacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Target.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Job.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.seed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.publish_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.publish_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.encrypt_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.exists_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.provider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.correct_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeXors.Paper.general_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Layout.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Layout.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Layout.privacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Layout.private_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.literal_privacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.private_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Method.private_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.sample_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.residue_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.sum_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.extracted_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.common_secret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.list_from_lwe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.true_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.pads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Binary.split_from_lwe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Hint.real_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Hint.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Hint.hint_from_lwe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Hint.hint_at_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Weak.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Weak.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Weak.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Weak.shallow_from_lwe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.local_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pke.NormalForm.Retire.bit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pke.NormalForm.Retire.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pke.NormalForm.Retire.lift_referee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.half_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.Teams.next_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.Teams.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.Teams.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.Teams.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.exact_referees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.merge_of_referee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.merge_of_referees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.Merge.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Modular.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.from_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.terms_count' depends on axioms: [propext, Quot.sound]
+'CompactFE.Arrays.work_count' depends on axioms: [propext, Quot.sound]
+'CompactFE.Arrays.gates_count' depends on axioms: [propext, Quot.sound]
+'CompactFE.Arrays.lookup_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.array_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.tree_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.at_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.setting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Arrays.small_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.good_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.remove_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.generator_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.single_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.cost_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.wire_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.fail_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.schedule_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.circuit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.lt_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.add_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.sub_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.mul_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.scan_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.decode_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.sampler_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.raw_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.raw_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Interval.local_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Draw.indexed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Draw.indexed_secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.outer_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.public_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.concrete_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.table_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.local_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Layout.processing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.processing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.local_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.emit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.literal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.qualified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.prefix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.off_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.item_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.price_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.programmed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.siblings_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.sender_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Core.reader_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sender_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.reader_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.poly_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.poly_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.fits_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.instantiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.local_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.built_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.built_secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.length_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.message_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.expanded_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.binary_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.direct_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.poly_pubCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.polynomial_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.finite_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sender_with_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.machines_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.security_from_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.run_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.specialization_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.shared_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.circuits_of_provider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.job_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.print_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.printer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.printers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.joint_item' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.joint_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.compile_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.read_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.read_job' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.read_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.evaluate_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sender_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.expanded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.finite_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.evaluation_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sender_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.with_printers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.compact_of_costed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.compact_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Approx.pi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Approx.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Approx.fibre_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Approx.quota_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Approx.table_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Approx.table_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.weights_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.sampler_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.raw_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.tag_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Stretch.wires_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Stretch.start_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.produce_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.path_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.mask_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.tape_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.pads_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Parser.candidate_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Parser.read_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Parser.request_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Parser.eval_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.Sample.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.random_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.samplable_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.sample_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.PairMachine.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.PairMachine.step_advice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.PairMachine.fibre_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.MonitorMachine.monitor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.MonitorMachine.transition_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.MonitorMachine.monitor_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.tag_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.setup_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.issue_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.encrypt_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.decrypt_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.program_machines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.program_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.reader_width_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.beforeLaw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.tag_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.send_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.read_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.read_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.controller_of_printers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.checked_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.reduced_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.explicit_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.load_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.store_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.load_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.net_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.decode_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.AnyInput.network_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.readSheet_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.table_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.GC.encode_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.encode_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.encode_string' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.cut_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.punctured_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.wrap_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.decoder_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.garble_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.missing_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.after_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.replaced_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.new_reply_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.shared_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.tape_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.tape_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.tables_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.post_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.visible_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.release_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.mask_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.literal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.table_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.further_of_printing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.all_controllers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.printing_secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.algorithms_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.algorithm_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.write_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.read_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.Sample.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.Sample.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.indexed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.indexed_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.publish_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.job_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.job_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.layout_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.layout_issue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.layout_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.parameter_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Machine.publication_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.extend_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.issue_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.eval_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Extension.shape_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Method.issue_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Method.width_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Method.eval_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.source_printing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.source_algorithms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.satisfies_of_compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.theorem41_of_compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.uniform_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.filled_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.padded_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.padded_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Small.uniform_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.direct_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.direct_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.direct_jobs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sender_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.reader_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.request_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.uniform_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.fill_public_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.fill_secret_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.direct_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.port_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.port_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.at_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.at_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.at_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.at_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.at_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.rows_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.piece_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.eval_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.Input.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.Input.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.Input.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Local.Input.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.ordered_job' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Generated.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Generated.code_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Generated.shape_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Generated.wire_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.fits_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Combined.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Combined.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Combined.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Combined.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.choose_method' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Choice.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.Choice.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Topology.with_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.sender_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.reader_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.publicSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.uniform_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.UniformChoice.compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.UniformChoice.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.public_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.public_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.UniformChoice.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.UniformChoice.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.UniformChoice.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.UniformChoice.costed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.Dynamic.Construction.compiler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactFE.theorem41' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem41 : Target.Theorem41
+def CompactFE.Target.Theorem41 : Prop :=
+∀ (ρ : ℝ), 0 < ρ → ρ < 1 → Assumption21 ρ → ∃ u, 1 / ρ < ↑u ∧ ∀ (sel : Bool), ∃ D, Target.Satisfies D

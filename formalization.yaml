@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "Compact functional encryption from LWE"
+  description: >-
+    Theorem 4.1 derives compact functional encryption for circuits under
+    quantitative decisional learning with errors. A common rational exponent
+    works for the selective and adaptive games. Each game has a uniform
+    family with correctness, security and compactness as defined in the project.
+  authors: ["Giulio Malavolta"]
+  license: null # Pending the author's decision. Do not submit yet.
+  responsible_maintainers: ["Giulio Malavolta"]
+classification:
+  arxiv: ["cs.CR", "cs.LO"]
+  msc2020: ["94A60", "03B35"]
+sources:
+  - title: "Functional Encryption for All Circuits from Learning with Errors"
+    id: "https://hexagonmath.org/2612.06763v1"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "Theorem 4.1 and Assumption 2.1"
+related_formalizations:
+  - id: "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9"
+    relationship: "adapts"
+    note: "Shared definitions, ThreeXors and LearningDnf proofs. See README for the local PIR adaptation."
+status:
+  scope: >-
+    The target is CompactFE.Target.Theorem41. The proof uses the quantitative LWE
+    hypothesis as a premise. The Challenge contains one deliberate theorem hole.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "AI-assisted Lean source development, declaration tracing and module conversion."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Apple silicon"
+      prompting_notes: "Formalize Theorem 4.1 with the stated LWE premise and prepare an independent statement."
+  spend_usd: "not tracked"
+  notes: "The author specified the target. AI agents worked on the proof and packaging."
+fidelity:
+  divergences: >-
+    This result uses the project's explicit controller, encoding, machine and circuit models.
+    It proves existence without instantiating the polynomial exponents. A complete
+    independent comparison with the paper is pending.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The original proof was checked for axiom dependencies. No independent human review is claimed."
+alignment:
+  namespace: "PalomarFE"
+  statements:
+    - source: "Theorem 4.1"
+      lean: "PalomarFE.theorem41"
+      module: "Solution"
+      status: "adapted"
+      note: "Wrapper around CompactFE.theorem41 with the original target."
+acknowledgements: "Lean, Mathlib, Anthropic crypto-notes and the local PIR project."

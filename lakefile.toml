@@ -1,0 +1,35 @@
+name = "compactFE"
+version = "0.1.0"
+defaultTargets = ["FE"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "Vendor"
+
+[[lean_lib]]
+name = "FE"
+
+[[lean_lib]]
+name = "Shared"
+
+[[lean_lib]]
+name = "Foundations"
+
+[[lean_lib]]
+name = "ThreeXors"
+
+[[lean_lib]]
+name = "LearningDnf"
+
+[[lean_lib]]
+name = "Bridges"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
