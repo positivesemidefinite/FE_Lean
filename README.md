@@ -4,7 +4,7 @@
 
 This revision targets the Lean 4.36.0 release candidate 1. The proof uses the revised Mathlib set API and compatibility settings for elaboration. The Challenge and Solution use the same theorem as the 4.30 archive. For a sandboxed comparison on Linux with bubblewrap available, run `lake comparator --config comparator.json` from the repository root. See PALOMAR-CHECKS.txt for local testing conditions.
 
-Giulio Malavolta is the formalization author and maintainer. The repository license is undecided. The licenses in the licenses directory cover reused material only. Before submission, choose a license for the original work, add its text at the repository root, and set project.license in formalization.yaml. Confirm provenance and review disclosures before making the repository public.
+Giulio Malavolta is the formalization author and maintainer. See [License](#license) for reuse terms. Review provenance and disclosures before submitting to Palomar.
 
 [FE/Statement.lean](FE/Statement.lean) centralizes the definitions previously spread across 21 modules. Its source matches the independent Challenge up to the final theorem. Keep the two copies synchronized when revising the statement. The statement to compare is PalomarFE.theorem41. Challenge.lean contains the definitions of the experiment, computational models and games, followed by the theorem with its single proof hole. Its imports are all from Mathlib. Solution.lean supplies the proof via CompactFE.theorem41. Do not import both modules together.
 
@@ -106,6 +106,10 @@ python3 verify.py --jobs 4 --replay
 ```
 
 Use `python3 verify.py --files` to print the source import closure. The archive includes only the source import closure, verification tools, documentation and licenses. To check the integrity of the extracted files from the project root, run `shasum -a 256 -c SHA256SUMS`.
+
+## License
+
+The original contributions to this formalization are licensed under the [MIT License](LICENSE). Reused material remains subject to its original terms. See [Reused sources](#reused-sources) and the [third-party notices](licenses/).
 
 ## Reused sources
 

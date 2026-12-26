@@ -7,7 +7,7 @@ project:
     works for the selective and adaptive games. Each game has a uniform
     family with correctness, security and compactness as defined in the project.
   authors: ["Giulio Malavolta"]
-  license: null # Pending the author's decision. Do not submit yet.
+  license: "MIT"
   responsible_maintainers: ["Giulio Malavolta"]
 classification:
   arxiv: ["cs.CR", "cs.LO"]
