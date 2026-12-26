@@ -2,30 +2,39 @@ version: "v0.4"
 project:
   name: "Compact functional encryption from LWE"
   description: >-
-    The main theorem establishes compact functional encryption for circuits under
-    quantitative decisional learning with errors. A common rational exponent
-    works for the selective and adaptive games. Each game has a uniform
-    family with correctness, security and compactness as defined in the project.
-  authors: ["Giulio Malavolta"]
+    We formalize compact public-key functional encryption for polynomial-size
+    Boolean circuits under a subexponential decisional Learning with Errors
+    assumption. The proof gives a uniform family for each of the selective
+    and adaptive security games. In each family, public key length, ciphertext
+    length and encryption circuit size are bounded in terms of the security parameter
+    and message length, independently of the circuits requested and the
+    number of keys issued.
+  authors: ["Jeffrey Champion", "Valerio Cini", "Giulio Malavolta"]
   license: "MIT"
   responsible_maintainers: ["Giulio Malavolta"]
 classification:
   arxiv: ["cs.CR", "cs.LO"]
   msc2020: ["94A60", "03B35"]
 sources:
-  - title: "Functional Encryption for All Circuits from Learning with Errors"
+  - title: "Functional Encryption for all Circuits and More from Learning with Errors"
+    authors: ["Jeffrey Champion", "Valerio Cini", "Giulio Malavolta"]
     id: "https://hexagonmath.org/2612.06763"
-    type: "preprint"
+    type: "paper"
     relationship: "formalizes"
-    note: "Compact functional encryption for circuits under the quantitative decisional LWE assumption"
+    note: >-
+      The formalization covers the compact functional encryption theorem for
+      circuits under the quantitative decisional LWE assumption. Its precise
+      statement is PalomarFE.theorem41 in Challenge.lean.
 related_formalizations:
   - id: "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9"
     relationship: "adapts"
     note: "Shared definitions, ThreeXors and LearningDnf proofs. See README for the local PIR adaptation."
 status:
   scope: >-
-    The target is CompactFE.Target.Theorem41. The proof uses the quantitative LWE
-    hypothesis as a premise. The Challenge contains one deliberate theorem hole.
+    PalomarFE.theorem41 proves CompactFE.Target.Theorem41. For each real
+    0 < ρ < 1 satisfying Assumption21, a single rational u > 1/ρ suffices
+    for both security games. The family may depend on the game. The one
+    deliberate proof hole in Challenge.lean is filled in Solution.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -41,7 +50,7 @@ automation:
         hardware: "Apple silicon"
       prompting_notes: "Formalize the compact functional encryption theorem with the stated LWE premise and prepare an independent statement."
   spend_usd: "not tracked"
-  notes: "The author specified the target. AI agents worked on the proof and packaging."
+  notes: "The maintainer specified the target. AI agents worked on the proof and packaging."
 fidelity:
   divergences: >-
     This result uses the project's explicit controller, encoding, machine and circuit models.

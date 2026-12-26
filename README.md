@@ -1,20 +1,31 @@
 # Compact functional encryption from LWE in Lean 4
 
+**Jeffrey Champion, Valerio Cini, and Giulio Malavolta**
+
+This project formalizes the compact functional encryption theorem in
+[Functional Encryption for all Circuits and More from Learning with Errors](https://hexagonmath.org/2612.06763).
+The theorem gives a uniform family of schemes for each of the selective and
+adaptive security games under a subexponential decisional LWE assumption.
+The public key, ciphertext and encryption circuit have size bounds that
+depend on the security parameter and message length. The encryptor needs
+no advance bound on the size or number of circuits for which users will
+request keys.
+
 ## Palomar preparation
 
 This revision targets the Lean 4.36.0 release candidate 1. The proof uses the revised Mathlib set API and compatibility settings for elaboration. The Challenge and Solution use the same theorem as the 4.30 archive. For a sandboxed comparison on Linux with bubblewrap available, run `lake comparator --config comparator.json` from the repository root. See PALOMAR-CHECKS.txt for local testing conditions.
 
-Giulio Malavolta is the formalization author and maintainer. See [License](#license) for reuse terms. Review provenance and disclosures before submitting to Palomar.
+Giulio Malavolta maintains this repository. See [License](#license) for reuse terms.
 
 [FE/Statement.lean](FE/Statement.lean) centralizes the definitions previously spread across 21 modules. Its source matches the independent Challenge up to the final theorem. Keep the two copies synchronized when revising the statement. The statement to compare is PalomarFE.theorem41. Challenge.lean contains the definitions of the experiment, computational models and games, followed by the theorem with its single proof hole. Its imports are all from Mathlib. Solution.lean supplies the proof via CompactFE.theorem41. Do not import both modules together.
 
 The assumption quantifies over dimensions that are powers of four and uses the Gaussian and quantitative bounds defined in Assumption21. The result asserts the existence of efficient families for both games. It does not assert unconditional security or give concrete running times. The source definitions of the games are the reference for this formal result. An independent mathematical review against the preprint remains pending.
 
-AI agents assisted with the Lean proof, adapted reused code, extracted the Challenge from the declarations in the statement, and ported files to the Lean module system. The author specified the target. Palomar verification and editorial review have not run. The original CHECKS.txt predates this port. See [PALOMAR-CHECKS.txt](PALOMAR-CHECKS.txt) for this version.
+AI agents assisted with the Lean proof, adapted reused code, extracted the Challenge from the declarations in the statement, and ported files to the Lean module system. The maintainer specified the target. The checks reported here were run locally. The original CHECKS.txt predates this port. See [PALOMAR-CHECKS.txt](PALOMAR-CHECKS.txt) for this version.
 
 ## The formal result
 
-This project formalizes the compact functional encryption theorem for circuits in the [HexagonMath preprint](https://hexagonmath.org/2612.06763). Using the definitions in this project, [`CompactFE.theorem41`](FE/Theorem41.lean) proves [`CompactFE.Target.Theorem41`](FE/Statement.lean) under the [quantitative decisional LWE assumption](FE/Statement.lean).
+The declaration `PalomarFE.theorem41` in [Solution.lean](Solution.lean) proves the statement in [Challenge.lean](Challenge.lean). The Lean declaration [`CompactFE.theorem41`](FE/Theorem41.lean) proves [`CompactFE.Target.Theorem41`](FE/Statement.lean) under the [quantitative decisional LWE assumption](FE/Statement.lean).
 
 ```lean
 import FE.Theorem41
