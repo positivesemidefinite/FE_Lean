@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.CompressingObfuscator.CompressingLocalEncodings
 public import Foundations.Prob.SharedCirc
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Changing the description one row at a time

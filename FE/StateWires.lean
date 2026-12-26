@@ -1,6 +1,7 @@
 module
 public import FE.OrderedWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Initial state wiring for the long generator. Each residue is decoded

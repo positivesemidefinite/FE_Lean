@@ -1,6 +1,7 @@
 module
 public import FE.Items
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The threshold hybrid of Section 3.5. The comparison at one input

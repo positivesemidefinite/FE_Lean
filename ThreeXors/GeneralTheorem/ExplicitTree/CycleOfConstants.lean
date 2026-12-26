@@ -16,6 +16,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.RectangularBilinearMaps
 public import ThreeXors.Pads.TwoPartDecomposition.RefereeForLongStrings
 public import ThreeXors.Pads.TwoPartDecomposition.TilesMeetingDenseSets
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Closing the cycle of constants

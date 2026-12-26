@@ -2,6 +2,7 @@ module
 public import FE.BatchTime
 public import Shared.Complexity.PolyTime.Machine.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating obfuscator descriptions with exactly the requested

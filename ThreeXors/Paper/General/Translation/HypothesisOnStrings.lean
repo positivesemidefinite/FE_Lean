@@ -4,6 +4,7 @@ public import ThreeXors.Paper.General.Translation.Shallow
 public import ThreeXors.Paper.General.Statements
 public import ThreeXors.Paper.Translation.Assumptions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hypothesis in the form that the proof uses -/

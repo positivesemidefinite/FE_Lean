@@ -3,6 +3,7 @@ public import ThreeXors.AnyPredicate.NoisyParities.ClosurePropertiesOfHiding
 public import ThreeXors.GeneralTheorem.ExplicitTree.OneMachinePerFamily
 public import ThreeXors.PublicKeys.Encryption.PublishingRandomString
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption by machines, on strings of one length
@@ -81,11 +82,11 @@ theorem encryption_by_machines (small : ∀ i, Ok i → 0 < n i ∧ (args i).len
   -- The argument of each of the three maps is long enough to determine n.
   refine ⟨fun i => ThreeXors.Bridge.scheme (constantStringEncryption (F i)) 0,
     runs_of_ptime (a := fun i => 2 ^ (a * n i)) (a₀ := a) (by omega) small
-      (fun i _ => by have := four i; have := pos i; dsimp only; omega) hB key,
+      (fun i _ => by have := four i; have := pos i; dsimp -failIfUnchanged only; omega) hB key,
     runs_of_ptime (a := fun i => 2 ^ (a * n i) + 1 + 2 ^ (a * n i)) (a₀ := a) (by omega) small
-      (fun i _ => by have := four i; have := pos i; dsimp only; omega) hB ?_,
+      (fun i _ => by have := four i; have := pos i; dsimp -failIfUnchanged only; omega) hB ?_,
     runs_of_ptime (a := fun i => 2 ^ (a * n i) + 2 ^ (a * n i)) (b := fun _ => 1 + 1) (a₀ := a) (by omega) small
-      (fun i _ => by have := four i; have := pos i; dsimp only; omega) (.const _) ?_,
+      (fun i _ => by have := four i; have := pos i; dsimp -failIfUnchanged only; omega) (.const _) ?_,
     fun i ok => ⟨fun b hb => ?_, ?_, fun β hβ hyp => ?_⟩⟩
   -- Encryption and decryption split their arguments in polynomial time.
   · change PTime (ext (inp Ok args n) fun i => V (2 ^ (a * n i.1) + 1 + 2 ^ (a * n i.1))) fun p =>

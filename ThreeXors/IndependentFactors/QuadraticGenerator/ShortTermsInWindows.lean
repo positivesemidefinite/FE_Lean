@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ChoiceOfWindows
 public import ThreeXors.IndependentFactors.Share.IntersectionsInAllRounds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The basic windows are large

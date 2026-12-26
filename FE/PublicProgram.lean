@@ -1,6 +1,7 @@
 module
 public import FE.EvalCap
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Choose a single family with certified item printers and public

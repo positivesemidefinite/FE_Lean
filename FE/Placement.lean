@@ -3,6 +3,7 @@ public import FE.Descriptions
 public import ThreeXors.Background.Circuits.PlacementOnUniversalTopology
 public import ThreeXors.Background.Translation.CircuitsSchemesAndMachines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A circuit with a data input can be specialized by wiring bits,

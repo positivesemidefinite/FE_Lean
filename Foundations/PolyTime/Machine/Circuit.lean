@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Machine.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 noncomputable section

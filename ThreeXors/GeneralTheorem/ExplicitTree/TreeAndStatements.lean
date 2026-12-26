@@ -8,6 +8,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.WeakeningHypothese
 public import ThreeXors.Pads.TwoPartDecomposition.LowDegreeModuloProducts
 public import ThreeXors.Statements.GeneralTheorem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The paper's tree, and the steps of Theorem 29.11

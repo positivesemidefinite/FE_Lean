@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.TreePrograms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Simulating an encoding from a co-path
@@ -44,7 +45,7 @@ private theorem ofFn_foldl_shiftIn (v : Fin d → α) (p : List α) :
 private theorem first_foldl_shiftIn [Zero α] (v : Fin d → α) (b : α) (i : Fin d) :
     first ((List.replicate i b).foldl shiftIn v) = v i := by
   have head := congrArg (·[0]?) (ofFn_foldl_shiftIn v (List.replicate i b))
-  dsimp only at head; rw [List.getElem?_drop, List.getElem?_append_left (by simp)] at head
+  dsimp -failIfUnchanged only at head; rw [List.getElem?_drop, List.getElem?_append_left (by simp)] at head
   simpa [first, i.pos] using head
 
 /-- Once `d` letters have been read, the register contains exactly the word read. -/
@@ -156,7 +157,7 @@ variable [Finite R] [Nonempty R] {B : Encoding (Cut St Out d) Out R E d} {P : Pr
 
 /-- A correct encoding of the punctured form is a correct encoding of `P`. -/
 theorem Encoding.Correct.simulated {δ : ℝ} (h : B.Correct (P.punctured d) δ) : B.simulated.Correct P δ :=
-  fun a => by simpa only [Program.value_whole] using h (whole a)
+  fun a => by simpa only [Program.value_whole] using! h (whole a)
 
 /-- **Path hiding gives simulation.** The encoding of a root is indistinguishable from that of its punctured state. -/
 theorem Encoding.Hiding.simulated [Bits E] {s : ℕ} {ε : ℝ} (h : B.Hiding (P.punctured d) s ε) :

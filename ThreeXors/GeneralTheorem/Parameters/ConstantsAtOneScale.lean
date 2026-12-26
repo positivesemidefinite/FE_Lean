@@ -6,6 +6,7 @@ public import ThreeXors.GeneralTheorem.Parameters.TreeFitsCoordinates
 public import ThreeXors.GeneralTheorem.Parameters.WeakeningDepthAndSecurity
 public import ThreeXors.IndependentFactors.ShallowCircuit.CircuitsWithHiddenGates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Choosing the constants at one scale
@@ -110,7 +111,7 @@ theorem scaleU : AtOneScale := by
       (Nat.add_le_add_right a.big _).trans a.room⟩
   have generators := hasGenerator_of_hard_data (k := k') (L := ScaleParameters.L) (L' := fun a => 3 * (2 * a.L))
     (lam := ScaleParameters.lam') (by have := Sig.le_nB; unfold Sig.ka; omega) (by omega) (by omega) (by omega)
-    (Nat.le_add_left ..) hB hJ ScaleParameters.wide fun a => by dsimp only; omega
+    (Nat.le_add_left ..) hB hJ ScaleParameters.wide fun a => by dsimp -failIfUnchanged only; omega
   refine ⟨E, Epos, _, par, _, _, _, _, _, _, fun a => _ ∧ _,
     encodings.mono fun _ => And.left, generators.mono fun _ => And.right, fun kk x => ?_⟩
   clear encodings generators tabs

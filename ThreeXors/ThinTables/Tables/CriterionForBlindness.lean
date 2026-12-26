@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.Tables.Subcubes
 public import Foundations.Circuit.Boolean
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Agreement of points outside a set of coordinates V is symmetric. A table is blind to V whenever its value 1

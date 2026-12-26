@@ -8,6 +8,7 @@ public import Foundations.Notions.Encryption
 public import Foundations.Notions.Kdm
 public import Foundations.Program.Closure
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The view as a function of the revealed tables (Lemma 27.7(a), (b))

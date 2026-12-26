@@ -4,6 +4,7 @@ public import ThreeXors.PublicKeys.CircuitFamilies.ParametersOfNoiseSystem
 public import ThreeXors.PublicKeys.CircuitFamilies.PathHidingFromCompression
 public import ThreeXors.PublicKeys.CircuitFamilies.ShortEncodingsFromNoise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encodings from two scales

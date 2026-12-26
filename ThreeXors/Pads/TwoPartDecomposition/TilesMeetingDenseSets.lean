@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.ChernoffForUnequalProbabilities
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.ParityCheckMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sample sets

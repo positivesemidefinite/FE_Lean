@@ -8,6 +8,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.ColorsOfNodes
 public import ThreeXors.PublicKeys.PathHiding.EncodingsOfAllPrograms
 public import ThreeXors.ThreeObjects.MatrixAndFunction.GeneralizedWeakPseudorandomFunction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hypotheses (Shallow) and (Hint)

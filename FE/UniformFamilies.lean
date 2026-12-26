@@ -4,6 +4,7 @@ public import FE.ProgramTime
 public import FE.ReadTime
 public import FE.RequestTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniformity and security must concern the same choice of the two print

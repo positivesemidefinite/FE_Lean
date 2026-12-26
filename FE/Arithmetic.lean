@@ -2,6 +2,7 @@ module
 public import FE.ScaleProof
 public import FE.Lookup
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Plug the explicit one-bit identity into the array reduction.

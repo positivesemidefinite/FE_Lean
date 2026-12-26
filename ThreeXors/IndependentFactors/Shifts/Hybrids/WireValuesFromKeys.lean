@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.RevealedTablesFromKeys
 public import ThreeXors.IndependentFactors.Shifts.Reduction.EquationsOfWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The circuit still works after the change of coins

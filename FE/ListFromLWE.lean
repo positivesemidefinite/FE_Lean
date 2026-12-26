@@ -1,6 +1,7 @@
 module
 public import FE.ListBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Lemma 3.3 and the pad comparison of Section 3.3. One sampler works

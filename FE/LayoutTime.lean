@@ -2,6 +2,7 @@ module
 public import FE.Amplify
 public import FE.JobTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A common root per tape bit and independent random coins per

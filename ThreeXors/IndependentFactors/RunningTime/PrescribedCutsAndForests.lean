@@ -3,6 +3,7 @@ public import ThreeXors.Compression.RunningTime.GridsAndAtoms
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ReplacingShortTerms
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.OpeningAtManyNames
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the windows of forests and renamings
@@ -36,7 +37,7 @@ variable {m : α → ℕ} {st : ∀ a, Step (m a)}
 @[ptime] theorem ptime_child (h : PTime e st) : PTime e fun a => (st a).child := h.snd.cons h.fst.subtypeVal
 @[ptime] theorem ptime_phase {n : α → ℕ} (h : PTime e n) : PTime e fun a => phase (n a) :=
   PTime.congr (f := fun a => if n a = 0 then none else some (decide ((n a - 1) % 2 = 1))) (by ptime) fun a => by
-    dsimp only; cases n a <;> simp [phase, Nat.mod_two_of_bodd]
+    dsimp -failIfUnchanged only; cases n a <;> simp [phase, Nat.mod_two_of_bodd]
 omit [∀ a, Finite (Nd a)] in
 @[ptime] theorem pdec_ofCode {c : ∀ a, (C a).Region} {l : ∀ a, Lit (Nd a) (C a)} (hc : PTime e c) (hl : PTime e l) :
     PDec e fun a => OfCode (c a) (l a) := by
@@ -247,7 +248,7 @@ theorem left {k : ∀ a, CutLaw.Renaming.Comp (L a)} (hty : PTime e ty) (hk : PT
       hx.subtypeVal.tail hk.fst hk.snd.fst)
   refine .inter (earlier.congr fun a => ?_) ((h.law.sys.meet
     (h.law.co (h.src.app _ _ (ptime_phase hx.subtypeVal.length)) hty hk.snd.snd)).inter (.compl points (h.cut hx)))
-  dsimp only; obtain ⟨_ | _, _⟩ := x a <;> simp
+  dsimp -failIfUnchanged only; obtain ⟨_ | _, _⟩ := x a <;> simp
 
 end URenamingAt
 end Renaming

@@ -3,6 +3,7 @@ public import FE.HintFromLWE
 public import ThreeXors.Paper.General.Translation.Shallow
 public import Foundations.Program.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The shallow function used in Section 3.1. A weighted-sum branching
@@ -30,7 +31,7 @@ def evaluate (q p : ℕ) [NeZero q] (z : Str p × Str (length q p)) :=
 theorem eval_packed (k r : Str p) (y : Record q p) :
     evaluate q p (r,(pack q p).write (k+r,y)) = Modular.D (∑ i, Modular.residue (y i (k i))) := by
   unfold evaluate
-  dsimp only
+  dsimp -failIfUnchanged only
   rw [(pack q p).left]
   simp only [Pi.add_apply]
   have h (i) : r i + (k i + r i) = k i := by

@@ -11,6 +11,7 @@ public import ThreeXors.PublicKeys.KeyEncapsulation.RunningTimeOfChain
 public import ThreeXors.ThinTables.RunningTime.ListingTreePaths
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.CheckingCandidateKeys
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The parts of the list decoder

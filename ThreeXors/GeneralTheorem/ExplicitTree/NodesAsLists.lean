@@ -1,6 +1,7 @@
 module
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The nodes of the tree as lists of numbers

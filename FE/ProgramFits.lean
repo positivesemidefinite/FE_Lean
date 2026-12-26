@@ -1,6 +1,7 @@
 module
 public import FE.ProgramPrice
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! No degree depending on the observer occurs in the two topologies. -/
@@ -27,7 +28,7 @@ theorem poly_send (hn : PolyBounded n) :
   have hD := Interval.raw_poly (long_dimension (u := u) (sel := sel) hn)
     (fun _ => ⟨_,le_max_left _ _,rfl⟩)
   unfold sendBound senderPrice branchPrice siblingsWork walk
-  dsimp only
+  dsimp -failIfUnchanged only
   fun_prop
 
 theorem poly_read (hn : PolyBounded n) (c : ℕ) :
@@ -39,7 +40,7 @@ theorem poly_read (hn : PolyBounded n) (c : ℕ) :
   have hD := Interval.raw_poly (long_dimension (u := u) (sel := sel) hn)
     (fun _ => ⟨_,le_max_left _ _,rfl⟩)
   unfold readBound readerPrice branchPrice masksPrice siblingsWork walk payloadLen GC.price b a
-  dsimp only
+  dsimp -failIfUnchanged only
   fun_prop
 
 theorem below_tag (hr : 0 < ρ) (hr' : ρ < 1) (hu : 2 < (u:ℝ)*ρ)
@@ -61,7 +62,7 @@ theorem fits_all (hr : 0 < ρ) (hr' : ρ < 1) (hu : 2 < (u:ℝ)*ρ) (c : ℕ) :
   refine ⟨hi,fun f hf => le_trans ?_ he⟩
   unfold querySize at hf
   unfold readBound readerPrice branchPrice masksPrice siblingsWork walk payloadLen GC.price
-  dsimp only
+  dsimp -failIfUnchanged only
   gcongr <;> omega
 
 end CompactFE.Dynamic.Construction

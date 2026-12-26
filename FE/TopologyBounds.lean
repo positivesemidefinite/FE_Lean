@@ -2,6 +2,7 @@ module
 public import FE.ReaderTopology
 public import FE.ProgramFits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A gate count for the generated topologies. The reader need only

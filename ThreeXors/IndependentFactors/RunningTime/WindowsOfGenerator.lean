@@ -8,6 +8,7 @@ public import ThreeXors.IndependentFactors.RunningTime.TemplateOfGenerator
 public import Foundations.PolyTime.Calculus.Tactic
 public import Foundations.PolyTime.Search.Guard
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the windows of the quadratic generator
@@ -132,7 +133,7 @@ theorem debt {d : ∀ a, Quad.Cell (V a) ((Φ a).Cm (lam a) (Λ a)) (Jx a) × Wi
     {c : ∀ a, (Φ a).Cm (lam a) (Λ a)} (hd : PTime e d) (hc : PTime e c) :
     PTime e fun a => ((Φ a).windows (lam a) (Λ a)).debts.win (d a) (c a) := by
   have := h.sys.points
-  dsimp only
+  dsimp -failIfUnchanged only
   ptime
 
 /-- The windows that meet a decidable condition can be listed, with their names padded to the common length. -/

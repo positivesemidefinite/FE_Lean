@@ -2,6 +2,7 @@ module
 public import FE.PunctureCost
 public import FE.ItemBuild
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The circuits obfuscated one at a time in the large topology.

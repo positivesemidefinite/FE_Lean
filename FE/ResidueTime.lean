@@ -3,6 +3,7 @@ public import FE.DecodeClock
 public import FE.Residue
 public import FE.NumberTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Canonical listing of the residue alphabet. The decoder takes

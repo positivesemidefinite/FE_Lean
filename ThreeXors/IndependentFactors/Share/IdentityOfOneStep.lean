@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.ComposingWithInnerSharing
 public import ThreeXors.IndependentFactors.Share.SecretMatrixCancellation
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One step is correct

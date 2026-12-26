@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.FeasibilityOfParts
 public import ThreeXors.Compression.NoiseSpaces.SetsOfMoves
 public import Foundations.Math.CardMaps
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting states and options

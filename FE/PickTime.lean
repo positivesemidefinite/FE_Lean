@@ -2,6 +2,7 @@ module
 public import FE.Timings
 public import FE.Choice
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The selected obfuscator scales use a minimum. Its comparison

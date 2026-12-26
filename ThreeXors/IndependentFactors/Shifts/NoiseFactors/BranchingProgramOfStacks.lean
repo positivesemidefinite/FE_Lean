@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.LayeredWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a shallow circuit to a branching program

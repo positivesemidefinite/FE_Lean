@@ -3,6 +3,7 @@ public import FE.ScanCost
 public import FE.Support
 public import FE.RingCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Polynomial-size circuits for the Gaussian approximation, using the

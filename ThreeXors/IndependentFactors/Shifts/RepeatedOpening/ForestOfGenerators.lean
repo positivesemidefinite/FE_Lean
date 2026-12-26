@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorAtPrescri
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.PolynomialsInSymbols
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.TreeOfQuadraticGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Forests

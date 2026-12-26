@@ -78,7 +78,7 @@ theorem fibre_bounds (hd : 0 < d) (hR : d^2 ≤ R) (r : ZMod (modulus d)) :
     0 ≤ (lower d R r:ℝ) ∧ (lower d R r:ℝ) ≤ fibre d r ∧
     fibre d r ≤ (lower d R r:ℝ) + 6*(1/2:ℝ)^R := by
   obtain ⟨s,a,b,c⟩ := half hd hR r (fun i => i) (by intro i; simp)
-  obtain ⟨t,x,y,z⟩ := half hd hR r (fun i => -(i+1 : ℤ)) (by intro i; dsimp; omega)
+  obtain ⟨t,x,y,z⟩ := half hd hR r (fun i => -(i+1 : ℤ)) (by intro i; dsimp -failIfUnchanged; omega)
   change 0 ≤ _ ∧ _ ≤ ∑' i, part d r i ∧ (∑' i, part d r i) ≤ _
   rw [tsum_of_nat_of_neg_add_one (f := part d r) s t,lower,Rat.cast_add]
   exact ⟨add_nonneg a x,add_le_add b y,by linarith⟩

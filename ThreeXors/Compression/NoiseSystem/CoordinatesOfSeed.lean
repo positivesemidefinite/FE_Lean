@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.UniformOnSubspace
 public import ThreeXors.Compression.Encoding.NoiseSystemRequirements
 public import Foundations.Bits.Linear
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Seeds as strings of bits

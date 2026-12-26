@@ -7,6 +7,7 @@ public import Foundations.Notions.Encryption
 public import Foundations.Notions.Kdm
 public import Foundations.Program.Closure
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Split masks and the symbolic sharing

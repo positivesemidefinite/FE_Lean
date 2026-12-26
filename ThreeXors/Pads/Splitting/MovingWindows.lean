@@ -6,6 +6,7 @@ public import Foundations.Prob.Hiding
 public import Foundations.Prob.Plant
 public import Foundations.Prob.Rare
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Windows that move with the point

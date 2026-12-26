@@ -3,6 +3,7 @@ public import ThreeXors.Compression.RunningTime.PolynomialTimeFamilies
 public import ThreeXors.PublicKeys.CompressingObfuscator.RemovingErrorByMajority
 public import Foundations.PolyTime.Circuit.Stream
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Removing the error in polynomial time

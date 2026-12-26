@@ -3,6 +3,7 @@ public import ThreeXors.Paper.General.Translation.HypothesisOnStrings
 public import ThreeXors.Paper.General.Translation.Schemes
 public import ThreeXors.ExplicitGeneralTheorem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Proof of the general construction

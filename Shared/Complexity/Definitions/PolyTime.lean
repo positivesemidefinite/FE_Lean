@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Complexity.Definitions.TuringMachine
 public import Shared.Complexity.Definitions.Encoding
 @[expose] public section
@@ -19,13 +20,7 @@ namespace Complexity
 
 variable {α γ : Type} [Coded α] [Coded γ] {β : α → Type} [∀ a, Coded (β a)]
 
-/-- The machine `M` computes `f`, and takes at most `T a` steps on the argument `a`. -/
-def TuringMachine.ComputesIn (M : TuringMachine) (f : ∀ a, β a) (T : α → ℕ) : Prop :=
-  ∀ a, M.Outputs (encode a) (encode (f a)) (T a)
 
-/-- A Turing machine computes `f` in time polynomial in the length of its input. -/
-def PolyTime (f : ∀ a, β a) : Prop :=
-  ∃ (M : TuringMachine) (c : ℕ), M.ComputesIn f fun a => (codeLength a + 1) ^ c
 
 /-- A Turing machine computes `f a` in time polynomial in the length of its input and in `T a`. This expresses
 bounds such as `n ^ O(log n)` and `2 ^ O(k) · poly(n)`, in which the constant in the exponent does not matter. -/

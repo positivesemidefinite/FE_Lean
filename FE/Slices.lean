@@ -1,6 +1,7 @@
 module
 public import FE.Linearize
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A merge uses just one team. Blocks in every other team are passed

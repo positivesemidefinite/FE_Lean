@@ -120,7 +120,7 @@ theorem suffixSum_zero (A : ℕ → ℕ → R) (r : ℕ) :
   refine (pathSum_eq_of_backward _ (fun s => suffixSum A r s) (suffixSum_self A r) fun s hs => ?_).symm
   have hIoc : Ioc (s : ℕ) r = (Ioi s).map Fin.valEmbedding := by
     rw [Fin.map_valEmbedding_Ioi, Ioo_add_one_right_eq_Ioc]
-  dsimp only; rw [suffixSum_of_lt A (Fin.val_lt_last hs), hIoc, sum_map]
+  dsimp -failIfUnchanged only; rw [suffixSum_of_lt A (Fin.val_lt_last hs), hIoc, sum_map]
   rfl
 
 end Suffix
@@ -145,7 +145,7 @@ theorem pathSum_eq_of_numbering {N : Type} [Fintype N] {n S : ℕ} (ψ : N ≃ F
     simp only [h, ite_true]
     rw [eq _ (low j h ▸ Fin.val_ne_zero_iff.2 hj)]
     refine (Finset.sum_bij_ne_zero (fun i _ _ => ν i) (by simp)
-      (fun i hi _ i' hi' _ same => Fin.ext (by dsimp only at same; rw [← below i hi, ← below i' hi', same])) (fun u _ hu => ?_)
+      (fun i hi _ i' hi' _ same => Fin.ext (by dsimp -failIfUnchanged only at same; rw [← below i hi, ← below i' hi', same])) (fun u _ hu => ?_)
       fun _ _ _ => rfl).symm
     have hu' : (ψ u).val < j := low j h ▸ lt _ _ (right_ne_zero_of_mul hu)
     have same : ν ⟨ψ u, hu'.trans j.2⟩ = u := ψ.injective (Fin.ext (low _ (hu'.le.trans h)))
@@ -178,9 +178,9 @@ theorem hasArith_pathSum (B : ℕ) :
     rintro _ (⟨u, rfl⟩ | ⟨u, rfl⟩) <;> exact .inl (.inr ⟨_, rfl⟩)
   refine ⟨fun u => if u < v then (fun A => nodeSum A u, u.val) else (fun _ => 0, 0),
     fun u => if u < v then (fun A => A u v, 1) else (fun _ => 0, 0), fun A => ?_, fun u => ?_, ?_⟩
-  · dsimp only; rw [nodeSum_of_ne A hv, ← Finset.filter_gt_eq_Iio, Finset.sum_filter]
+  · dsimp -failIfUnchanged only; rw [nodeSum_of_ne A hv, ← Finset.filter_gt_eq_Iio, Finset.sum_filter]
     exact Finset.sum_congr rfl fun u _ => by by_cases h : u < v <;> simp [h]
-  · dsimp only
+  · dsimp -failIfUnchanged only
     split_ifs with h
     exacts [Nat.succ_le_of_lt h, Nat.zero_le _]
   · rintro _ (⟨u, rfl⟩ | ⟨u, rfl⟩) <;> dsimp only <;> split_ifs with h

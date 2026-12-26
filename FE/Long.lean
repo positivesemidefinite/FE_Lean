@@ -1,6 +1,7 @@
 module
 public import FE.Stretch
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The second generator in §2.2, followed by arbitrary-length expansion.

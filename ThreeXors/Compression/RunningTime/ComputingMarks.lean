@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Windows.SeparatingLiterals
 public import ThreeXors.ThinTables.RunningTime.ComputingSetSystems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The orders of the regions and the chunks

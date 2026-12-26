@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.DataOfErrorTerms
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NoiseProductsOfBatches
 public import ThreeXors.IndependentFactors.Shifts.Reduction.TagsOfWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Planted tables fit into the main cofactors (Lemma 26.47)

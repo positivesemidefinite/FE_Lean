@@ -6,6 +6,7 @@ public import ThreeXors.PublicKeys.CircuitFamilies.LayeredCircuitsOfReduction
 public import ThreeXors.PublicKeys.CircuitFamilies.NoiseSystemAndGenerator
 public import ThreeXors.PublicKeys.CompressingObfuscator.IndependentCopies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The construction at one scale

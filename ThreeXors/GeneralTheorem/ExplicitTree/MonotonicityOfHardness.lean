@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.ShallowCircuit.LabelAndFunctionCircuits
 public import ThreeXors.ThreeObjects.HintProblem.ReductionsBetweenHintProblems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Weakening the hardness of a circuit pair

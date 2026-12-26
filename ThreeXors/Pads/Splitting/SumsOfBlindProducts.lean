@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.Tables.BlindTables
 public import Foundations.Bits.Degree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sums of cylinder intersections

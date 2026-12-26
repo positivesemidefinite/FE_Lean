@@ -3,6 +3,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.TwoPartFormCriterion
 public import ThreeXors.PublicKeys.CompressingObfuscator.IndependentCopies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Reading a lookup matrix as a table

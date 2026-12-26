@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.PathHiding.NodeProgramAndEncoding
 public import ThreeXors.PublicKeys.PathHiding.PseudorandomnessOfPuncturedKeys
 public import ThreeXors.PublicKeys.PathHiding.SimulationFromSiblings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The puncturable function

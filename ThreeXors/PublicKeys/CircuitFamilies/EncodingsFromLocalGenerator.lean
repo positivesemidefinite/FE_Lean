@@ -5,6 +5,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.ThreeObjects.MatrixAndFunction.ComposingLocalGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encodings from a local generator

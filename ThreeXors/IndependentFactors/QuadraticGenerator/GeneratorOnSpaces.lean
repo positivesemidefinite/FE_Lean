@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.HybridOverSubspaces
 public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorFromComponents
 public import ThreeXors.ThinTables.Tables.SubspacesAndPublicSeeds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The generator on spaces of role sums

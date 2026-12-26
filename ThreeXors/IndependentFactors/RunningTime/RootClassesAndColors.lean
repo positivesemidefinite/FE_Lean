@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.WindowsOfSplitMasks
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ValidErrorTerms
 public import Foundations.PolyTime.Search.Guard
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing with classes, holders and colors

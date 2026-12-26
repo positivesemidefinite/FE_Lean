@@ -4,6 +4,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.LeadingDigitExpansion
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From derivatives in few variables to all derivatives
@@ -119,7 +120,7 @@ theorem step {o b G : ℕ} (ho : n + 1 ≤ o) (hb : o = n + 1 ∨ 33 * o * n ≤
         exact ⟨hj, by have := hpos j (hP hj); omega⟩
       omega)
     (fun P hP t u => hasse_mul_hasse_topOn i hP _ _)
-    (fun x hx hcard => Served.smul_hasse _ fun h0 => ih _ (by have := hterm x hx h0; dsimp only at *; omega))
+    (fun x hx hcard => Served.smul_hasse _ fun h0 => ih _ (by have := hterm x hx h0; dsimp -failIfUnchanged only at *; omega))
     (fun P hP => by
       simp only [mul_hasse]
       refine Served.sum _ fun x hx => (ih x.1 ?_).map (hasse x.2)

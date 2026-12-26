@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.KeyEncapsulation.WordsBlocksAndTags
 public import Foundations.Prob.Beside
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Making the capsule and the session key uniform
@@ -130,13 +131,13 @@ private theorem view_puncture_congr (ha : name (start s x) y J = a) (good : ¬S.
     rcases eq_or_ne i J with rfl | ne
     · simp only [puncture_self, Program.inner, S.tree.node_cut_congr L o o' (ha ▸ hp)]
     · simp only [puncture_of_ne _ ne]
-  dsimp only
+  dsimp -failIfUnchanged only
   generalize hν : (Fin.cons (block s β) (Fin.tail (name (start s x) y i.castSucc)) : Blocks (ρ + 1) s) = ν
   -- The Step that starts from key `J` uses the value only in the masked string of `a`.
   rcases eq_or_ne i.castSucc J with rfl | ne
   · simp only [puncture_self, puncture_of_ne _ i.castSucc_lt_succ.ne', cutPrf_whole, post]
     rcases eq_or_ne ν a with rfl | ne
-    · simpa only [cutPrf_cut_self] using own i rfl
+    · simpa only [cutPrf_cut_self] using! own i rfl
     · rw [cutPrf_cut_congr o o' ne]
   -- The Step that leads to key `J` does not use it, outside the bad event.
   rcases eq_or_ne i.succ J with rfl | ne'
@@ -205,7 +206,7 @@ private theorem indist_of_puncture (secure : S.Secure σ ε) (hσ : σ' + c ≤ 
   have := (secure.tree (flat (name (start s ξ.1) ξ.2.2 J))).indist_of_law_eq ((hΦ ξ).comp_proj isProj_puncture)
     (fun z => (hΦ' ξ z).comp_proj isProj_puncture) hσ (ideal ξ K _ rfl good)
   simpa only [Equiv.prodAssoc_symm_apply, ← real _ _ _ rfl, ← real' _ _ _ _ rfl, puncture_update,
-    Function.update_self] using this
+    Function.update_self] using! this
 
 /-- Block number `j` can be replaced by a uniform one. In the view, the true block is hidden by a uniform tag. -/
 theorem hybrid_succ (secure : S.Secure σ ε) (small : S.Small c) (hσ : σ' + c ≤ σ) (j : Fin (ρ + 1)) :

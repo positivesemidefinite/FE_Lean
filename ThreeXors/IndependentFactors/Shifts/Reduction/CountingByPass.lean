@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.CountingWiresAndTargets
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting roots and unknown terms (a form of Lemma 27.18(c))

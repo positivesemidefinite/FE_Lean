@@ -2,6 +2,7 @@ module
 public import FE.Choice
 public import FE.Link
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The small-program obfuscator, including the setting, length,

@@ -3,6 +3,7 @@ public import ThreeXors.Background.Library
 public import ThreeXors.Background.Translation.CircuitsSchemesAndMachines
 public import ThreeXors.Compression.Encoding.NoiseSystemRequirements
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A function has a circuit of a given size in the sense of the working definitions exactly if it has one in the

@@ -1,6 +1,7 @@
 module
 public import FE.ReadFits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The tag, sender and reader bounds are consequences of the two uniform

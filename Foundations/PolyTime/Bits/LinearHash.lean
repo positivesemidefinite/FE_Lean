@@ -2,6 +2,7 @@ module
 public import Foundations.Prob.LinearHash
 public import Foundations.PolyTime.Bits.Space
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Polynomial-time computability of linear and affine hashing. -/

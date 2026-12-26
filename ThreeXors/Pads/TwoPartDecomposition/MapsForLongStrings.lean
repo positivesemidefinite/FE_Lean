@@ -3,6 +3,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.DecodingFromTiles
 public import ThreeXors.Pads.TwoPartDecomposition.LiftingLinearForms
 public import ThreeXors.Pads.TwoPartDecomposition.ParityCheckMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Exposing maps for long strings
@@ -110,7 +111,7 @@ theorem longSt (Ti : Halving.SampleSetsExist) : LongExposingMaps := by
       have c4 := card_filter_add_card_filter_not (s := (univ : Finset (A × Fin a))) fun k => pull (oI k.1) (em x) ≠ 0
       rw [card_univ, μ] at c4
       rw [mul_assoc] at c3
-      dsimp only at *; omega
+      dsimp -failIfUnchanged only at *; omega
   -- Decode up to #A * a / 64 errors.
   obtain ⟨V, V0, hV⟩ :=
     decode (e := #A * a / 64) (s := #S) mask hγ oI oJ (onTiles B₀ oI oJ (inv f)) (fun i l => f (i, l))

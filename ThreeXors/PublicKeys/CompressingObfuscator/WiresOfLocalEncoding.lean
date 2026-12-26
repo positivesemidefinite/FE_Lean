@@ -6,6 +6,7 @@ public import Foundations.Circuit.Local
 public import Foundations.Math.Rank
 public import Foundations.Program.Vectors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Local encodings

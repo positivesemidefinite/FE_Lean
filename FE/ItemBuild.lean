@@ -2,6 +2,7 @@ module
 public import FE.ItemTests
 public import FE.RowCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Local implementation requirements in terms of actual deterministic

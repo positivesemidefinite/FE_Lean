@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ErrorTermsAndRoots
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The objects that occur (Definitions 26.7 and 26.14 to 26.21)

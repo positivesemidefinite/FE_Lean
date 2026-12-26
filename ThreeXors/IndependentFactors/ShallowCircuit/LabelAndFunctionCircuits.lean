@@ -27,6 +27,7 @@ public import Foundations.Prob.Stream
 public import Foundations.Prob.Tree
 public import Foundations.Prob.XorLemma
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Circuit pairs

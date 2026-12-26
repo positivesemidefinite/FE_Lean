@@ -6,6 +6,7 @@ public import ThreeXors.IndependentFactors.Shifts.Windows.RemaindersOfNormalForm
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemaindersOfPosts
 public import ThreeXors.IndependentFactors.Shifts.Windows.SymbolsOfRemainders
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Remainders are cancellable

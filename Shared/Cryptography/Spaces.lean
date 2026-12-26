@@ -2,6 +2,7 @@ module
 public import Shared.Complexity.PolyTime.Bits.Space
 public import Shared.Cryptography.Definitions.Attackers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Numbers, residues and optional values as bit strings

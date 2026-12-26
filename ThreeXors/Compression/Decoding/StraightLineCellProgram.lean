@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.TableOfCellProgram
 public import ThreeXors.Compression.Encoding.GuessAndCheck
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A cell program as a straight-line program

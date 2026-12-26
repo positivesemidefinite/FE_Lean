@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.ComposingCopies
 public import ThreeXors.IndependentFactors.CopyAndOpen.IntersectionsInCopyWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of openings and of copied unknown terms are large

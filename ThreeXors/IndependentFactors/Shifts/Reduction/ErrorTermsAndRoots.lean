@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ProgramsAndSites
 public import ThreeXors.IndependentFactors.Shifts.Reduction.SettingAndColors
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.OpeningAtManyNames
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Wires, unknown terms and roots (Sections 26.4 and 26.5)

@@ -4,6 +4,7 @@ public import ThreeXors.Compression.Noise.AbsorptionAndTranslation
 public import ThreeXors.Compression.NoiseSystem.NoiseFromBitStrings
 public import ThreeXors.Compression.NoiseSystem.SystemWithCoins
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From noise specifications to a noise system

@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Rows.AffineFormsOfReduction
 public import ThreeXors.IndependentFactors.Rows.EmbeddingIntoColumns
 public import ThreeXors.IndependentFactors.Rows.HybridOverColumns
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The distribution of the forms for rows
@@ -231,7 +232,7 @@ theorem ideal (hn : len (w.Wire V → I → Table X) ≤ n) (hs : s' + n * (n + 
   refine (congrArg (· ≈[_, _] _) change).mpr (Indist.bind _ fun x => ?_)
   simp only [hδ]
   exact (indist_columns w.rank c (indist_fill p) (t := fun q => other p κ c val out x fun γ => q (.inr γ))
-    (fun q u i _ => other_mem p runs x _ u i) (fun q q' v h => by dsimp only; rw [funext h])
+    (fun q u i _ => other_mem p runs x _ u i) (fun q q' v h => by dsimp -failIfUnchanged only; rw [funext h])
     (fun q q' γ h => other_congr p runs x γ h) hn hs).map_proj (f := fun cols => (cols, point p c x)) (by fun_prop)
 
 end Pke.IndependentFactors.Print

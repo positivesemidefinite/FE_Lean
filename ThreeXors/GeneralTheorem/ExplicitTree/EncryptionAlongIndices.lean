@@ -3,6 +3,7 @@ public import ThreeXors.Background.Translation.CircuitsSchemesAndMachines
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.GeneralTheorem.Parameters.ObfuscationFromTwoScales
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One scheme along a sequence of indices

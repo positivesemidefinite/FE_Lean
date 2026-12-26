@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.OccurringSymbols
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemainderWindowsAndClasses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The vertices in a remainder
@@ -149,7 +150,8 @@ theorem dataOf_mem_nextNodes {A : S.Ent → S.P} (hA : ∀ x, A x ∈ S.Sp x) (d
     S.dataOf A u d ∈ supported S.Tb (S.NextNodes u) := by
   have : S.dataOf A u d ∈ S.admitted d.1.1.use := (Submodule.mem_inf.1 (hA (.inl ⟨d.1, d.2.1⟩))).1
   rw [d.2.2] at this
-  exact supported_mono (t := S.NextNodes u) (fun _ h => ⟨h.1.mono (Nat.le_succ _), h.2.next⟩) this
+  refine supported_mono (t := S.NextNodes u) ?_ this
+  exact fun _ h => ⟨h.1.mono (Nat.le_succ _), h.2.next⟩
 
 /-- The roots of the posts of the shares belong to the batch. -/
 theorem cp_mem_nextNodes (u : S.In) (ty o c β) : (S.cp u ty o c, β) ∈ S.NextNodes u.1 :=

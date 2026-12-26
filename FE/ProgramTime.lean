@@ -3,6 +3,7 @@ public import FE.EncryptTime
 public import FE.KeyTime
 public import FE.CompactFamilies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two probabilistic algorithms use only the ordinary (unpunctured)

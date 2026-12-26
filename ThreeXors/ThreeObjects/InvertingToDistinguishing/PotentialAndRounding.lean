@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PredictorsAndVotes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Good pairs and rounding (Steps 2 and 3 of Lemma 15.14)

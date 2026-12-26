@@ -4,6 +4,7 @@ public import Foundations.Bits.Binary
 public import Foundations.Prob.Keeps
 public import Foundations.Prob.Plant
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The path-hiding encoding

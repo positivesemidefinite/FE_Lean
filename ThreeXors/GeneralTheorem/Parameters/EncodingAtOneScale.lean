@@ -11,6 +11,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 public import ThreeXors.ThreeObjects.HintProblem.LabelsFromOutputBlocks
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A noisy encoding from a public random string

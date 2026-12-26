@@ -1,6 +1,7 @@
 module
 public import FE.ReadLimit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A circuit bound on the exceptional part of the sender family,

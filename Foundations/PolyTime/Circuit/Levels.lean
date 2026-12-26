@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Circuit.Threshold
 public import Foundations.PolyTime.Program.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Threshold gates in levels: at each level each vertex has a value, which is a threshold of the values

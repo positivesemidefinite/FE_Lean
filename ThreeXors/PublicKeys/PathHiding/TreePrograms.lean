@@ -3,6 +3,7 @@ public import Foundations.Bits.Strings
 public import Foundations.Prob.Tree
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Tree programs and their encodings

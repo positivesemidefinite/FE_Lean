@@ -3,6 +3,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.Pads.TwoPartDecomposition.TwoPartFormCriterion
 public import ThreeXors.ThinTables.Tables.PointAlongCut
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Pads from a matrix with a two-part identity

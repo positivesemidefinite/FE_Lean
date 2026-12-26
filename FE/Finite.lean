@@ -1,6 +1,7 @@
 module
 public import FE.Publish
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The finite reduction, isolating the remaining hypotheses. Both scales

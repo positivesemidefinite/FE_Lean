@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorAtPrescribedCut
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Changing the terms of a generator family

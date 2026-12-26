@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Garbling.HardwiringHiddenInputs
 public import ThreeXors.PublicKeys.PathHiding.EncodingRunningTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Applying the obfuscator to node programs

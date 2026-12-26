@@ -10,6 +10,7 @@ public import ThreeXors.IndependentFactors.ShallowCircuit.FamiliesOfAffineForms
 public import ThreeXors.IndependentFactors.ShallowCircuit.MonotonicityOfCarrying
 public import ThreeXors.ThreeObjects.HintProblem.PlantedLabelsAndChains
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Rows are pseudorandom

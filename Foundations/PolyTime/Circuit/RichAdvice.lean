@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Circuit.GateAdvice
 public import Foundations.PolyTime.Machine.PolyBd
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Advice that is small yet rich enough: numbers and circuits bounded by a number `N` are included in the

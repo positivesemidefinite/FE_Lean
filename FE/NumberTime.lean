@@ -3,6 +3,7 @@ public import FE.Timings
 public import FE.Dyadic
 public import Shared.Complexity.PolyTime.Binary.ZMod
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The bit order of the dyadic seed and the residue alphabet
@@ -37,7 +38,7 @@ theorem number_time (hd : PTime e d) {x : ∀ i, Str (d i)} (h : PTime e x) :
 
 theorem modulus_time (hd : PTime e d) : PTime e fun i => modulus (d i) := by
   refine PTime.powNat (.const 2) (bits hd) (((hd.addNat (.const 1)).powConst 8).pbound.of_le fun i => ?_)
-  dsimp only
+  dsimp -failIfUnchanged only
   unfold ell
   rw [pow_mul']
   apply Nat.pow_le_pow_left

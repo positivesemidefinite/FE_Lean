@@ -134,7 +134,7 @@ theorem ex_sub_le_mul_pr_gt (μ : Law α) {φ : α → ℝ} {M : ℝ} (h : ∀ a
     μ.ex φ - c ≤ (M - c) * μ.pr fun a => c < φ a := by
   classical
   have := μ.ex_mono (φ := φ) (ψ := fun a => if c < φ a then M else c) fun a => by
-    dsimp only
+    dsimp -failIfUnchanged only
     split_ifs with hc; exacts [h a, not_lt.1 hc]
   rw [ex_ite] at this
   linarith

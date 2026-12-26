@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.Obfuscation.ObfuscatorFromBiasedEncodings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscation from an encoding and a generator

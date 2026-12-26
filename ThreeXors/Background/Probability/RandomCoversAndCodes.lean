@@ -3,6 +3,7 @@ public import Foundations.Prob.Hits
 public import Foundations.Prob.Independent
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Covering all demands, and sets with small intersections
@@ -51,7 +52,7 @@ theorem pr_le_card_filter_le {ι : Type} [Finite ι] {Ω : ι → Type} [∀ i, 
         refine Law.pr_exists_le_card_mul_const _ fun ⟨t, ht⟩ => ?_
         obtain ⟨sub, rfl⟩ := mem_powersetCard.1 ht
         rw [pr_unif_forall_mem, ← prod_const]
-        exact prod_le_prod (fun _ _ => Law.pr_nonneg ..) fun i hi => hE i (sub hi)
+        exact prod_le_prod₀ (fun _ _ => Law.pr_nonneg ..) fun i hi => hE i (sub hi)
     _ ≤ 2 ^ (2 * u) * (1 / 16) ^ u := by
         rw [Fintype.card_coe, card_powersetCard]
         gcongr

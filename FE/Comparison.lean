@@ -22,7 +22,7 @@ omit [Finite W] [Nonempty W] [Bits U] [Bits V] [Bits W] [Bits M] in
 theorem direct_eq (m : M) (t : Str b) :
     D.direct A i Q (m,t) = (unif (IDs Q l)).ex (D.start A i m t) := by
   unfold direct start
-  dsimp only
+  dsimp -failIfUnchanged only
   rw [Law.ex_comm (unif (IDs Q l))]
   apply Law.ex_congr
   intro r
@@ -55,7 +55,7 @@ theorem roots (sec : D.Security S η ε γ δ) (cost : D.Costs A i Q S)
   apply Law.abs_ex_sub_le_const
   intro r
   unfold rootTest
-  dsimp only
+  dsimp -failIfUnchanged only
   rw [Law.ex_comm (unif (Bundle n k))]
   apply Law.abs_ex_sub_le_const
   intro u

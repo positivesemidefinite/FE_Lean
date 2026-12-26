@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.OpeningAtOneCut
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Opening a vertex at many names

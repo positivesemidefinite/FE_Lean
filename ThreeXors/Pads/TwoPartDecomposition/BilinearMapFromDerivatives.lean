@@ -3,6 +3,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.DescentOnDerivatives
 public import ThreeXors.Pads.TwoPartDecomposition.MaskFromServedProducts
 public import ThreeXors.Pads.TwoPartDecomposition.StringsAsPolynomials
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The short exposing map

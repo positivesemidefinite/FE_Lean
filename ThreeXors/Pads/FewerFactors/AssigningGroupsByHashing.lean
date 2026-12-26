@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.FewerFactors.ValuesAtMovedPoints
 public import ThreeXors.ThinTables.Tables.CriterionForBlindness
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Probes

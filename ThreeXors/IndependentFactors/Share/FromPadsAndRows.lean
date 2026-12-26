@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Share.CountingAggregatesAndRows
 public import ThreeXors.IndependentFactors.Share.OneStepFromRows
 public import ThreeXors.IndependentFactors.Share.WindowsOfOneRound
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The sharing is secure

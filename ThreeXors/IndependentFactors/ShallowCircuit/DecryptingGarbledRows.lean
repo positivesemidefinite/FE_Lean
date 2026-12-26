@@ -4,6 +4,7 @@ public import ThreeXors.Background.Garbling.MaskedGateRows
 public import ThreeXors.IndependentFactors.RunningTime.RootClassesAndColors
 public import ThreeXors.ThreeObjects.HintProblem.ReductionsBetweenHintProblems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Garbling the circuit of the hint problem
@@ -60,7 +61,7 @@ theorem acyclic_encryptions_look_uniform {α β ι K Ad Post : Type} [Bits α] [
     (A := fun i => β × ({p // own p = i} → α)) rk (e := fun _ => ε) (s := s)
     (P := fun k i => (G i (k i), fun p => g k p.1 + F i (k i) (ad p.1))) (Y := fun i c => (G i c.1, c.2))
     (fun i k k' h1 h2 => by
-      dsimp only; rw [h1]
+      dsimp -failIfUnchanged only; rw [h1]
       exact Prod.ext rfl (funext fun p => congrArg (· + _) (hdep p.1 k k' fun j hj => h2 j (p.2 ▸ hj))))
     fun i k => by
       have same (c) (p : {p // own p = i}) : g (Function.update k i c) p.1 = g k p.1 :=
@@ -135,7 +136,7 @@ theorem inactive_rows_look_uniform [Fintype I] [Fintype Γ] [DecidableEq Γ] [Fi
     (g := fun k τ => msg (plant₂ κ ν k (.inr τ.1)) τ + if first τ then pad (plant₂ κ ν k (N.right τ.1) τ.2.2) (τ, 1)
       else pad (plant₂ κ ν k (N.left τ.1) τ.2.1) (τ, 0)) fun τ k k' hk => by
         simp only [← Fin.lt_def, Fin.rev_lt_rev] at hk
-        dsimp only; rw [show plant₂ κ ν k (.inr τ.1) = plant₂ κ ν k' (.inr τ.1) from
+        dsimp -failIfUnchanged only; rw [show plant₂ κ ν k (.inr τ.1) = plant₂ κ ν k' (.inr τ.1) from
           funext fun a => key_congr k k' _ a (.inr (hk _ (before _ _ (by split_ifs <;> simp))))]
         split_ifs at hk ⊢ with hτ
         · rw [key_congr k k' _ _ (hτ.imp_right fun lt => hk _ lt.2)]

@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.RunningTime.RootCodesAndSupports
 public import ThreeXors.IndependentFactors.RunningTime.TargetsOfCodes
 public import Foundations.PolyTime.Calculus.Multiset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Writing down the objects of the reduction

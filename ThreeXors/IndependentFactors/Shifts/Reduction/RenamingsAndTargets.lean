@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.GridCutsAndContents
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ColorsOfNodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The conditions for the normal form of a batch (from Lemma 26.32)

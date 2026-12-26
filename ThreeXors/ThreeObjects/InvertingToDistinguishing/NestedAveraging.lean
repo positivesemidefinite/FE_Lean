@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Background.Probability.AveragingAndRepetition
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Separating the samples from the coins

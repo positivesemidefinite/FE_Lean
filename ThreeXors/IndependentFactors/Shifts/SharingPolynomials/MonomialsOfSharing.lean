@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.IdentityOfSharing
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The monomials of the symbolic sharing

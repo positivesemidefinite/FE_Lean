@@ -9,6 +9,7 @@ public import Foundations.Prob.Hits
 public import Foundations.Prob.Independent
 public import Foundations.Prob.Sample
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The setting of the reduction (Sections 26.1 and 26.2)

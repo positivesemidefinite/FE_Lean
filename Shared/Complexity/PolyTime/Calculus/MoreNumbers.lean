@@ -90,7 +90,7 @@ theorem ediv_eq_natAbs_div (x y : ℤ) : x / y =
 @[ptime] theorem PTime.listSumInt {l : α → List ℤ} (hl : PTime e l) : PTime e fun a => (l a).sum := by
   refine .of_sub (m := fun a => ((l a).map fun z => z.toNat).sum) (n := fun a => ((l a).map fun z => (-z).toNat).sum)
     (by ptime) (by ptime) fun a => ?_
-  dsimp only
+  dsimp -failIfUnchanged only
   induction l a with
   | nil => rfl
   | cons z l ih =>

@@ -2,6 +2,7 @@ module
 public import FE.OrderedJob
 public import FE.ParametersTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 /-! An expanded method with uniformly generated ordinary descriptions.
 The other branches retain the joint specialization bound. -/
@@ -57,7 +58,7 @@ theorem generated (G : Generator u) (hk : 0 < κ) (hu : 0 < u) (ob : Obfuscation
   have gate (v) (x) : HasCirc (A.item v x) (priceAt u (2*a)) := by
     exact programmed_cost F ha hp hn hL hd D rfl j v x
   have hy : len F2 ≤ priceAt u (2*a) := by
-    rw [len_F2]; unfold priceAt itemPrice; dsimp only; omega
+    rw [len_F2]; unfold priceAt itemPrice; dsimp -failIfUnchanged only; omega
   have active (v i i' e t) : HasCirc (fun w : Live F.f p (longSeed d) × Str p =>
       A.item v (i,i',e,.inr (t,w.1)) w.2) (priceAt u (2*a)) := by
     exact joint_program F ha hp hn hL hd hu D rfl j v i i' e t

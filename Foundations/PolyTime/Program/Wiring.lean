@@ -3,6 +3,7 @@ public import Foundations.PolyTime.Bits.Space
 public import Foundations.PolyTime.Program.Vector
 public import Foundations.PolyTime.Search.Codable
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Relates uniform programs over F2 to path sums with affine entries and to a universal program, proves

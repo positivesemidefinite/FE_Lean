@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.SettingAndColors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Finitely many holders have a color
@@ -49,7 +50,7 @@ private theorem finList (α : Type) [Finite α] (n : ℕ) :
   exact ⟨⟨⟨l.length,hl⟩,l.get⟩,List.ofFn_get _⟩
 
 instance [Finite Ty] (s n : ℕ) : Finite {c : NodeClass (RC R) Ty // (Owner.cls c).holderColor s n ≠ none} := by
-  refine ((RC.finite_valid R s n).prod (finList (Role Ty) (2 * R))).subset (s := {c | _}) fun c h => ?_
+  refine (((RC.finite_valid R s n).prod (finList (Role Ty) (2 * R))).subset (t := {c | (Owner.cls c).holderColor s n ≠ none}) (fun c h => ?_)).to_subtype
   obtain ⟨valid, short⟩ : c.1.Valid s n ∧ c.2.length < c.1.run.length := by
     simpa [Owner.holderColor, classColor] using show (Owner.cls c).holderColor s n ≠ none from h
   exact ⟨valid, short.trans_le c.1.length_run_le⟩
@@ -59,7 +60,7 @@ instance [Finite Ty] (s n : ℕ) : Finite {o : Owner R Ty // o.holderColor s n �
   let f : {c : NodeClass (RC R) Ty // (Owner.cls c).holderColor s n ≠ none} ⊕ (Fam R × Bool) × Fin N × Fin N × Fin 4 →
     Owner R Ty := Sum.elim (.cls ·) fun ((h, a), i, j, t) => ![.ren h i j a, .sh i, .stair i, .pl h i] t
   let z : Fin N := ⟨0, by omega⟩
-  refine (Set.finite_range f).subset (s := {o | _}) ?_
+  refine ((Set.finite_range f).subset (t := {o | o.holderColor s n ≠ none}) ?_).to_subtype
   rintro (c | ⟨h, i, j, a⟩ | i | i | ⟨h, i⟩) (v : _ ≠ none)
   · exact ⟨.inl ⟨c, v⟩, rfl⟩
   all_goals simp only [Owner.holderColor, ne_eq, ite_eq_right_iff, reduceCtorEq, imp_false, not_not] at v

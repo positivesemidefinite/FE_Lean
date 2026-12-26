@@ -137,7 +137,7 @@ theorem IsAffine.of_additive [AddCommGroup α] [LinearBits α] [AddCommGroup β]
   classical
   -- output bit `j` of `f`, written as a linear form in the coordinates
   let φ : (Idx α → F2) →+ F2 := AddMonoidHom.mk' (fun v => bit j (f ((bitsEquiv α).symm v))) fun u v => by
-    dsimp only
+    dsimp -failIfUnchanged only
     rw [map_add, h, LinearBits.bit_add]
   refine (isAffine_iff (f := fun x => bit j (f x))).2 ⟨0, fun i => φ (Pi.single i 1), fun x => ?_⟩ ()
   have hx : bit j (f x) = φ.toZModLinearMap 2 (bits x) :=

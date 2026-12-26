@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.PostingOneFactor
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Opening many vertices at one cut

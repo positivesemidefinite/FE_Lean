@@ -1,6 +1,7 @@
 module
 public import FE.Dynamic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 /-! Reduction for a single construction. N bounds the requests in an
 observer's reduction. The construction and the issue algorithm never use N. -/

@@ -22,7 +22,7 @@ theorem QueryCirc.wrap [Nonempty Q] {A : (Q' → R') → α → β} (h : QueryCi
   refine ⟨(circ.wrap hq hr).mono le,
     fun j O x => if h : j.1 < s then q (p ⟨j, h⟩ (fun y => r (O (q y), y)) x) else idle, fun j => ?_,
     fun O O' x same => determined _ _ x fun j => ?_⟩
-  · dsimp only
+  · dsimp -failIfUnchanged only
     split_ifs with h
     · exact fun δ _ O c hO => hq.comp_circ ((((hp ⟨j, h⟩).wrap hq hr).mono le) δ O c hO)
     · exact (IsProj.const idle).hasCirc.oracleCirc

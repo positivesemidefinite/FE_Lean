@@ -11,6 +11,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 public import ThreeXors.PublicKeys.PathHiding.MonotonicityOfEncodings
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Weakening the depth and the level of pads

@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.Hybrids.ShownTablesLookUniform
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CountingAndNaming
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NamesFromNumberings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The number of aggregates, and (Size bounds)

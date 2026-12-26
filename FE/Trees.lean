@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import FE.Scheme
 public import Shared.Cryptography.Pseudorandom.Puncturing
 @[expose] public section
@@ -27,9 +28,7 @@ theorem collisions (Q l : ℕ) :
     (unif (Fin Q → Str l)).pr (fun j => ¬Function.Injective j) ≤ (Q.choose 2:ℝ)/2^l := by
   simpa [Str,F2,ZMod.card] using pr_not_injective_le_choose (ι := Fin Q) (α := Str l)
 
-abbrev Siblings (b k : ℕ) := PuncturedKey 1 b (Str k)
 variable (G : Str k → Str k × Str k)
-def leaf (expand : Str k → Y) (r : Str k) (t : Str b) := expand (ggm G r (List.ofFn t))
 def cut (r : Str k) (t : Str b) := ggmPuncture G r (fun _ : Fin 1 => t)
 def off (expand : Str k → Y) (p : Siblings b k) (u : Str b) := expand (ggmPunctured G p u)
 

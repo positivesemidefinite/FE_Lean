@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Program.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Defines the code of a proposition as the code of its truth value. -/

@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSystem.NoiseFromBitStrings
 public import ThreeXors.Compression.RunningTime.ComputedNoiseIndices
 public import ThreeXors.ThinTables.RunningTime.SamplersFromWindowLists
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Writing the circuits of the noise

@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 public import ThreeXors.ThinTables.Tables.ScalingAndMixing
 public import ThreeXors.ThinTables.Windows.DimensionBound
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Indexing components by names

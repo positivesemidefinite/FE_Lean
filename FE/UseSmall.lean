@@ -1,6 +1,7 @@
 module
 public import FE.SmallPrograms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The internal scale constraints follow from the explicit output

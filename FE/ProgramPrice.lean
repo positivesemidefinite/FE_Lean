@@ -1,6 +1,7 @@
 module
 public import FE.ReaderCircuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Exact dimensions for the two programs before the item compiler.

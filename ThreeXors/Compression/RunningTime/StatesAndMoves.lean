@@ -7,6 +7,7 @@ public import Foundations.PolyTime.Calculus.Tactic
 public import Foundations.Prob.Hiding
 public import Foundations.Prob.Plant
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing states and moves

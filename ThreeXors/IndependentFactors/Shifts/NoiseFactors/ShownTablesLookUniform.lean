@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.HybridsByRank
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.KeysAndTheirTables
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.TablesBlindToWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Hiding for the noise factors

@@ -2,6 +2,7 @@ module
 public import FE.PuncturedPrograms
 public import FE.TagLaw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Dynamic.Construction

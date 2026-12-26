@@ -6,6 +6,7 @@ public import ThreeXors.PublicKeys.CompressingObfuscator.IndependentCopies
 public import ThreeXors.ThreeObjects.MatrixAndFunction.CircuitForOneEntry
 public import ThreeXors.ThreeObjects.MatrixAndFunction.SecurityOfWeakFunction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a composed generator to the matrix and the function

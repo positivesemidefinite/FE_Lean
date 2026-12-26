@@ -62,8 +62,8 @@ theorem chain_map (φ : V → V') {gate' : ℕ → ℕ → V' → V' → V'} {W 
     (h : ∀ i < W, n ≤ i → ∀ j < i, ∀ a b, φ (gate i j a b) = gate' i j (φ a) (φ b)) :
     ∀ i < W, φ (chain start gate x i) = chain (φ start) gate' (fun a => φ (x a)) i :=
   chain_induction (P := fun i v => φ v = chain (φ start) gate' (fun a => φ (x a)) i)
-    (Q := fun i k v => φ v = link (φ start) gate' (fun a => φ (x a)) i k) (fun a => by dsimp only; rw [chain_of_lt _ _ _ a.2])
-    (fun _ _ _ => (link_zero ..).symm) (fun i hi hn j hj a b ha hb => by dsimp only; rw [link_succ, h i hi hn j hj, ha, hb])
+    (Q := fun i k v => φ v = link (φ start) gate' (fun a => φ (x a)) i k) (fun a => by dsimp -failIfUnchanged only; rw [chain_of_lt _ _ _ a.2])
+    (fun _ _ _ => (link_zero ..).symm) (fun i hi hn j hj a b ha hb => by dsimp -failIfUnchanged only; rw [link_succ, h i hi hn j hj, ha, hb])
     fun _ hn _ ha => ha.trans (chain_of_le _ _ _ hn).symm
 
 variable {gate} in

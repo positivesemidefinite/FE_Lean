@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSystem.AllocationOfCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The signature is small and has enough names

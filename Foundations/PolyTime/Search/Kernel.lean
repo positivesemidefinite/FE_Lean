@@ -2,6 +2,7 @@ module
 public import FE.Base
 public import Foundations.PolyTime.Search.Solve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! For a family of vectors: equations defining its span, its space of linear relations, a basis, and its rank. -/

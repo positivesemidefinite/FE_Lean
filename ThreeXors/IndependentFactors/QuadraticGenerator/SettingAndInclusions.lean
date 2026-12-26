@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorOnSpaces
 public import ThreeXors.IndependentFactors.Rows.RowsAndTheirWindows
 public import ThreeXors.ThreeObjects.HintProblem.GeneralizedHintProblem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The setting of the reduction

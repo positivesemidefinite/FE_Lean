@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 public import ThreeXors.IndependentFactors.Share.WindowsOfOneRound
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.WindowsOfOneStep
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Split masks and the sharing on a set system

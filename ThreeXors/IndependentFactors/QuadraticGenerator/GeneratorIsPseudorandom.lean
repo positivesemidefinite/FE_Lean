@@ -31,6 +31,7 @@ public import Foundations.Prob.Sample
 public import Foundations.Prob.SharedCirc
 public import Foundations.Prob.Transpose
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The quadratic generator is pseudorandom
@@ -152,7 +153,7 @@ theorem share_holds
   refine ((Φ.fall lam Λ).holds_fall _ _ hε hε pad (fun b' _ => law _ (Λ.dep_le _)) fun b' _ => .trans ?_ few).mono
     (fun _ _ => id) le_rfl ?_
   · exact add_succ_le_pow Φ.two_le_card_chunk ((Φ.fall lam Λ).card_row_le b') (((Φ.fall lam Λ).card_col_le b').trans
-      (Nat.pow_le_pow_right (two_pos.trans_le Φ.two_le_card_chunk) (by dsimp only; omega)))
+      (Nat.pow_le_pow_right (two_pos.trans_le Φ.two_le_card_chunk) (by dsimp -failIfUnchanged only; omega)))
   · exact le_of_eq_of_le (by push_cast; ring) (mul_le_pow_mul this hε)
 
 end Frame

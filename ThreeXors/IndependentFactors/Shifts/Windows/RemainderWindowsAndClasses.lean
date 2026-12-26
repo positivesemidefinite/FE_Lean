@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.DataOfErrorTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # What a remainder looks like

@@ -21,6 +21,7 @@ public import Foundations.Prob.SharedCirc
 public import Foundations.Prob.Stream
 public import Foundations.Prob.XorLemma
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Giving a layered circuit a prescribed shape

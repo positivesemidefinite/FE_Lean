@@ -1,6 +1,7 @@
 module
 public import FE.Chosen
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 /-! All size bounds refer to the very same methods that the algorithms
 compute. Only the eventual gate-count estimates depend on the clock. -/

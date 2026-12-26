@@ -2,6 +2,7 @@ module
 public import FE.TapeFits
 public import FE.ControllerReduction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Sampling the garbled table and assembling the visible rows for either

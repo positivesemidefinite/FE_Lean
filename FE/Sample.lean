@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import FE.Gaussian
 public import FE.Masks
 @[expose] public section
@@ -51,40 +52,9 @@ theorem finite_sample (hd : 0 < d) :
   rw [div_le_div_iff₀ (by positivity) (by positivity),one_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (by positivity)
 
-abbrev Secret (d : ℕ) := Fin d → ZMod (modulus d)
-def binary {d : ℕ} (z : ZMod (modulus d)) : Str (ell d) :=
-  fun i => (z.val / 2^i.val : ℕ)
-
-theorem binary_bijective (d : ℕ) : Function.Bijective (binary (d := d)) := by
-  apply (Fintype.bijective_iff_injective_and_card _).mpr
-  refine ⟨?_,by rw [ZMod.card,Fintype.card_pi_const,ZMod.card]; rfl⟩
-  intro u v h
-  apply ZMod.val_injective
-  apply Nat.eq_of_testBit_eq
-  intro i
-  rw [Nat.testBit_eq_decide_div_mod_eq, Nat.testBit_eq_decide_div_mod_eq]
-  by_cases hi : i < ell d
-  · have eq := congrArg (ZMod.val (n := 2)) (congrFun h ⟨i,hi⟩)
-    simp only [binary, ZMod.val_natCast] at eq
-    rw [eq]
-  · have hm : modulus d ≤ 2^i := Nat.pow_le_pow_right (by decide) (le_of_not_gt hi)
-    rw [Nat.div_eq_of_lt (u.val_lt.trans_le hm),Nat.div_eq_of_lt (v.val_lt.trans_le hm)]
 
 
-/-- Parse the first d consecutive blocks as little-endian secrets.
-The remaining bits are the sampler seed. -/
-def seedEquiv (d : ℕ) : Str (shortSeed d) ≃ Secret d × Str (coins d) :=
-  let split : Str (shortSeed d) ≃ Str (d * ell d) × Str (coins d) :=
-    (Equiv.arrowCongr finSumFinEquiv.symm (Equiv.refl F2)).trans
-      (Equiv.sumArrowEquivProdArrow _ _ _)
-  let parse : Str (d * ell d) ≃ (Fin d → Str (ell d)) :=
-    ⟨fun f i j => f (finProdFinEquiv (i,j)),
-      fun f i => f (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2,
-      fun f => funext fun i => congrArg f (finProdFinEquiv.apply_symm_apply i),
-      fun f => by funext i j; simp⟩
-  let read := Equiv.ofBijective _ (binary_bijective d)
-  split.trans ((parse.trans (Equiv.arrowCongr (Equiv.refl (Fin d)) read.symm)).prodCongr
-    (Equiv.refl _))
+
 
 theorem wire_seed (d : ℕ) : IsProj (seedEquiv d) := by
   rintro (⟨i,j⟩|⟨i,_⟩)
@@ -97,8 +67,6 @@ theorem wire_seed (d : ℕ) : IsProj (seedEquiv d) := by
     exact (congrFun (read.apply_symm_apply w) h).symm
   · exact Or.inl ⟨⟨finSumFinEquiv (.inr i),()⟩,rfl⟩
 
-def raw (f : Str (coins d) → Reply d) (A : PublicMatrix d) (x : Str (shortSeed d)) :=
-  A.mulVec (seedEquiv d x).1 + f (seedEquiv d x).2
 
 def publicLaw (f : Str (coins d) → Reply d) :=
   (unif (PublicMatrix d)).bind fun A => law fun x => (A,raw f A x)

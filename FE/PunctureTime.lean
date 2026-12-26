@@ -2,6 +2,7 @@ module
 public import FE.GarbleTime
 public import Shared.Complexity.PolyTime.Calculus.MoreLists
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the sibling table and locating the off-path seed operate

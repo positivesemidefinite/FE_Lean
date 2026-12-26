@@ -3,6 +3,7 @@ public import ThreeXors.Compression.Decoding.StraightLineCellProgram
 public import ThreeXors.Compression.Encoding.BiasOfEncoding
 public import ThreeXors.Compression.Encoding.EncodingHidesInput
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The encoding of a cell program

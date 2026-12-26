@@ -106,7 +106,7 @@ theorem placementStatement : CircuitsHaveDescriptions := by
   refine ⟨fun c q => let r := (rowEquiv _).symm q; (G'.entry s r.1 r.2.1 r.2.2.1 r.2.2.2).elim id fun j =>
     bit (e.symm j) c, .pi fun q => ?_, fun c x => funext fun o => (run_tables (fun i j a b =>
       (G'.entry s i j a b).elim id _) x o).trans ((G'.wire_out _ x hn (by omega) o).trans ?_)⟩
-  · dsimp only
+  · dsimp -failIfUnchanged only
     generalize G'.entry s _ _ _ _ = v
     cases v
     exacts [.const _, IsProj.id.bit _]

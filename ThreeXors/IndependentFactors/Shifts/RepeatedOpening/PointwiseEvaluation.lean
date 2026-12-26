@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.PolynomialsInSymbols
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Polynomials are evaluated point by point

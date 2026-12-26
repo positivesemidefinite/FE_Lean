@@ -1,6 +1,7 @@
 module
 public import FE.ReadTest
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Bound all reader continuation tests at once. The request itself is

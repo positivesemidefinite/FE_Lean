@@ -1,6 +1,7 @@
 module
 public import FE.Referee
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Composition of one-list modular lookups, using the grouping and

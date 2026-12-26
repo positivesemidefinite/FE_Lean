@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.ListingStackPrograms
 public import ThreeXors.IndependentFactors.RunningTime.NoiseFactorIndices
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CountingAndNaming
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the sites of the noise factors

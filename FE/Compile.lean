@@ -1,6 +1,7 @@
 module
 public import FE.Descriptions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A common padding of an entire family of circuits. On all inputs,

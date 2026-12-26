@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Rows.RowsWithRevealedFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Adding products and additional sets

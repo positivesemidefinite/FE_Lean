@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Translation.SumsProgramsAndCircuits
 public import ThreeXors.Statements.LocalGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The security of a generator with a public index, as the working statements write it (`Local.Fools`), is

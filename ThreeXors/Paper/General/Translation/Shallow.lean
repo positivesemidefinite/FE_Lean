@@ -4,6 +4,7 @@ public import ThreeXors.Background.Translation.SumsAndAffineForms
 public import ThreeXors.ThreeObjects.MatrixAndFunction.FunctionAndHintHypotheses
 public import Shared.Algebra.MvPolynomial.Functions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Shallow weak pseudorandom functions in three forms
@@ -152,7 +153,7 @@ theorem hasBranchingProgram_of_hasProg (h : Pke.HasProg f B) : HasBranchingProgr
   refine ⟨fun i j => if h : i < B + 1 ∧ j < B + 1 then A ⟨i, h.1⟩ ⟨j, h.2⟩ else 0,
     fun j => if h : j < B + 1 then fun x => Pke.nodeSum (A · · x) ⟨j, h⟩ else 0, fun i j => ?_, ?_, fun j pos => ?_,
     (dif_pos B.lt_succ_self).trans (funext paths).symm⟩
-  · dsimp only
+  · dsimp -failIfUnchanged only
     split
     exacts [degree_le_one_of_isAffine (affine _ _), HasDegreeLEIn.const 0]
   · exact (dif_pos B.succ_pos).trans (funext fun _ => Pke.nodeSum_zero _)

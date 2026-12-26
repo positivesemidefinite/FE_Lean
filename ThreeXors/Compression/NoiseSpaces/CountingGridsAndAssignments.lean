@@ -4,6 +4,7 @@ public import ThreeXors.Compression.NoiseSpaces.TracksColorsAndGrids
 public import ThreeXors.ThinTables.Windows.LargeIntersections
 public import Foundations.Math.CardEx
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting grids and reference labels

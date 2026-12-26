@@ -4,6 +4,7 @@ public import ThreeXors.PublicKeys.CompressingObfuscator.PolynomialTimeErrorRemo
 public import ThreeXors.PublicKeys.Encryption.EncryptionFromCompressingObfuscator
 public import ThreeXors.PublicKeys.Encryption.PublishingRandomString
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption from a compression scheme

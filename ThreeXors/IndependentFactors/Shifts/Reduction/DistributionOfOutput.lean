@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.IdentityAtCommonZ
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesAreAffine
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ViewOfDistinguisher
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The distribution of the output (Lemma 27.7(c))

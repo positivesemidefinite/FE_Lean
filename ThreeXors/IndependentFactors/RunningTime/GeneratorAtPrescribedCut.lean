@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.WindowsAtPrescribe
 public import ThreeXors.IndependentFactors.RunningTime.RelabeledSetSystems
 public import ThreeXors.IndependentFactors.RunningTime.WindowsOfGenerator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the generator family

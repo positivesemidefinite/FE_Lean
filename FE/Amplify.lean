@@ -1,6 +1,7 @@
 module
 public import FE.Threshold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bit-string publisher for any topology, followed by its
@@ -72,7 +73,7 @@ def circuit : Layout p k I (Idx (TapeFor f k)) (Idx (Message f k)) F2 (Str f.1) 
     let z := (bitsEquiv (Message f k)).symm y
     AnyInput.decode f pad z.1 z.2
   exact i t r := by
-    dsimp only
+    dsimp -failIfUnchanged only
     rw [show ∀ x : Message f k, (bitsEquiv (Message f k)).symm (bits x) = x
       from (bitsEquiv (Message f k)).symm_apply_apply]
     exact AnyInput.correct f pad _ _

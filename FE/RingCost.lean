@@ -2,6 +2,7 @@ module
 public import FE.Common
 public import Shared.Cryptography.Spaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A truth table here is only for one binary operation on two
@@ -43,7 +44,7 @@ theorem pick_cost (k : Str p) (v : X → Vec q p) (h : IsProj v) :
     by_cases b : k i = 1
     · simp only [b,if_true]; exact ((IsProj.apply i).comp h).hasCirc
     · simp only [b,if_false]; exact (IsProj.const _).hasCirc
-  simpa only [Finset.card_univ,Fintype.card_fin] using
+  simpa only [Finset.card_univ,Fintype.card_fin] using!
     sum_cost Finset.univ (fun i x => if k i = 1 then v x i else 0) hh
 
 def dot (a : Vec q d) (s : Vec q d) : ZMod q := ∑ i, a i * s i

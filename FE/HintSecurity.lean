@@ -1,6 +1,7 @@
 module
 public import FE.HintLaw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Reduction from a randomized worst-case hint solver to a

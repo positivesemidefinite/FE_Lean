@@ -6,6 +6,7 @@ public import ThreeXors.Background.Translation.CircuitsSchemesAndMachines
 public import ThreeXors.IndependentFactors.ShallowCircuit.LabelsOfSmallDepth
 public import ThreeXors.ThreeObjects.HintProblem.ReductionsBetweenHintProblems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A hard distribution of instances

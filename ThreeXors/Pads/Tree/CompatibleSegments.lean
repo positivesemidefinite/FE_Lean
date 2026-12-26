@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Pads.Tree.ShapeOfTree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Unused and compatible segments

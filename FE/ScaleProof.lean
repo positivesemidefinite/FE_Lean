@@ -1,6 +1,7 @@
 module
 public import FE.SharedPads
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Simultaneous application of all three parts of the general

@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.BranchingProgramO
 public import Foundations.PolyTime.Calculus.Tagged
 public import Foundations.PolyTime.Search.Few
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the stacks of a program
@@ -24,7 +25,7 @@ theorem Unif.PTime.listCases {α : Type} {e : α → Tree} {β γ : α → Type}
     {l : ∀ a, List (β a)} {f : ∀ a, List (β a) → γ a} (hl : PTime e l) (nil : PTime e fun a => f a [])
     (cons : PTime (ext e fun a => β a × List (β a)) fun p => f p.1 (p.2.1 :: p.2.2)) : PTime e fun a => f a (l a) :=
   PTime.congr (f := fun a => (l a).head?.elim (f a []) fun x => f a (x :: (l a).tail))
-    (hl.head?.optionElim nil cons⟪fun p => ⟨p.1, p.2, (l p.1).tail⟩⟫) fun a => by dsimp only; cases l a <;> rfl
+    (hl.head?.optionElim nil cons⟪fun p => ⟨p.1, p.2, (l p.1).tail⟩⟫) fun a => by dsimp -failIfUnchanged only; cases l a <;> rfl
 
 /-- Encodings of the wires and the edges. -/
 class IndependentFactors.Wires.IsCoded {X V : Type} (W : IndependentFactors.Wires X V) : Type where

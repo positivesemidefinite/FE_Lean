@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.Tree.ShapeOfTree
 public import Foundations.Math.Growth
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The sizes of the segments

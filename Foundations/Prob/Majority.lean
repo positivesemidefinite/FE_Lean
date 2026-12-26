@@ -44,7 +44,7 @@ theorem pr_card_le_card_not {E : ∀ i, Ω i → Prop} [∀ i, DecidablePred (E 
     _ ≤ ∏ i, (unif (Ω i)).ex (φ i) := by
         simpa only [div_one, ex_unif_prod] using (unif (∀ i, Ω i)).pr_ge_le
           (φ := fun ω => ∏ i, φ i (ω i)) (fun ω => prod_nonneg fun i _ => nonneg i (ω i)) one_pos
-    _ ≤ ∏ _i : ι, (1 - η ^ 2) := prod_le_prod (fun i _ => Law.ex_nonneg _ _ (nonneg i)) fun i _ => factor i
+    _ ≤ ∏ _i : ι, (1 - η ^ 2) := prod_le_prod₀ (fun i _ => Law.ex_nonneg _ _ (nonneg i)) fun i _ => factor i
     _ = _ := by rw [prod_const, card_univ]
 
 /-- If independent bits each equal `c` with probability at least `1 / 2 + η`, their majority differs from `c`

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Probability.SumOfUnpredictableBits
 public import ThreeXors.ThreeObjects.MatrixAndFunction.LocalAndComposedGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The XOR lemma for generators with a public index

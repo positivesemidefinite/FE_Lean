@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.ComponentsOfFrameWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Anchored sets

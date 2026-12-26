@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.Windows.SetSystems
 public import Foundations.Math.FixedOrder
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The piece of two chunk strings

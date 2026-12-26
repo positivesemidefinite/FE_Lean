@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Library
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The kind of generator that is used to make the labels of a hint problem longer (Section 16.1). -/

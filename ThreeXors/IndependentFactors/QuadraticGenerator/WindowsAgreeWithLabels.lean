@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ShortTermsInWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # All windows of the generator are large
@@ -50,7 +51,7 @@ private theorem sharing_posts_short (t) :
   rcases e : Letters.mark b t with c | κ
   · obtain ⟨i, -, hi⟩ := cover.post_class q c (mark.trans e)
     exact (Φ.inside_side lam Λ (u := .input) (a := 0) (by simp) _ _).holds.mono le_rfl (by omega) subset_rfl hi.ge
-  · simpa using (cover.post q κ (mark.trans e)).holds
+  · simpa using! (cover.post q κ (mark.trans e)).holds
 
 /-- The windows of the posts that copy the shares are large at the labels of their aggregates. -/
 private theorem share_copy_posts_short (l) :

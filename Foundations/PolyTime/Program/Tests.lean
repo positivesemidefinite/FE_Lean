@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Program.Closure
 public import Foundations.PolyTime.Search.Solve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Builds uniform programs over F2 for equality tests against computed constants and for case distinctions, and

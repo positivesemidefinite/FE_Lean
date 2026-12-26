@@ -4,6 +4,7 @@ public import FE.LayoutEval
 public import FE.IndexedDecode
 public import FE.Extension
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Running an expanded job. All randomized publication, reassembly,

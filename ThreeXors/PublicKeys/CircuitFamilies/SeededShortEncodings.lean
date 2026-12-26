@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.EncodingOfCellProgram
 public import ThreeXors.Compression.Decoding.SeededCompressionSchemes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A compression scheme from a noise system

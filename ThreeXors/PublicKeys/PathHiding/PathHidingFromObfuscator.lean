@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.RunningTime.PolynomialTimeFamilies
 public import ThreeXors.PublicKeys.PathHiding.EncodingWithPolynomialLoss
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Path-hiding encodings from a compressing obfuscator
@@ -57,6 +58,6 @@ theorem exists_ptime_path_hiding_encoding (hl : PTime small l) (hn : PTime small
       simp only [run, left_append, right_append]
       exact errs.eq x ρ z j
   exact ⟨Encoding.correct_pullback exact, fun S S' ε step hides size =>
-    (hidden S S' ε step (by simpa only [run] using hides) size).pullback⟩
+    (hidden S S' ε step (by simpa only [run] using! hides) size).pullback⟩
 
 end Pke.IndependentFactors

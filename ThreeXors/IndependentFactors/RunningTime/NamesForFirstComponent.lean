@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.RunningTime.ListingShiftCandidates
 public import ThreeXors.IndependentFactors.RunningTime.ShiftCutsAndWindows
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NamesFromNumberings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Choosing a naming in polynomial time
@@ -45,7 +46,7 @@ include h
   refine PTime.congr (f := fun a => match (ν a).1 with
     | .rek y z K s => (.rek y z K (if y.plane.chain = .inp ∧ (ν a).2.length < (T a).d₀ then 0 else s), (ν a).2)
     | _ => ν a) (by ptimes) fun a => ?_
-  dsimp only; obtain ⟨_ | _ | _ | _ | _ | _ | _ | _ | _ | _, _⟩ := ν a <;> rfl
+  dsimp -failIfUnchanged only; obtain ⟨_ | _ | _ | _ | _ | _ | _ | _ | _ | _, _⟩ := ν a <;> rfl
 
 /-- If there are enough names of every kind, then some naming meets all requirements and is computable in polynomial
 time. The juntas are numbered first, because their numbers are part of the items. The other maps are chosen

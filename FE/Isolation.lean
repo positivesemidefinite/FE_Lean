@@ -67,7 +67,7 @@ theorem direct_bound (q : ℕ) (within : ∀ pk, Within (A pk) q)
   rw [Law.ex_comm (unif (Str a))]
   apply Law.abs_ex_sub_le_const
   intro r
-  dsimp only
+  dsimp -failIfUnchanged only
   rw [Law.ex_comm (unif (Str a))]
   refine ((D.fullPublic m r).abs_ex_sub_le (e := fun u =>
     if ¬D.scheme.SendGood m r u then 1 else 0) ?_).trans ?_

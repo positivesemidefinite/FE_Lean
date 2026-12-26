@@ -2,6 +2,7 @@ module
 public import FE.TableLaw
 public import FE.MaskTest
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Dynamic.Construction

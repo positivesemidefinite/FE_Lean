@@ -3,6 +3,7 @@ public import FE.PunctureTime
 public import FE.EncWiring
 public import FE.RandomTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two punctured printer interfaces. All postprocessing of the

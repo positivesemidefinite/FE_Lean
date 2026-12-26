@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.SpacesOfAggregates
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ChoiceOfWindows
 public import ThreeXors.IndependentFactors.Share.IntersectionsInAllRounds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The listed windows span the spaces of the setting

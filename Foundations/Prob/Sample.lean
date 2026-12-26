@@ -33,7 +33,7 @@ theorem pow_le_pr_forall_mem {ι : Type} [Finite ι] {Ω : ι → Type} [∀ i, 
   classical
   have := Fintype.ofFinite ι
   calc δ ^ k ≤ ∏ _i ∈ W, δ := (pow_le_pow_of_le_one h0 h1 hW).trans_eq (prod_const δ).symm
-    _ ≤ ∏ i ∈ W, (unif (Ω i)).pr (E i) := prod_le_prod (fun _ _ => h0) h
+    _ ≤ ∏ i ∈ W, (unif (Ω i)).pr (E i) := prod_le_prod₀ (fun _ _ => h0) h
     _ = ∏ i, (unif (Ω i)).ex fun a => if i ∈ W → E i a then 1 else 0 := by
         rw [← Fintype.prod_ite_mem]
         refine prod_congr rfl fun i _ => ?_
@@ -71,7 +71,7 @@ theorem rare_exists_card_lt {X Ω σ : Type} [Finite X] [Finite Ω] [Nonempty Ω
     have hS : (0 : ℝ) ≤ #(S j) := Nat.cast_nonneg _
     have : Nonempty (S j) := (S j).eq_empty_or_nonempty.elim (fun e => by simp [e] at big; linarith) (·.to_subtype)
     have tail := rare_sum_add_lt (ι := S j) (N := fun a => if E j a then 1 else 0) (a := #(S j) * p j / 2)
-      (T := 1 + T) one_pos (fun _ => by positivity) (fun _ => by dsimp only; split_ifs <;> norm_num) (hp j hj) (by positivity)
+      (T := 1 + T) one_pos (fun _ => by positivity) (fun _ => by dsimp -failIfUnchanged only; split_ifs <;> norm_num) (hp j hj) (by positivity)
       (by
         rw [Fintype.card_coe]
         push_cast

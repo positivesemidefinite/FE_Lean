@@ -6,6 +6,7 @@ public import ThreeXors.ThreeObjects.HintProblem.GeneralizedHintProblem
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PredictorsAndVotes
 public import Foundations.Prob.Characters
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Random local functions: the definitions and statements of Sections 15 and 16.1

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.FewLargeWindows
 public import ThreeXors.IndependentFactors.Shifts.Reduction.CountingErrorTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The index sets are finite
@@ -32,7 +33,7 @@ instance : Finite (Edge S.toSetting) := let ⟨_, _, _, _, h⟩ := S.exists_smal
 instance (h e i) : Finite {π // S.IsPay h e i π} := by
   obtain ⟨_, _, _, _, hS⟩ := S.exists_small 0
   have := (hS.pairs S.juntaIndex).finite
-  refine (Set.finite_range (Sum.elim (fun g : {g // Setting.RoughPair S.juntaIndex g} => Payee.pair g) .sel)).subset ?_
+  refine ((Set.finite_range (Sum.elim (fun g : {g // Setting.RoughPair S.juntaIndex g} => Payee.pair g.val) .sel)).subset (t := {π | S.IsPay h e i π}) ?_).to_subtype
   rintro (g | s) hπ
   exacts [⟨.inl ⟨g, IsPay.rough_pair (i := i) hπ⟩, rfl⟩, ⟨.inr s, rfl⟩]
 

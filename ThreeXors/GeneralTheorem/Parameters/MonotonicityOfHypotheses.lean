@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.ShallowCircuit.ShallowLabelsFromHypotheses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Weakening the hypotheses

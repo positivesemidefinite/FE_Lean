@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.CircuitForOneEntry
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A point is the sum of its parts on the two sides of a cut. This is how a point is split into a row and an address of

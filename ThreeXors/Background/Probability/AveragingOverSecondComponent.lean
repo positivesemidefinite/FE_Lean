@@ -3,6 +3,7 @@ public import ThreeXors.Background.Library
 public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A probability over a uniform pair can be computed by fixing the second component first. -/

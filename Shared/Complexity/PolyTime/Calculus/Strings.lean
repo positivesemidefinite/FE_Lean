@@ -5,6 +5,7 @@ public import Shared.Complexity.Bits.Strings
 public import Shared.Complexity.PolyTime.Calculus.Algebra
 public import Shared.Complexity.PolyTime.Calculus.Finset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Rules concerning bit strings: listing all strings, taking halves, the weight, and binary numbers. -/

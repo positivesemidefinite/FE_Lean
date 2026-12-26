@@ -3,6 +3,7 @@ public import Foundations.PolyTime.Circuit.ClassW
 public import Foundations.PolyTime.Circuit.Threshold
 public import Foundations.PolyTime.Program.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Proves that a threshold gate lies in the class W and that computed functions of the number of ones arise
@@ -58,7 +59,8 @@ theorem UThr.exists_numbered (h : UThr e f d s) (hs : PTime e s) :
   · beta_reduce at eq
     have mem : (lits a p).getD j (.inl (.inr 0), 0) ∈ lits a p := by
       by_contra h
-      rw [List.getD_eq_default _ _ (not_lt.1 fun lt => h (List.getD_eq_getElem _ _ lt ▸ List.getElem_mem lt))] at eq
+      have hj : (lits a p).length ≤ j := not_lt.mp fun lt => h (by rw [← List.getElem_eq_getD (h := lt)]; exact List.getElem_mem lt)
+      simp only [List.getD, List.getElem?_eq_none hj, Option.getD_none] at eq
       cases eq
     generalize (lits a p).getD j _ = c at mem eq
     cases hk : gate a p with

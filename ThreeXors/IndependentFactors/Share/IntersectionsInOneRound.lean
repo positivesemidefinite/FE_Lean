@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 public import ThreeXors.IndependentFactors.Share.WindowsOfOneRound
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of one stage are large
@@ -49,7 +50,7 @@ theorem add (h : F.Uses b sg S c T W) (hd : F.Distinct (b + 1)) {r} (hr : r ∉ 
     (le : own ≤ F.Own {(b, r)}) {L : Finset (Lit Nd C)} (hL : Fresh own c' L) (hW : σ.meet L ⊆ W') :
     Inside σ (F.Signed sg {i | i.1 = b ∧ i.2 ∈ S} ⊔ own) (c + c') T (W ∩ W') :=
   Inside.inter h ⟨L, hL, inter_subset_right.trans hW⟩
-    ((hd.apart (fun _ hi => hi.1.trans_lt b.lt_succ_self) (by simp) (by simpa)).mono signed_le_own le)
+    ((hd.apart (S := {i | i.1 = b ∧ i.2 ∈ S}) (S' := {(b, r)}) (fun _ hi => hi.1.trans_lt b.lt_succ_self) (by simp) (by simpa)).mono signed_le_own le)
 
 /-- An unused source can contribute one literal, with the sign that the pattern prescribes. -/
 theorem lit (h : F.Uses b sg S c T W) (hd : F.Distinct (b + 1)) {r} (hr : r ∉ S) (a : C.Chunk)

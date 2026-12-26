@@ -2,6 +2,7 @@ module
 public import FE.Method
 public import FE.Schedule
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A job for the sender and a separate job for each circuit. Neither

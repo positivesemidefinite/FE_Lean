@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.PathHiding.ExtendingContexts
 public import ThreeXors.PublicKeys.PathHiding.SwitchingOneGate
 public import Foundations.Prob.Beside
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hybrids along a path

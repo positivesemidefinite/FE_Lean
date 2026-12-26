@@ -2,6 +2,7 @@ module
 public import FE.SharedPrint
 public import FE.BatchTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Only the jobs issued on the ordinary branch of the item hybrid
@@ -46,7 +47,7 @@ theorem extend_description (P : ObfuscatorParameters κ c₀) (hl : 0 < P.l)
     · exact works _ _ _ _ _
   refine ⟨⟨codes,a.write,b.read,?_,?_⟩,⟨a.writeWire,b.readWire⟩,cost,rfl,rfl,?_⟩
   · intro z x
-    rw [spec]; dsimp only; rw [a.left,b.left]
+    rw [spec]; dsimp -failIfUnchanged only; rw [a.left,b.left]
   · intro i j h
     rw [spec,spec,h]
   · intro i r

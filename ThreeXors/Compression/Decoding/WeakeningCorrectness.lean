@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Decoding.SeededCompressionSchemes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The conclusion of Theorem 13.8

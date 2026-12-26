@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Math.CardEx
 public import Foundations.PolyTime.Calculus.Finset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Defines predicates whose satisfying elements are listed in polynomial time. Proves closure properties,
@@ -36,7 +37,7 @@ theorem congr (h : UFew e P) (eq : ∀ a y, Q a y ↔ P a y) : UFew e Q :=
   ⟨l, hl, fun a y => (mem a y).trans (eq a y).symm⟩
 theorem finite (h : UFew e P) (a : α) : Finite {y // P a y} :=
   let ⟨l, _, mem⟩ := h
-  ((l a).finite_toSet.subset fun y hy => (mem a y).2 hy).to_subtype
+  ((l a).finite_toSet.subset (t := {y | P a y}) fun y hy => (mem a y).2 hy).to_subtype
 theorem listed [∀ a, Finite {y // P a y}] (h : UFew e P) : Listed e fun a => {y // P a y} :=
   let ⟨_, hl, mem⟩ := h
   .of_range (φ := fun _ => Subtype.val) (fun _ _ => rfl) hl (by simp [mem])
@@ -227,13 +228,13 @@ theorem exists_injOn_mapsTo {S : ∀ a, γ a → Prop} (h : UFew e P) (h' : UFew
     rw [length_sorted, ← Nat.subtype_card (t a) (mem a)]
     exact ((good a).2.1 x hx).trans_le (le a)
   refine ⟨fun a x => (sorted (t a)).getD (f a x) (y a), by ptime, fun a => ⟨fun x hx x' hx' eq => ?_, fun x => ?_⟩⟩
-  · simp only [List.getD_eq_getElem _ _ (lt a x hx), List.getD_eq_getElem _ _ (lt a x' hx')] at eq
+  · beta_reduce at eq; rw [← List.getElem_eq_getD (h := lt a x hx), ← List.getElem_eq_getD (h := lt a x' hx')] at eq
     exact (good a).1 hx hx' ((nodup_sorted _).getElem_inj_iff.1 eq)
-  · dsimp only
+  · dsimp -failIfUnchanged only
     rcases lt_or_ge (f a x) (sorted (t a)).length with h | h
-    · rw [List.getD_eq_getElem _ _ h]
+    · rw [← List.getElem_eq_getD (h := h)]
       exact (mem a _).1 (mem_sorted.1 (List.getElem_mem _))
-    · rw [List.getD_eq_default _ _ h]
+    · simp only [List.getD, List.getElem?_eq_none h, Option.getD_none]
       exact good' a
 variable {U k : α → ℕ}
 theorem exists_injOn [∀ a, Finite (γ a)] (h : UFew e P) (hγ : Listed e γ) (c : ∀ a, CardLe (U a) {x // P a x} (k a))

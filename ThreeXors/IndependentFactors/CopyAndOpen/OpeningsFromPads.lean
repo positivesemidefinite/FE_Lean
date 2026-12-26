@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.ComposingCopies
 public import ThreeXors.IndependentFactors.CopyAndOpen.OpeningGivenTables
 public import ThreeXors.ThinTables.Windows.NamesOfFixedLength
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Openings from pads
@@ -134,7 +135,7 @@ theorem Copy.Holds.rename_over (h : σ.Holds s ε) (e : Comp ≃ σ.Comp)
     -- So triangular replacement applies, with the length of the string as the rank.
     exact indist_unifIn_triangular (V := fun i : Σ st : Step m, σ.Post (κ, st) => Bl (σ.win (κ, i.1) i.2))
       (fun st : Step m => st.1.1.length) (f := fun k st => μ.post (κ, st) (k st) (data κ b k))
-      (fun st k k' e h => by dsimp only; rw [e, congr st k k' h]) fun st k => by
+      (fun st k k' e h => by dsimp -failIfUnchanged only; rw [e, congr st k k' h]) fun st k => by
         simp only [Function.update_self, congr st (Function.update k st _) k fun st' h =>
           Function.update_of_ne (by rintro rfl; exact h.false) ..]
         exact μ.post_hides (κ, st) (valid κ b k)
@@ -174,7 +175,7 @@ theorem nonempty_factored {idx size : ℕ} (pad : T.Holds idx size s ε) (κ : C
     identity k := ?_
     hides := ?_ }⟩
   -- The pad is cut along the primary set T¹ and a part of E₁, and T⁰ is disjoint from both.
-  · dsimp only
+  · dsimp -failIfUnchanged only
     split_ifs with e
     · subst e
       fin_cases a

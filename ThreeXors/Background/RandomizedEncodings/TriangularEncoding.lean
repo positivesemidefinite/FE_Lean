@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.RandomizedEncodings.ShapeOfTriangularEncoding
 public import ThreeXors.Background.RandomizedEncodings.UnitriangularMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The encoding of Ishai and Kushilevitz

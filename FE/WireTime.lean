@@ -2,6 +2,7 @@ module
 public import FE.RawTime
 public import FE.StateWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform implementations of the exact projections of the long generator. -/

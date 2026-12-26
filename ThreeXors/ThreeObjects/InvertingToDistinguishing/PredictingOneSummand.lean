@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.MomentsOfCombinedLists
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PotentialAndRounding
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a sum of outputs to one output (Lemma 15.14)

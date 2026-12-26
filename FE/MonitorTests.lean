@@ -1,6 +1,7 @@
 module
 public import FE.MonitorTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Polynomial circuits for an adaptive observer, uniformly over starting

@@ -22,6 +22,7 @@ public import Foundations.PolyTime.Search.Interpolation
 public import Foundations.PolyTime.Search.Kernel
 public import Foundations.Prob.Hits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The thin code of the tree

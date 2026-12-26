@@ -3,6 +3,7 @@ public import ThreeXors.Background.Library
 public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Bounds by powers of two

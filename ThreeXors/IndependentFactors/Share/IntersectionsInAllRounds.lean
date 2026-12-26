@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.CountingAggregatesAndRows
 public import ThreeXors.IndependentFactors.Share.IntersectionsInOneRound
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of the sharing are large

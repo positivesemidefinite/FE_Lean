@@ -3,6 +3,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.ComposingMerges
 public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 public import ThreeXors.Pads.TwoPartDecomposition.SeparatingTwoStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One digest for several teams
@@ -104,7 +105,7 @@ theorem level {I J K L L' : Type} [Fintype I] [Fintype J] [Fintype K] [Decidable
       refine (sum_congr rfl fun r _ => by rw [if_pos rfl]).trans ?_
       exact sum_small hs
         (fun E => monom E (x c) * Φ₀ (s y) E (ug y c) (∑ h, B (x h) (ug y h)) fun i => ∑ o, ev c o • Z x y i o)
-        fun E hE => by dsimp only; rw [z₀ _ E hE]; exact mul_zero _
+        fun E hE => by dsimp -failIfUnchanged only; rw [z₀ _ E hE]; exact mul_zero _
     · rw [Fintype.sum_prod_type]
       refine ((sum_eq_single c
         (fun g _ hg => sum_eq_zero fun i _ => sum_eq_zero fun r _ => by simp only [if_neg hg, mul_zero])
@@ -112,6 +113,6 @@ theorem level {I J K L L' : Type} [Fintype I] [Fintype J] [Fintype K] [Decidable
       refine sum_congr rfl fun i _ => (sum_congr rfl fun r _ => by rw [if_pos rfl]).trans ?_
       exact sum_small hs'
         (fun E => monom E (y (c, i)) * Φ₁ (s y) i E (x c) (w x y) (w' x y) fun p => if p.1 = i then 0 else ug y c p)
-        fun E hE => by dsimp only; rw [z₁ _ i E hE]; exact mul_zero _
+        fun E hE => by dsimp -failIfUnchanged only; rw [z₁ _ i E hE]; exact mul_zero _
 
 end Pke.Halving.Mg

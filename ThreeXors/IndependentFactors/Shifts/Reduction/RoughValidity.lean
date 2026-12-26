@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ColorsOfNodes
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.NamesOfIndices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Conditions that do not depend on the naming

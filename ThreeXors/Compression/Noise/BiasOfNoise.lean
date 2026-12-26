@@ -3,6 +3,7 @@ public import ThreeXors.Compression.Noise.ThinnessOfNoise
 public import Foundations.Prob.Products
 public import Foundations.Prob.XorLemma
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The bias of the noise

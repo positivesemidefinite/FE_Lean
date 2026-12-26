@@ -10,6 +10,7 @@ public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.PointwiseEvalu
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.OneSideHidesCofactor
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # An encoding at a large scale and a generator at a small one

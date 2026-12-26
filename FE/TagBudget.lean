@@ -1,6 +1,7 @@
 module
 public import FE.TagLaw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The tag test meets the short-scale hardness budget, uniformly over

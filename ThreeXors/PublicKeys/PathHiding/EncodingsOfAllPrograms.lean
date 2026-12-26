@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.CompressingObfuscator.ObfuscatorsAndGenerators
 public import ThreeXors.PublicKeys.KeyEncapsulation.EncodingsOfPuncturedPrograms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encodings given by circuits

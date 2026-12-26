@@ -2,6 +2,7 @@ module
 public import FE.UniformPrograms
 public import FE.DirectJobTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the filling of the outer topology from either form of

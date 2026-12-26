@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.RunningTime.BindingsAndOptions
 public import ThreeXors.Compression.RunningTime.ListingFeasibleSets
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing with helper codes

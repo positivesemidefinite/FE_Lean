@@ -30,7 +30,7 @@ theorem Indist.pi_shift {ι β : Type} [Fintype ι] [DecidableEq ι] [Bits β] {
   fun D hD => by
     simp only [Law.pr_eq]
     refine abs_ex_triangular_sub_le (fun _ => 0) (P := fun k i => X i (k i)) (Y := Y) (e := e)
-      (fun w => if D (Φ w) = 1 then 1 else 0) (fun i k k' e _ => by dsimp only; rw [e]) fun i k w => ?_
+      (fun w => if D (Φ w) = 1 then 1 else 0) (fun i k k' e _ => by dsimp -failIfUnchanged only; rw [e]) fun i k w => ?_
     simpa only [Function.update_self, Law.pr_eq, Law.ex_map] using (h i).map_shift (hΦ w i) D hD
 
 section Affine

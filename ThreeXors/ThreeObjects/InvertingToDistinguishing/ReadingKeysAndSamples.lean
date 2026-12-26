@@ -4,6 +4,7 @@ public import ThreeXors.Statements.LocalGenerators
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.BinaryPositionsAndSelection
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.KeysAndSamples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Reading a string as a key

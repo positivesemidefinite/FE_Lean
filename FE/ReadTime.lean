@@ -2,6 +2,7 @@ module
 public import FE.LeafTime
 public import FE.EncWiring
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Mask removal is uniform given the two program interfaces for reading

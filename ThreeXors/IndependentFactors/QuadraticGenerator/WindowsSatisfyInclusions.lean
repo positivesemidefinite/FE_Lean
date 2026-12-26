@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ShortTermsInWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The chosen setting is good

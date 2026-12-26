@@ -25,6 +25,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.TilesMeetingDenseSets
 public import ThreeXors.PublicKeys.PathHiding.MonotonicityOfEncodings
 public import ThreeXors.ThreeObjects.MatrixAndFunction.LocalityGivesMatrix
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a local generator to the conclusions

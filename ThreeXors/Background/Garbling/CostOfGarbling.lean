@@ -3,6 +3,7 @@ public import ThreeXors.Background.Garbling.PointAndPermute
 public import Foundations.Circuit.Local
 public import Foundations.Program.Vectors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The cost of garbling and of evaluating

@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.HybridOverSubspaces
 public import ThreeXors.Background.Probability.MasksInRankOrder
 public import ThreeXors.IndependentFactors.ShallowCircuit.AffineFormsInWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Masking the columns
@@ -82,7 +83,7 @@ theorem indist_columns {X V Γ K I : Type} [Fintype X] [Fintype V] [Fintype Γ] 
     ((Nat.add_le_add_left (Nat.mul_le_mul hn (Nat.add_le_add_right hn 1)) s').trans hs)
   rw [unifOn_map_centerInputs, law_map] at moved
   convert moved using 3 with q
-  rw [← centerInputs_centerInputs c (t q)]
+  conv_lhs => rw [← centerInputs_centerInputs c (t q)]
   exact (map_add (centerInputs c) (fun u => z u (q u)) ((centerInputs c) (t q))).symm.trans rfl
 
 end Pke.IndependentFactors

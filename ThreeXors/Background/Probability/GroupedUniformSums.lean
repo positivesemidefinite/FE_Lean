@@ -2,6 +2,7 @@ module
 public import FE.Base
 public import ThreeXors.Background.Arithmetic.GroupedSumsOfSubspaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Independent uniform elements of subspaces are added up in disjoint groups, and each total is shifted by a fixed

@@ -3,6 +3,7 @@ public import Foundations.Circuit.GateGraph
 public import Foundations.PolyTime.Circuit.Gates
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! From graphs of gates of bounded fan-in computed in polynomial time one obtains computed lists of gates. -/

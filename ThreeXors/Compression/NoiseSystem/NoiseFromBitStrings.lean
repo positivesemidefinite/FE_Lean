@@ -3,6 +3,7 @@ public import ThreeXors.Compression.Noise.BiasOfNoise
 public import ThreeXors.Compression.Noise.CircuitsForNoiseVector
 public import ThreeXors.ThinTables.Tables.SamplingThinSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sampling the noise

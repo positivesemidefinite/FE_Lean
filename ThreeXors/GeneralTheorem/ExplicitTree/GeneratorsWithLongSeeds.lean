@@ -4,6 +4,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.IndependentFactors.RunningTime.ListingSmallSubcubes
 public import ThreeXors.IndependentFactors.RunningTime.RootCodesAndSupports
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Generators with long seeds

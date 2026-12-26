@@ -8,6 +8,7 @@ public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Characters
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The steps of the general construction, as the main theorem uses it

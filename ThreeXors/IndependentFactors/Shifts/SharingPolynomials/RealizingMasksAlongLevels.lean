@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.InclusionsOfRowWindows
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.RealizingOneMask
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Realizing the split masks

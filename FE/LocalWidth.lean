@@ -1,6 +1,7 @@
 module
 public import FE.OuterCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Local tables, gates and pads fit from one bound on the number of

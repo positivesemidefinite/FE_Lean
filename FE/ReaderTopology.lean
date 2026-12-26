@@ -1,6 +1,7 @@
 module
 public import FE.SenderTopology
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the circuit-specific topology for both fillings of the
@@ -80,8 +81,8 @@ theorem secret_eval_time (h : D.Samplers) (hp : PTime e p) (hf : PTime e f)
   split
   · rfl
   · by_cases eq : (v i).2.2.2.2 = (v i).2.2.2.1.1.1 0
-    · simp only [if_pos eq]; split <;> first | rfl | contradiction
-    · simp only [if_neg eq]; split <;> first | rfl | contradiction
+    · simp only [if_pos eq] <;> rfl
+    · simp only [if_neg eq] <;> rfl
 
 
 theorem reader_topology (h : D.Samplers) (hp : PTime e p) (hf : PTime e f) :

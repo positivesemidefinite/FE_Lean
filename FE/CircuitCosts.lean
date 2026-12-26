@@ -1,6 +1,7 @@
 module
 public import FE.ItemBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Plugging the small-circuit theorem into the full adaptive and

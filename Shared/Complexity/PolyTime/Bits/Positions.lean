@@ -2,6 +2,7 @@ module
 public import Shared.Complexity.Bits.Renaming
 public import Shared.Complexity.PolyTime.Calculus.Strings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Bit positions as coded types: listing the positions, reading bits, and computing descriptions of
@@ -125,7 +126,7 @@ theorem dite {c : α → Prop} [∀ a, Decidable (c a)] {f : ∀ a, c a → X a 
   refine ⟨fun a j => if h : c a then w ⟨a, h⟩ j else w' ⟨a, h⟩ j,
     .dite hc.weaken (hw.pull (fun p : {p : Σ a, Idx (Y a) // c p.1} => ⟨⟨p.1.1, p.2⟩, p.1.2⟩) .self)
       (hw'.pull (fun p : {p : Σ a, Idx (Y a) // ¬c p.1} => ⟨⟨p.1.1, p.2⟩, p.1.2⟩) .self), fun a x j => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   split_ifs with h
   exacts [eq ⟨a, h⟩ x j, eq' ⟨a, h⟩ x j]
 theorem ite {c : α → Prop} [∀ a, Decidable (c a)] {g : ∀ a, X a → Y a} (hc : PDec e c) (hf : Described e ev f)
@@ -139,7 +140,7 @@ theorem optionElim {o : ∀ a, Option (ι a)} {g : ∀ a, ι a → X a → Y a} 
   refine ⟨fun a j => (o a).elim (c a j) fun i => d ⟨a, i⟩ j,
     ho.weaken.optionElim hc (hd.pull (fun p : Σ p : Σ a, Idx (Y a), ι p.1 => ⟨⟨p.1.1, p.2⟩, p.1.2⟩) ptree_ext_swap),
     fun a x j => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   cases o a with
   | none => exact eq a x j
   | some i => exact eq' ⟨a, i⟩ x j
@@ -151,7 +152,7 @@ theorem sumCases {κ : α → Type} [∀ a, Coded (κ a)] {s : ∀ a, ι a ⊕ �
   refine ⟨fun a j => Sum.elim (fun i => c ⟨a, i⟩ j) (fun k => d ⟨a, k⟩ j) (s a), hs.weaken.sumElim
     (hc.pull (fun p : Σ p : Σ a, Idx (Y a), ι p.1 => ⟨⟨p.1.1, p.2⟩, p.1.2⟩) ptree_ext_swap)
     (hd.pull (fun p : Σ p : Σ a, Idx (Y a), κ p.1 => ⟨⟨p.1.1, p.2⟩, p.1.2⟩) ptree_ext_swap), fun a x j => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   cases s a with
   | inl i => exact eq ⟨a, i⟩ x j
   | inr k => exact eq' ⟨a, k⟩ x j

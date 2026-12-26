@@ -3,6 +3,7 @@ public import Mathlib.Data.Finset.Update
 public import ThreeXors.Pads.Splitting.IteratedExpansion
 public import ThreeXors.Pads.Splitting.ProductsOfComputedFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Many products become few, at any cuts

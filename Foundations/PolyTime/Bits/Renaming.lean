@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Bits.Space
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Defines renamings of bit positions that are computed along with their inverses, and proves closure under

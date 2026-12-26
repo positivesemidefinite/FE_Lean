@@ -1,6 +1,7 @@
 module
 public import FE.PadSecurity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The exact pad premise of the split-generator lemma. The paper's

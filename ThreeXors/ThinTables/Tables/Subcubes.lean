@@ -1,6 +1,7 @@
 module
 public import ThreeXors.ThinTables.Tables.BlindTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Subcubes

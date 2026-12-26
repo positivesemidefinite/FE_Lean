@@ -2,6 +2,7 @@ module
 public import FE.LocalBudget
 public import FE.ItemCircuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single polynomial in the tag length bounds all local programs

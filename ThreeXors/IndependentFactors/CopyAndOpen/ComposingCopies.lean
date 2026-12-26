@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.CopiesFromPads
 public import ThreeXors.IndependentFactors.CopyAndOpen.MergingCopiedProducts
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A copy of a copy

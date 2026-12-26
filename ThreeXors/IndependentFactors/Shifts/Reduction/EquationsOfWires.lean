@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NoiseProductsOfBatches
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The circuit computes the selected tables (Lemma 26.46)

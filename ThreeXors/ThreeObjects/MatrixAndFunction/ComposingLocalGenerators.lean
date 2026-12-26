@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.Tables.CriterionForBlindness
 public import ThreeXors.ThreeObjects.MatrixAndFunction.LocalAndComposedGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Composing a local generator with itself

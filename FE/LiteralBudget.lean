@@ -1,6 +1,7 @@
 module
 public import FE.LiteralTests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 noncomputable section

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.Encryption.SchemesAndEncapsulations
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From key encapsulation to chosen-ciphertext security

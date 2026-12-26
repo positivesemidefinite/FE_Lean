@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.TermsFollowingAssignment
 public import ThreeXors.Compression.NoiseSpaces.WindowsOfHelpers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Cross terms of helper names lie in the space B

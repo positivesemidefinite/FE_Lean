@@ -3,6 +3,7 @@ public import FE.PickTime
 public import FE.Length
 public import FE.KeyTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The price, parameters and actual publication length are computable

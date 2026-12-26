@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Windows.InputSharingWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The remainders of the sharing

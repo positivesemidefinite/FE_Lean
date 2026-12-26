@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.SpacesOfAggregates
 public import ThreeXors.IndependentFactors.RunningTime.DataOfSharing
 public import ThreeXors.IndependentFactors.RunningTime.ListedFamiliesOfSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The spaces of the aggregates of copies and openings
@@ -55,7 +56,7 @@ theorem listed_step (hm : PTime e m) (bd : PBound e fun a => 3 ^ m a) : Unif.Lis
     fun _ _ h => ⟨h.le, by simp⟩).listed (.const _)
 @[ptime] theorem ptime_odd {x : ∀ a, Word (m a)} (hx : PTime e x) : PTime e fun a => (x a).odd :=
   PTime.congr (f := fun a => decide (Odd (x a).1.length)) (by ptime) fun a => by
-    dsimp only; unfold Word.odd
+    dsimp -failIfUnchanged only; unfold Word.odd
     induction (x a).1 <;> simp_all [Nat.odd_add_one, -Nat.not_odd_iff_even]
 
 /-! ## Copies and openings -/

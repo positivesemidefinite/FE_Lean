@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.ForestOfGenerators
 public import ThreeXors.ThinTables.Tables.RestrictionToPublicSet
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Antichains and expansion
@@ -46,7 +47,7 @@ theorem NodeClass.child_related_child {ρ ρ' : Role Ty} : (c.child ρ).Related 
 theorem antichain_coe {l : List (NodeClass Rc Ty)} :
     Antichain (l : Multiset (NodeClass Rc Ty)) ↔ l.Pairwise (¬·.Related ·) :=
   have : Std.Symm fun c c' : NodeClass Rc Ty => ¬c.Related c' := ⟨fun _ _ h h' => h h'.symm⟩
-  Multiset.pairwise_coe_iff_pairwise (r := fun c c' : NodeClass Rc Ty => ¬c.Related c') (fun _ _ h h' => h h'.symm)
+  Multiset.pairwise_coe_iff_pairwise (r := fun c c' : NodeClass Rc Ty => ¬c.Related c')
 
 @[simp] theorem antichain_zero : Antichain (0 : Multiset (NodeClass Rc Ty)) :=
   Multiset.pairwise_zero _
@@ -115,7 +116,7 @@ theorem word_mem (ν : F.Node) (ρ : Role Ty) :
 
 /-- The opened form has the window of its vertex, and constant coefficients (Lemma 23.8(c)). -/
 theorem opened_mem (ν : F.Node) : F.opened ν ∈ F.symbols.Mon (F.win ν) .univ (F.cl ν).opened :=
-  add_mem (Symbols.Mon_mono subset_rfl subset_rfl (fun _ => .inl) (F.word_mem ν none)) <| sum_mem fun ty _ =>
+  add_mem (Symbols.Mon_mono subset_rfl subset_rfl (fun _ => Or.inl) (F.word_mem ν none)) <| sum_mem fun ty _ =>
     Symbols.Mon_mono (by simp) (by simp) (by simpa using .inr ⟨ty, rfl⟩)
       (Symbols.mul_mem_Mon (F.word_mem ν _) (F.word_mem ν _))
 

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.Splitting.RandomPartitionsOfGroups
 public import ThreeXors.Pads.Splitting.StagesOfExpansion
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # All levels of the expansion

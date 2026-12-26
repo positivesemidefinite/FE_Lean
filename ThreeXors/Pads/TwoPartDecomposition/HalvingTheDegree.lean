@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CountingTermsAndPosts
 public import ThreeXors.Pads.TwoPartDecomposition.LowDegreeModuloProducts
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Halving the degree
@@ -131,7 +132,7 @@ theorem roundsSt : RepeatedHalving := by
         (g := fun M : Finset L => co M * ∏ l ∈ M, η l) fun M _ => by
           by_cases hM : #M ≤ Fintype.card L / 2 ^ q
           · exact step q (by omega) _ (a M) _ M (by omega)
-          · dsimp only; rw [b M (by omega), zero_mul]
+          · dsimp -failIfUnchanged only; rw [b M (by omega), zero_mul]
             exact Low.zero (h0 _)
       rw [card_univ, Fintype.card_finset] at s
       rw [e]

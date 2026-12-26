@@ -2,6 +2,7 @@ module
 public import FE.GarbleAlgorithm
 public import FE.TableTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two garbling algorithms with variable input and output lengths.

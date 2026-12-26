@@ -64,7 +64,7 @@ theorem share_le_pr_pi {ι : Type} [Fintype ι] {Ξ Ω : ι → Type} [∀ i, Fi
   simp only [Finset.mem_univ, forall_const] at this
   simp only [funext_iff]
   rw [this, Nat.card_pi, Nat.cast_prod, ← Finset.card_univ, ← Finset.prod_const, ← Finset.prod_div_distrib]
-  exact Finset.prod_le_prod (fun _ _ => by positivity) fun i _ => h i
+  exact Finset.prod_le_prod₀ (fun _ _ => by positivity) fun i _ => h i
 
 /-- If each point has at least `c` times its uniform probability under `μ`, so does each event. -/
 theorem mul_pr_unif_le [Finite Ω] [Nonempty Ω] {μ : Law Ω} {c : ℝ} (h : ∀ ω, c / Nat.card Ω ≤ μ.pr (· = ω))

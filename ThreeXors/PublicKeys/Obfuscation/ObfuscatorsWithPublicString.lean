@@ -7,6 +7,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.PublicKeys.Encryption.EncryptionFromCompression
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Padding and publishing

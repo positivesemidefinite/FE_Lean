@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.RunningTime.ListingShiftCandidates
 public import ThreeXors.IndependentFactors.RunningTime.ShiftValidityTests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the valid objects

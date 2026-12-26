@@ -3,6 +3,7 @@ public import FE.Merge
 public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 public import ThreeXors.Pads.TwoPartDecomposition.SeparatingTwoStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A merge of 2^j pointers

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.IntersectionsInOneRound
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.InclusionsOfRowWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of one row scheme are large

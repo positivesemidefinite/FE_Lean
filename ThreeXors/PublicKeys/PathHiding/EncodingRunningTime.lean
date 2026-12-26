@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.NodeProgramRunningTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Running time of the encoding

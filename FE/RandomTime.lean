@@ -2,6 +2,7 @@ module
 public import FE.WireTime
 public import Shared.Complexity.PolyTime.Bridge
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Composition with an input-dependent coin count. A single bound on the
@@ -68,7 +69,7 @@ theorem Sample.given {m : α → ℕ} (hm : PTime e m)
   refine ⟨J,fun i r => f i (readWires (A i) le_rfl r),hj,
     hg.pull (fun p => ⟨φ p,clip (φ p) (w p).2⟩) (hp.node hc),?_⟩
   intro i
-  dsimp only
+  dsimp -failIfUnchanged only
   refine Eq.trans ?_ (law_comp (wires_uniform (A i) le_rfl) (f i)).symm
   refine Eq.trans ?_ (law_prod (f i)).symm
   apply congrArg (unif (Str (m i))).bind

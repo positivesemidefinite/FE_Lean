@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CodesForGadgets
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.RemaindersInBaseSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # What the first component uses

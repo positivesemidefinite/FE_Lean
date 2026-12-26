@@ -2,6 +2,7 @@ module
 public import FE.StreamTime
 public import FE.OuterCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The uniform encryption algorithm uses the published seed evaluator

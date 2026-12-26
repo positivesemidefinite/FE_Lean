@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Garbling.ChainsOfKeys
 public import ThreeXors.Background.Garbling.CostOfGarbling
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The cost of garbling with chains of keys

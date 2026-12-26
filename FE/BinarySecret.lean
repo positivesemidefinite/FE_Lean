@@ -2,6 +2,7 @@ module
 public import FE.Lists
 public import FE.Support
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The shared binary secret of Lemma 3.3, with explicit gate costs.

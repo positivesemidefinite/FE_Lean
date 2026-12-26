@@ -2,6 +2,7 @@ module
 public import FE.JointCompiler
 public import FE.Families
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single family with a gate bound for printing every item needed

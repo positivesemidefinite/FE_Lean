@@ -1,6 +1,7 @@
 module
 public import FE.UnboundedFamily
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bound on the actual length of one publication at the selected

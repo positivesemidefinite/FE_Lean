@@ -6,6 +6,7 @@ public import ThreeXors.Statements.LocalGenerators
 public import ThreeXors.ThreeObjects.MatrixAndFunction.FunctionAndHintHypotheses
 public import ThreeXors.ThreeObjects.MatrixAndFunction.LocalAndComposedGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Exposing maps, digests and lookup matrices

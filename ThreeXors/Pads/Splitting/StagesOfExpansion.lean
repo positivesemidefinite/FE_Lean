@@ -3,6 +3,7 @@ public import Mathlib.Data.Finset.Update
 public import ThreeXors.Pads.Splitting.ExpansionOverCopies
 public import ThreeXors.Pads.Splitting.SpaceOfRemainders
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One level of the expansion

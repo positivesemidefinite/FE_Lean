@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.CircuitsForNoiseEntries
 public import ThreeXors.Compression.RunningTime.ComputedNoiseSystem
 public import ThreeXors.Compression.RunningTime.ComputedPseudorandomCoins
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Assembling a computable noise system

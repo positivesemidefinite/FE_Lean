@@ -6,6 +6,7 @@ public import ThreeXors.ThreeObjects.HintProblem.ReductionsBetweenHintProblems
 public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Characters
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Lengthening the labels

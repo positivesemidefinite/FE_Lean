@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.InclusionsOfRowWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The sharing keeps the carrier

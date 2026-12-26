@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Noise.NoisePolynomial
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.TablesBlindToWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Cancellation at one name

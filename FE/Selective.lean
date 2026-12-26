@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import FE.Bound
 @[expose] public section
 
@@ -11,10 +12,6 @@ open Cryptography Complexity Dialogue
 open scoped Classical
 variable {X Y F K C : Type} {q : ℕ}
 
-def Announces (v : X × X) : Play X F K C → Prop
-  | .halt _ => True
-  | .ask _ next => ∀ k, Announces v (next k)
-  | .challenge w _ => w = v
 
 theorem mismatch (eval : F → X → Y) {v w : X × X} (ne : w ≠ v)
     (c : C) (A : Play X F K C) (h : Announces v A) (R : Replies q F K) :

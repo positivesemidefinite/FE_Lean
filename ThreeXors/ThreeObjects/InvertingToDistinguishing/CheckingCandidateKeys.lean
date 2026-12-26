@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Arithmetic.CombiningExponentialBounds
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.KeysAndSamples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Checking candidate keys

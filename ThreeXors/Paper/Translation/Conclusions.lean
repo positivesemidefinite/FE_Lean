@@ -3,6 +3,7 @@ public import ThreeXors.Paper.Translation.Descriptions
 public import ThreeXors.Statements.InFull
 public import Bridges.ThreeXors.Conclusions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From the conclusions of the proof to those of the statements

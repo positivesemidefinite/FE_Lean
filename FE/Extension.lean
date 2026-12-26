@@ -2,6 +2,7 @@ module
 public import FE.Indexed
 public import FE.Seed
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Section 3.5 on an encoded public circuit, with one N18 invocation

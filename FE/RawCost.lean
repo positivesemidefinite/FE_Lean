@@ -2,6 +2,7 @@ module
 public import FE.SampleCost
 public import FE.Factory
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two concrete raw generator circuits. All constants in the

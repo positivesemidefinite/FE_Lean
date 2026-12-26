@@ -1,6 +1,7 @@
 module
 public import FE.LocalPiece
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 /-! An arbitrary input projection can be identified by its value on
 zero and the singleton vectors, including constant input positions. -/

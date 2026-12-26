@@ -8,6 +8,7 @@ public import ThreeXors.IndependentFactors.RunningTime.RootCodesAndSupports
 public import ThreeXors.PublicKeys.Encryption.EncryptionFromTables
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption from two scales

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Translation.CircuitsSchemesAndMachines
 public import ThreeXors.GeneralTheorem.ExplicitTree.JoiningTwoScales
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Settings that grow with the security parameter

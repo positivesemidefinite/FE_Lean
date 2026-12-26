@@ -3,6 +3,7 @@ public import FE.Base
 public import ThreeXors.Background.Circuits.BranchingProgramsBySquaring
 public import ThreeXors.Background.Circuits.ValuesOfLayeredCircuits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Multiplicative depth

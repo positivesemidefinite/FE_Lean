@@ -5,6 +5,7 @@ public import ThreeXors.PublicKeys.PathHiding.EncodingsOfAllPrograms
 public import ThreeXors.PublicKeys.PathHiding.RenamingStatesAndCoins
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscators as circuits

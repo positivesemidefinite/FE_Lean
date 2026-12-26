@@ -6,6 +6,7 @@ public import Foundations.PolyTime.Search.Draw
 public import Foundations.PolyTime.Search.FewConst
 public import Foundations.Prob.Hits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A list of labels is M-universal (Section 24.4), or rich, if every consistent term of at most M literals is satisfied

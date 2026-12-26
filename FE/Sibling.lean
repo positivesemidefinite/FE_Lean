@@ -1,6 +1,7 @@
 module
 public import FE.PunctureCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A circuit whose inputs include the punctured key as well as the

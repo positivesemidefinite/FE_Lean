@@ -1,6 +1,7 @@
 module
 public import FE.DecodeAlgorithm
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the garbled table and active labels is uniform once the

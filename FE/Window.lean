@@ -2,6 +2,7 @@ module
 public import FE.ArrayRoom
 public import ThreeXors.Paper.General.Translation.Basic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Simultaneous room for the rows, trees and arrays. -/

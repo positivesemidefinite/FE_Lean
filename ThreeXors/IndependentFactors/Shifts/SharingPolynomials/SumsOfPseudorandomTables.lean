@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.HidingInOneStep
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.ClassesAndUniformSums
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sums of tables that look uniform

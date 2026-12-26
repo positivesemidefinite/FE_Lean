@@ -3,6 +3,7 @@ public import ThreeXors.Compression.RunningTime.CircuitForOneEntry
 public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Small subsets and parity checks

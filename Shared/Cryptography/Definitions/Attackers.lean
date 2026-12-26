@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Probability.Definitions
 public import Shared.Complexity.Definitions.Bits
 public import Shared.Cryptography.Definitions.Levels
@@ -18,15 +19,10 @@ open Complexity
 
 /-! ## How data is presented to a circuit -/
 
-/-- Strings of `n` bits. Addition is XOR. -/
-abbrev Str (n : ℕ) : Type := Fin n → F2
 
 /-- A number below `n` is written in binary. -/
 instance {n : ℕ} : Bits (Fin n) := ⟨Fin (Nat.clog 2 n), fun i x => (x.val / 2 ^ i.val : ℕ)⟩
 
-/-- A residue is written as its least nonnegative representative, in binary. -/
-instance (priority := low) {q : ℕ} [NeZero q] : Bits (ZMod q) :=
-  ⟨Fin (Nat.clog 2 q), fun i x => (x.val / 2 ^ i.val : ℕ)⟩
 
 /-- `some x` is written as 1 followed by `x`, and `none` as zeros. -/
 instance {X : Type} [Bits X] : Bits (Option X) :=
@@ -36,9 +32,6 @@ variable {X Y Q R : Type} [Bits X] [Bits Y] [Bits Q] [Bits R]
 
 /-! ## Distinguishing and predicting -/
 
-/-- No circuit of size `S` tells `μ` from `ν` with advantage above `ε`. -/
-def Indist (S : ℕ) (ε : ℝ) (μ ν : Law X) : Prop :=
-  ∀ D : X → F2, HasCirc D S → |(μ.pr fun x => D x = 1) - ν.pr fun x => D x = 1| ≤ ε
 
 @[inherit_doc] scoped notation:50 μ:51 " ≈[" S ", " ε "] " ν:51 => Indist S ε μ ν
 

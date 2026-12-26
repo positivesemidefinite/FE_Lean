@@ -1,6 +1,7 @@
 module
 public import FE.Printing
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Section 3.5. The public topology specifies the list of outputs of
@@ -67,7 +68,7 @@ theorem correct (small : ∀ j, (P j).Correct η) (i : I) :
   apply bad
   intro x
   unfold eval
-  have h (j : J) : (P j).eval (out j) x = A.item j z x := Classical.byContradiction fun h => good j ⟨x,h⟩
+  have h (j : J) : (P j).eval (out j) x = A.item j z x := by simpa using good j x
   simp only [h,z,item,filling,ite_self,A.exact]
 
 theorem rewrite_items (small : ∀ j, (P j).Private S ε)

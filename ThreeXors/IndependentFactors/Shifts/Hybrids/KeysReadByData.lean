@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.OrderOfHybrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Which keys the wires and the data read
@@ -103,7 +104,8 @@ private theorem ev_dat_congr {x : S.Ent} (h : Agree f.c (floor x) k k') (e : k.d
     S.ev k.roots (k.dat f x) = S.ev k'.roots (k'.dat f x) := by
   have mem : k.dat f x ∈ supported S.Tb {ν : S.F.Node | _ ∧ S.Admits (S.entUse x) ν.1.1} := (μ.datum_mem ..).1
   rw [← e]
-  exact ev_congr h (supported_mono (fun _ hν => S.le_rootRank f.c (Engine.isStage_entUse x) hν.2) mem)
+  refine ev_congr h (supported_mono ?_ mem)
+  exact fun _ hν => S.le_rootRank f.c (Engine.isStage_entUse x) hν.2
 
 /-- Lemma 27.11(c): the datum of a record, and its value, depend only on keys above its pass. The proof is by induction
 along the order in which the data are made. Remainders come from the preceding pass, and transfers from a higher

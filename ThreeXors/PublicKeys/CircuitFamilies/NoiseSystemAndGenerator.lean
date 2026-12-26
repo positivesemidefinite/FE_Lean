@@ -7,6 +7,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.InvarianceFromHintPr
 public import ThreeXors.PublicKeys.PathHiding.MonotonicityOfEncodings
 public import ThreeXors.ThreeObjects.MatrixAndFunction.FunctionAndHintHypotheses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A noise system and a generator from hard data
@@ -41,6 +42,7 @@ theorem pseudorandom_of_quadratic_generator {X Pr Co : Type} [Fintype X] [Decida
   rw [Pseudorandom]
   convert h using 1
   · exact law_congr fun b => funext fun x => (Quadratic.value_apply q.word (fun γ => (f b γ : Table X)) x).symm
+  · simp [zeroOn]
 
 /-- A generator with a long output and small branching programs gives one that stretches by one bit: keep the first
 `l + 1` bits. -/

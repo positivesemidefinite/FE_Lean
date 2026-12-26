@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.PathHiding.SimulationFromSiblings
 public import Foundations.PolyTime.Bits.Renaming
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Tree programs in polynomial time

@@ -71,7 +71,7 @@ variable [∀ a, BEq (β a)] [∀ a, LawfulBEq (β a)]
 @[ptime] protected theorem PTime.lookup {t : ∀ a, List (β a × γ a)} (hx : PTime e x) (ht : PTime e t) :
     PTime e fun a => (t a).lookup (x a) := by
   refine PTime.congr (f := fun a => ((t a).find? fun r => x a == r.1).map fun r => r.2) (by ptime) fun a => ?_
-  dsimp only
+  dsimp -failIfUnchanged only
   induction t a with
   | nil => rfl
   | cons r t ih => cases h : x a == r.1 <;> simp [List.lookup, List.find?, h, ih]
@@ -185,7 +185,7 @@ theorem PTime.listRecursion {σ : ∀ a, List (β a) → γ a} (f : ∀ a, β a 
     (hf : PTime (ext e fun a => β a × List (β a) × γ a) fun p => f p.1 p.2.1 p.2.2.1 p.2.2.2) :
     PTime e fun a => σ a (l a) :=
   let ⟨_, hb, le⟩ := small
-  (PTime.listRec (σ := fun a s => (s, σ a s)) (f := fun a x r => (x :: r.1, f a x r.1 r.2)) (fun a x s => by dsimp only; rw [h]) hl
+  (PTime.listRec (σ := fun a s => (s, σ a s)) (f := fun a x r => (x :: r.1, f a x r.1 r.2)) (fun a x s => by dsimp -failIfUnchanged only; rw [h]) hl
     (PTime.nil.pair start) (by ptime) ((hl.size.add hb).add (.const 1)) fun a s hs =>
       Nat.succ_le_succ (Nat.add_le_add (size_enc_le_of_sublist hs.sublist) (le a _ (inv a s hs)))).snd
 

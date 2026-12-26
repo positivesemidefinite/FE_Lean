@@ -4,6 +4,7 @@ public import ThreeXors.Compression.Encoding.NoiseSystemRequirements
 public import ThreeXors.Pads.Tree.SplittingCondition
 public import ThreeXors.Pads.Tree.TruncatedTree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Pads from splittings at all nodes

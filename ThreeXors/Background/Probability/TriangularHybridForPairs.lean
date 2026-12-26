@@ -73,7 +73,7 @@ theorem indist_unifOn_triangular_pair (rk : I → ℕ) (rk' : J → ℕ) {f : (�
     exacts [dep _ _ _ (fun i => h (.inl i)) fun j => h (.inr j), dep' _ _ _ (fun i => h (.inl i)) fun j => h (.inr j)]
   -- Apply triangular replacement to that family.
   have main := Indist.triangular (Sum.elim rk rk') (P := fun k o => F k o (k o)) (Y := Y) (e := fun _ => ε) (s := s)
-    (fun o k k' own earlier => by dsimp only; rw [own, same o k k' earlier]) fun o k => by
+    (fun o k k' own earlier => by dsimp -failIfUnchanged only; rw [own, same o k k' earlier]) fun o k => by
       have fixed (c) : F (Function.update k o c) o = F k o :=
         same o _ _ fun o' h => Function.update_of_ne (by rintro rfl; exact h.false) ..
       simp only [fixed, Function.update_self]

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.SimulationFromSiblings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscation, one leaf at a time
@@ -142,7 +143,7 @@ theorem indist_plain {R E : Type} [Finite R] [Nonempty R] [Bits E] {B : Encoding
     {ε : ℝ} (h : B.Hiding (program run) S ε) (same : run c = run c') :
     law (B.enc (plain c 0)) ≈[S, 2 ^ t * ε] law (B.enc (plain c' 0)) := by
   have := indist_hybrid same le_rfl (fun θ => law (B.enc (hybrid c c' θ 0))) fun θ θ' z agree => h _ _ z (agree 0)
-  dsimp only at this; rwa [hybrid_zero] at this
+  dsimp -failIfUnchanged only at this; rwa [hybrid_zero] at this
 
 /-! ## Sizes -/
 

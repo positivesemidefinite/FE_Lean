@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.ValidGrids
 public import ThreeXors.Compression.RunningTime.GridsAndAtoms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing grids and sheet-feasible sets

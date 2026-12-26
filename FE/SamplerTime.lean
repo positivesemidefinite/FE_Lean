@@ -2,6 +2,7 @@ module
 public import FE.MassTime
 public import FE.DyadicMachine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! No table on the input tape. Uniform generation applies to the actual

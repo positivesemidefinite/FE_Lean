@@ -1,6 +1,7 @@
 module
 public import FE.PadDescription
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A compiler for a family of functions from input bits to a coded

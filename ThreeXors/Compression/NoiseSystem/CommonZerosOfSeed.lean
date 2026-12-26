@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.UniformOnSubspace
 public import ThreeXors.Compression.Noise.NoisePolynomial
 public import ThreeXors.ThinTables.Tables.IndistinguishabilityOnPublicSet
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The public set
@@ -61,7 +62,7 @@ theorem le_pr_zeros (V : ι → Keys.Sub X) (x : X → F2) :
   simp only [Finset.prod_boole, Finset.mem_univ, forall_const, ← Law.pr_eq] at prod
   rw [← unifOn_pi, pr_law, funext fun κ => propext (all κ), prod, ← one_div_pow, ← Finset.card_univ,
     ← Finset.prod_const]
-  exact Finset.prod_le_prod (fun _ _ => by positivity) fun i _ =>
+  exact Finset.prod_le_prod₀ (fun _ _ => by positivity) fun i _ =>
     half_le_pr_eq_zero (AddMonoidHom.mk' (fun v : V i => (v : Table X) x) fun _ _ => rfl)
 
 omit [Fintype X] in

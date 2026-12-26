@@ -2,6 +2,7 @@ module
 public import FE.MaskScale
 public import LearningDnf.Identity.Masks
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Scale selection for U.2. Adapted from the exact referee argument of

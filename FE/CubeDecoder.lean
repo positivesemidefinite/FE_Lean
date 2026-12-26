@@ -4,6 +4,7 @@ public import Foundations.Bits.Degree
 public import Foundations.Math.Codes
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! For every Boolean function `φ` of `n` bits and `m ≥ 8(n + e)`, there are `m` linear forms `ℓᵢ` and functions

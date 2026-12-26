@@ -2,6 +2,7 @@ module
 public import FE.NetTime
 public import Shared.Complexity.PolyTime.Calculus.Matrix
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform evaluation for point-and-permute tables. The pad is computed

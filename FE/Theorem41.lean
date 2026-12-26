@@ -2,6 +2,7 @@ module
 public import FE.ChoiceCost
 public import FE.SourceAlgorithms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compact functional encryption with an unbounded request interface.
@@ -17,8 +18,8 @@ theorem Dynamic.Construction.compiler_exists : Dynamic.Construction.CompilerExis
   obtain ⟨D,H⟩ := Dynamic.Construction.uniform_choice s sel h hr hr' hu
   exact ⟨D,H.costed ho hr hr' hu,H.compiler⟩
 
-/-- Theorem 4.1 with the exact assumptions, games, and uniformity
-requirements of the target. -/
+/-- Compact functional encryption for circuits with the assumptions, games,
+and uniformity requirements of the target. -/
 theorem theorem41 : Target.Theorem41 :=
   Dynamic.Construction.theorem41_of_compiler Dynamic.Construction.compiler_exists
 

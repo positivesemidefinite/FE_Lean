@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.ShallowCircuit.MaskUnderTwoLabels
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Quadratic generators
@@ -82,6 +83,7 @@ theorem HoldsOn.of_empty {q : Quadratic X Pr Co} (h : q.HoldsOn ∅ s ε) (D : F
   rw [HoldsOn, law_windows, ← law_comp_zeroOn]
   convert this using 4 with t x t x
   · simp only [value_apply, twice]
+  · simp [zeroOn]
 
 
 end Quadratic

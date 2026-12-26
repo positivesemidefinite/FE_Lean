@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.BranchingProgramO
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ErrorTermsAndInclusions
 public import ThreeXors.Pads.Tree.TruncatedTree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Programs, sites and names for a noise design

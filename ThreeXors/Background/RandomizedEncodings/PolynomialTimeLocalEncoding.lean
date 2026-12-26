@@ -4,6 +4,7 @@ public import Foundations.PolyTime.Bits.Renaming
 public import Foundations.PolyTime.Program.Tests
 public import Foundations.PolyTime.Search.Interpolation
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The γ-local encoding in polynomial time

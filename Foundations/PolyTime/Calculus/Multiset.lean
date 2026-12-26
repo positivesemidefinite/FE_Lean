@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Search.FewConst
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Multisets and their codes, and relations among the entries of a list. -/
@@ -60,7 +61,7 @@ theorem PTime.exists_list (hs : PTime e s) :
 theorem PDec.multisetPairwise {r : ∀ a, β a → β a → Prop} (hs : PTime e s) (symm : ∀ a, Std.Symm (r a))
     (hr : PDec (ext e fun a => β a × β a) fun p => r p.1 p.2.1 p.2.2) : PDec e fun a => (s a).Pairwise (r a) := by
   obtain ⟨_, hl, rfl⟩ := hs.exists_list
-  exact (PDec.pairwise hl hr).congr fun a => Multiset.pairwise_coe_iff_pairwise (fun _ _ h => (symm a).symm _ _ h)
+  exact (PDec.pairwise hl hr).congr fun a => by haveI := symm a; exact Multiset.pairwise_coe_iff_pairwise
 theorem UFew.multisets_const {P : ∀ a, β a → Prop} (h : UFew e P) (k : ℕ) :
     UFew e fun a (s : Multiset (β a)) => s.card ≤ k ∧ ∀ y ∈ s, P a y :=
   ((h.lists_const k).image (f := fun a (l : List (β a)) => (l : Multiset (β a))) (by ptime)).congr fun _ s =>

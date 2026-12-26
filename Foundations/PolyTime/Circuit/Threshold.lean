@@ -4,6 +4,7 @@ public import Foundations.Circuit.Threshold
 public import Foundations.Prob.Family
 public import Foundations.PolyTime.Bits.Affine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Defines threshold gates on lists of literals over F2 and layered threshold circuits written in polynomial

@@ -8,6 +8,7 @@ public import Foundations.PolyTime.Calculus.Budget
 public import Foundations.Prob.Shared
 public import Foundations.Prob.SharedCirc
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The one-time pads (Section 27.4)

@@ -1,6 +1,7 @@
 module
 public import FE.PadRows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the modular pads in Section 3.3, including the cost of

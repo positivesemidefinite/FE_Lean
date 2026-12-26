@@ -3,6 +3,7 @@ public import ThreeXors.Background.Translation.FoolingWithPublicString
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PositionsAndKeyBits
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.SelectingSamples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Reading a hypergraph from a string

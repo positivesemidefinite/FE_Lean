@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.PolynomialTimeCompression
 public import ThreeXors.PublicKeys.Encryption.EncryptionFromCompression
 public import Foundations.Math.ExpBounds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption from noisy encodings

@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Calculus.Strings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Numberings of listed types, embeddings into larger listed types, and names given by bit strings. -/

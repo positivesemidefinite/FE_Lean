@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ProgramsWithNamedGates
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ViewOfHiddenTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The construction of the reduction
@@ -146,7 +147,7 @@ private theorem isAffine_forms (q o u) : IsAffine fun z => m.forms q z o u := by
 /-- For fixed coins the products to be copied are affine in the program and its selection tables. -/
 private theorem isAffine_debtData (q) : IsAffine fun z => m.debtData (m.forms q z) q.2.1 := by
   refine .prodMk (.pi fun ⟨⟨o, x⟩, j, _⟩ => ?_) (.const _)
-  dsimp only
+  dsimp -failIfUnchanged only
   split_ifs
   · exact .const _
   · cases o <;> dsimp only [known, Option.elim]

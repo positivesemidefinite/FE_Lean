@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Shifts.Hybrids.DecompositionIntoParts
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.HidingEntriesAndSharings
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.HybridForNoiseFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The revealed tables look uniform
@@ -153,7 +154,7 @@ theorem part_hides (few : S.Few (2 ^ S.n)) (size : s' + 4 * (2 ^ S.n) ^ 4 ≤ s)
         fun e => p.2 (.inl e), fun _ i => p.2 (.inr (.inr i)))
       left_inv j := Prod.ext (Prod.ext (funext fun e => dif_pos e.2) rfl)
         (Prod.ext (funext fun e => dif_neg e.2) rfl)
-      right_inv p := Prod.ext rfl (funext (Sum.rec (fun e => by dsimp only; split_ifs <;> rfl)
+      right_inv p := Prod.ext rfl (funext (Sum.rec (fun e => by dsimp -failIfUnchanged only; split_ifs <;> rfl)
         (Sum.rec (fun _ => rfl) fun _ => rfl))) }
   rw [← law_equiv ideal]
   convert split.mono le_rfl ?_ using 1

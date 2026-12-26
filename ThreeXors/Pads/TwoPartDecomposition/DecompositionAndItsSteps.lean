@@ -6,6 +6,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 public import ThreeXors.Pads.TwoPartDecomposition.ServedMaps
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The steps from lookups to pads

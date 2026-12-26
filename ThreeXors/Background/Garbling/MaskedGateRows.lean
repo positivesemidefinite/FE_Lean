@@ -4,6 +4,7 @@ public import Foundations.Math.Rank
 public import Foundations.Prob.Hiding
 public import Foundations.Prob.Plant
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Garbled rows without permute bits

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Rows.RowsAndTheirWindows
 public import ThreeXors.IndependentFactors.ShallowCircuit.AffineFormsInWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Pseudorandom and strongly pseudorandom rows

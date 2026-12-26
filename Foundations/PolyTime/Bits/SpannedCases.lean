@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Bits.Spanned
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Case distinctions and products for subspaces presented by generators. -/
@@ -20,7 +21,7 @@ theorem ite {c : α → Prop} [∀ a, Decidable (c a)] (hc : PDec e c) (h : USpa
   let ⟨l, hl, eq⟩ := h
   let ⟨l', hl', eq'⟩ := h'
   ⟨fun a => if c a then l a else l' a, .ite hc hl hl', fun a => by
-    dsimp only
+    dsimp -failIfUnchanged only
     split_ifs
     exacts [eq a, eq' a]⟩
 theorem sumCases {U : ∀ a, ι a ⊕ κ a → Submodule F2 (W a)} {s : ∀ a, ι a ⊕ κ a} (hs : PTime e s)
@@ -29,7 +30,7 @@ theorem sumCases {U : ∀ a, ι a ⊕ κ a → Submodule F2 (W a)} {s : ∀ a, �
   obtain ⟨l, hl, eq⟩ := h
   obtain ⟨l', hl', eq'⟩ := h'
   refine ⟨fun a => Sum.elim (fun i => l ⟨a, i⟩) (fun k => l' ⟨a, k⟩) (s a), hs.sumElim hl hl', fun a => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   cases s a with
   | inl i => exact eq ⟨a, i⟩
   | inr k => exact eq' ⟨a, k⟩

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.KeyEncapsulation.GeneratorsByStretching
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The encodings of the chain

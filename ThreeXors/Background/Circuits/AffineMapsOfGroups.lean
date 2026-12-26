@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Circuit.Boolean
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A map between abelian groups is affine (`IsAddAffine`) if it is an additive map plus a constant. Such maps are
@@ -26,7 +27,7 @@ variable {f g : A → M}
 
 /-- The additive part of `f`. -/
 def linear (h : IsAddAffine f) : A →+ M :=
-  .mk' (fun x => f x - f 0) fun x y => by dsimp only; rw [eq_sub_of_add_eq (h x y)]; abel
+  .mk' (fun x => f x - f 0) fun x y => by dsimp -failIfUnchanged only; rw [eq_sub_of_add_eq (h x y)]; abel
 
 /-- An affine map is its additive part plus its value at zero. -/
 theorem apply_eq (h : IsAddAffine f) (x : A) : f x = h.linear x + f 0 := (sub_add_cancel _ _).symm

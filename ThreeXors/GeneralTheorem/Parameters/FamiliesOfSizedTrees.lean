@@ -8,6 +8,7 @@ public import ThreeXors.ThinTables.RunningTime.DrawingTreeSetSystems
 public import ThreeXors.ThinTables.Windows.DimensionByCountingTerms
 public import ThreeXors.ThreeObjects.MatrixAndFunction.FunctionAndHintHypotheses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the tree and drawing its set system

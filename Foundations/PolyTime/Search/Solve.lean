@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Calculus.Algebra
 public import Foundations.PolyTime.Calculus.Finset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Gaussian elimination gives polynomial-time linear algebra over the two-element field. -/

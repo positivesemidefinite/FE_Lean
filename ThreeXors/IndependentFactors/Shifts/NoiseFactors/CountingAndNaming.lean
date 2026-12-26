@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CodesForGadgets
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CountingTermsAndPosts
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.GadgetsFromPads
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # There are enough names

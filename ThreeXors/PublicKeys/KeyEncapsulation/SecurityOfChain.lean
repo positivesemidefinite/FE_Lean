@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.KeyEncapsulation.HiddenBranch
 public import ThreeXors.PublicKeys.KeyEncapsulation.MakingBlocksUniform
 public import ThreeXors.PublicKeys.KeyEncapsulation.SimulationOfChain
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The chain is secure

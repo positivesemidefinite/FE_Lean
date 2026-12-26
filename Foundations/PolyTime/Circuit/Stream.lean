@@ -2,6 +2,7 @@ module
 public import Foundations.Prob.Stream
 public import Foundations.PolyTime.Circuit.Sized
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A circuit, written in polynomial time, for the stream of a generator with one bit of stretch. -/

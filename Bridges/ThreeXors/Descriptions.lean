@@ -2,6 +2,7 @@ module
 public import Bridges.ThreeXors.Probability
 public import Shared.Complexity.PolyTime.Circuit.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a list of gates to a description of Three XORs

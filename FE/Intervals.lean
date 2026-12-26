@@ -51,7 +51,7 @@ theorem count_scan {Z : Type} (b : X → ℕ) (s : List X) (g : X → ℕ → Z)
     · apply (ih l (by omega)).trans
       unfold hits
       exact le_of_eq (Finset.sum_congr rfl fun t _ => by
-        dsimp only
+        dsimp -failIfUnchanged only
         rw [scan,if_neg (by omega : ¬b x + t < b x),Nat.add_sub_cancel_left])
 
 structure Table (μ : Law X) (s : List X) (N c M : ℕ) (w : X → ℕ) : Prop where

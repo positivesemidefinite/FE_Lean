@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.Encryption.SchemesAndEncapsulations
 public import Foundations.PolyTime.Bits.LinearHash
 public import Foundations.PolyTime.Machine.Circuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The running time of the scheme of an encapsulation

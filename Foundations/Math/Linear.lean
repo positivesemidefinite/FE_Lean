@@ -95,7 +95,7 @@ theorem exists_form {ι : Type} [Fintype ι] {a : ℕ} (K : ι → Submodule F2 
     have := Subspace.finrank_add_finrank_dualAnnihilator_eq (K i)
     have := hK i
     rw [Subspace.dual_finrank_eq]
-    dsimp only
+    dsimp -failIfUnchanged only
     omega
   refine ⟨φ, fun i => ?_⟩
   obtain ⟨u, hu, hne⟩ : ∃ u ∈ K i, φ u ≠ 0 := by simpa [Submodule.mem_dualAnnihilator] using hφ i

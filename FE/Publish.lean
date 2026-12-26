@@ -2,6 +2,7 @@ module
 public import FE.Obfuscation
 public import FE.Supplies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compile both kinds of descriptions through one short-input obfuscator.

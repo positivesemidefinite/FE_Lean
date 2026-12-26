@@ -3,6 +3,7 @@ public import FE.OrdinaryDescription
 public import FE.JointCompiler
 public import FE.LocalPrint
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Topology

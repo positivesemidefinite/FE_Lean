@@ -1,6 +1,7 @@
 module
 public import FE.MonitorMachine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bounded log lets the observer choose the pair after seeing any

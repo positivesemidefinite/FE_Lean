@@ -2,6 +2,7 @@ module
 public import FE.RawCost
 public import FE.CircuitCosts
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Discharge the sampler and generator fields of the outer reduction.

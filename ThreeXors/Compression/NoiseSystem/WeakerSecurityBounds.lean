@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSystem.SystemWithCoins
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Weakening the parameters of a noise system

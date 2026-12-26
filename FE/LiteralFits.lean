@@ -1,6 +1,7 @@
 module
 public import FE.LiteralBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A continuation test at each admissible table request, including

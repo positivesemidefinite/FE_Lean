@@ -6,6 +6,7 @@ public import Foundations.Circuit.MajoritySize
 public import Foundations.Prob.ShiftedCopies
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption from a compressing obfuscator

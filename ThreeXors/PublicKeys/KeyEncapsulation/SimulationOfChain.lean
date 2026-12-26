@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.KeyEncapsulation.CorrectnessOfChain
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Simulating the programs

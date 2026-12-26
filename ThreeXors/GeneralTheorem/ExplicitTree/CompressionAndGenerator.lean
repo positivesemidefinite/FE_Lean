@@ -3,6 +3,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.DrawingThePublicFamily
 public import ThreeXors.GeneralTheorem.Parameters.EncodingAtOneScale
 public import ThreeXors.IndependentFactors.RunningTime.OneBitStretchAtCut
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # An encoding and a generator from a public random string

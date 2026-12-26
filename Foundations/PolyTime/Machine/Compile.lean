@@ -284,7 +284,7 @@ theorem PTree.tm2PolyOn {α : Type u} {inp out : α → List Bool}
   have short : (out a).length < (Tree.ofBits (inp a)).size + s a := by
     have := Nat.lt_of_lt_of_le (Tree.length_lt_size_ofList _) (ev a).size_le
     rwa [List.length_map] at this
-  dsimp only
+  dsimp -failIfUnchanged only
   generalize (4 * (inp a).length + 2) ^ c = S at steps ⊢
   have := Nat.mul_le_mul_right (60 * (4 * (inp a).length + 1 + S)) steps
   exact (run_main (N := 4 * (inp a).length + 1 + S) (ev a) (by omega)).mono (by omega)

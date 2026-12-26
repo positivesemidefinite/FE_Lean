@@ -7,6 +7,7 @@ public import Foundations.Circuit.Degree
 public import Foundations.Math.Sizes
 public import Foundations.Prob.Indist
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Perfect randomized encodings

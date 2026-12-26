@@ -2,6 +2,7 @@ module
 public import ThreeXors.AnyPredicate.NoisyParities.HidingAndSparseNoise
 public import Foundations.Prob.NearUniform
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Rules for hidden strings
@@ -138,7 +139,7 @@ theorem Hides.pi (ι : Type) [Fintype ι] (h : Hides s ε P Y) :
 theorem pseudorandom_of_bad {G G' : Ω → β} (h : Pseudorandom s ε G) {bad : Ω → Prop} (rare : (unif Ω).pr bad ≤ δ)
     (e : ∀ ω, ¬bad ω → G' ω = G ω) : Pseudorandom s (ε + δ) G' := by
   have c : Close ((unif Ω).pr bad) (law G') (law G) :=
-    Close.of_bad (unif Ω) (f := fun ω => .pure (G' ω)) (g := fun ω => .pure (G ω)) fun ω hω => by dsimp only; rw [e ω hω]
+    Close.of_bad (unif Ω) (f := fun ω => .pure (G' ω)) (g := fun ω => .pure (G ω)) fun ω hω => by dsimp -failIfUnchanged only; rw [e ω hω]
   exact (((c.mono rare).indist (s := s)).trans h).mono le_rfl (add_comm ..).le
 
 /-- Coins that are δ-close to uniform raise the advantage by at most δ. -/

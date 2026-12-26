@@ -18,4 +18,5 @@ public import FE.OrdinaryDescription
 public import FE.FallbackTime
 public import FE.Theorem41
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 

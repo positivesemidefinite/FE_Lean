@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Share.StagesAlongLevels
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of one stage

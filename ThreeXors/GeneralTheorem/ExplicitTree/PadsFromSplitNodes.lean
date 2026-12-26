@@ -3,6 +3,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.Pads.FewerFactors.ManyFactorsToFew
 public import ThreeXors.Pads.TwoPartDecomposition.HalvingTheDegree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Three ingredients of Proposition 18.25

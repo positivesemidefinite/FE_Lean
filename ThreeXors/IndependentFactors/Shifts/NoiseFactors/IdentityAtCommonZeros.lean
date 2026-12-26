@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.WeightedIdentity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity for the noise factors

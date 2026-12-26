@@ -3,6 +3,7 @@ public import ThreeXors.Background.RandomizedEncodings.ShapeOfTriangularEncoding
 public import Foundations.Prob.Triangular
 public import Foundations.Program.Closure
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The entries of the triangular encoding have degree at most three, and for fixed labels the map from the coins to

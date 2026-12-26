@@ -1,6 +1,7 @@
 module
 public import FE.Reserve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A circuit bound for actual encryption. The flag is computed once

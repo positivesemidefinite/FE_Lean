@@ -11,6 +11,7 @@ public import ThreeXors.ThreeObjects.HintProblem.HardnessWithStretchedLabels
 public import ThreeXors.ThreeObjects.HintProblem.LabelsFromOutputBlocks
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.CircuitForPredictor
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The same obfuscators, with security to spare

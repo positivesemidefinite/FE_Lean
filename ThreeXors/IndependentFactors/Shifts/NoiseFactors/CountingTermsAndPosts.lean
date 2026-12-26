@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.OpeningsFromPads
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ToolsFromCodes
 public import Foundations.Math.CardMaps
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting names, unknown terms and posts

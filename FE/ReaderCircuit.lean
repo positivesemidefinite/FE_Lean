@@ -1,6 +1,7 @@
 module
 public import FE.SenderCircuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A reader can compute an arbitrary number of output bits. Its

@@ -133,7 +133,7 @@ variable {δ : ∀ a, ι a → Type} [∀ a i, Coded (δ a i)] [∀ a i, Finite 
       exact ⟨p.2, hp⟩
     choose f hf using ex
     refine ⟨f, ?_⟩
-    dsimp only; rw [← hs, List.map_map]
+    dsimp -failIfUnchanged only; rw [← hs, List.map_map]
     exact (List.map_congr_left fun p hp => List.inj_on_of_nodup_map (hs ▸ nodup_allOf) (hf p.1) hp rfl).trans s.map_id
   · rintro ⟨f, rfl⟩
     simp [Function.comp_def]

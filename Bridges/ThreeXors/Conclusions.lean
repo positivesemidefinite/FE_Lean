@@ -6,6 +6,7 @@ public import Bridges.ThreeXors.Machines
 public import Shared.Complexity.PolyTime.Bridge
 public import Shared.Cryptography.Definitions.Obfuscation
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The conclusions of Three XORs, in the shared notions -/

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.OutputOfReduction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity of the reduction

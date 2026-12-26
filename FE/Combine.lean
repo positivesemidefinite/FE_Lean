@@ -1,6 +1,7 @@
 module
 public import FE.Slices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Assemble independent teams for the modular decoder. The digest is

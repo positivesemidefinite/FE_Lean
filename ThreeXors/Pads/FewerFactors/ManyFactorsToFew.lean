@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.FewerFactors.AssigningGroupsByHashing
 public import ThreeXors.Pads.FewerFactors.RepeatedCoversAndFibers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From many blind tables to few

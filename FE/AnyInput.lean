@@ -1,6 +1,7 @@
 module
 public import FE.Mixed
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Two public dummy coordinates supply distinct predecessors for the

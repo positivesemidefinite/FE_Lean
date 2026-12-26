@@ -1,6 +1,7 @@
 module
 public import FE.PairTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A nonuniform controller step has a short advice string. We do not

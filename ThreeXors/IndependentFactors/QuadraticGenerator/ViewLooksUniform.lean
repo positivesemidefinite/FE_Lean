@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.MasksInRankOrder
 public import ThreeXors.Background.Probability.TriangularHybridForPairs
 public import ThreeXors.IndependentFactors.QuadraticGenerator.OutputOfReduction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The view looks uniform
@@ -124,7 +125,7 @@ private theorem indist_masked (good : T.Good) (runs : Runs T.w.item m.rank κ c 
   · exact T.norm.unif_eq d ▸ m.μ.post_hides d
       (T.w.debts.valid_data m.ν (runs.known_mem (m.wireTable_mem good _) hct _ _) _)
   -- The form of a box depends only on earlier keys.
-  · dsimp only; rw [m.form_congr ct o h]
+  · dsimp -failIfUnchanged only; rw [m.form_congr ct o h]
   -- So does the product of an unknown term, which uses the key of its box and the forms of the partners.
   · have same (live : ¬Idle m.rank d) : k.1 d.1 = k'.1 d.1 ∧ known m.v₀ m.j₀ (form (m.wireTable k.2) κ ct) d =
         known m.v₀ m.j₀ (form (m.wireTable k'.2) κ ct) d := by

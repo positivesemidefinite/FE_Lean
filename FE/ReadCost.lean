@@ -1,6 +1,7 @@
 module
 public import FE.JointCompiler
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Evaluation gate count, adapted from the point-and-permute

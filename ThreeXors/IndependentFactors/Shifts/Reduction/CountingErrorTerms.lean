@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.CountingByPass
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting the valid objects (Lemma 27.18)

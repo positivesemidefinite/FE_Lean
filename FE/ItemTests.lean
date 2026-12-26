@@ -1,6 +1,7 @@
 module
 public import FE.LocalWidth
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compile both randomized continuations of the item switch from

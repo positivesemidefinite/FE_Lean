@@ -1,6 +1,7 @@
 module
 public import FE.Window
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Explicit powers for the two table scales. The same geometry

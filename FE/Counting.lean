@@ -1,6 +1,7 @@
 module
 public import FE.Arithmetic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Logarithmic bounds for the recursive circuit and cylinder counts.

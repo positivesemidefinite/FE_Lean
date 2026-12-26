@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Probability.UniformOnSubspace
 public import ThreeXors.Compression.Encoding.NoiseSystemRequirements
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Noise systems with coins and sizes

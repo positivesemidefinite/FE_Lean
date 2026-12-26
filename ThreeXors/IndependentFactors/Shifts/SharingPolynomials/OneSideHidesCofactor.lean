@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.RowsWithLargerMasks
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One side hides the cofactor
@@ -254,7 +255,7 @@ theorem hides (good : a.Good) (fit : a.Fit D A) (hf : Hide κ f s η) (M : ∀ c
       exacts [absurd h (by decide), rfl]
     · rintro (_ | ⟨_ | _, y⟩) h
       exacts [absurd h (by simp [rowLaw]), absurd h (by simp [rowLaw]), rfl]
-    · dsimp only; rw [view_eq (κ := κ) (A := A), zero_smul]
+    · dsimp -failIfUnchanged only; rw [view_eq (κ := κ) (A := A), zero_smul]
   -- side 1: the visible rows are ∗ and the (−, y)
   · let ρ (w : Option (Name ⊕ Col) → Table X) : Option (Bool × (Name ⊕ Col)) → Table X
       | none => w none
@@ -288,7 +289,7 @@ theorem hides (good : a.Good) (fit : a.Fit D A) (hf : Hide κ f s η) (M : ∀ c
       exacts [rfl, absurd h (by decide)]
     · rintro (_ | ⟨_ | _, y⟩) h
       exacts [rfl, rfl, absurd h (by simp [rowLaw])]
-    · dsimp only; rw [view_eq (κ := κ) (A := A)]
+    · dsimp -failIfUnchanged only; rw [view_eq (κ := κ) (A := A)]
       exact congrArg₂ Prod.mk rfl (congrArg (onSide _ 1) (funext fun j => by rcases j with ⟨_ | _, x⟩ | x <;> rfl))
 
 end Twin

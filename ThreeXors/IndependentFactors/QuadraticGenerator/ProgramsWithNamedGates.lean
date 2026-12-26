@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.SettingAndInclusions
 public import ThreeXors.IndependentFactors.ShallowCircuit.AffineFormsInWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Programs whose gates are indexed by items
@@ -138,7 +139,7 @@ private theorem runs_rename (item : ∀ γ, w.item γ = some (name γ).1) {win :
     last_gate i g ne := Option.some.inj (gate (h.last i) g ne).1
     input p := (inj'.extend_apply val 0 (.inl p)).trans (h.input p)
     gate := all (Q := fun _ _ f v => v = Form.eval _ (f 0) * Form.eval _ (f 1)) (by simp) fun γ => by
-      dsimp only; rw [eval, eval, h.gate]
+      dsimp -failIfUnchanged only; rw [eval, eval, h.gate]
     gate_mem := all (Q := fun g _ _ v => v ∈ Bl (win g.1)) (fun _ => zero_mem _) fun γ => by
       simpa [Wiring.wireItem, item] using h.val_mem (.inr γ)
     out_eq i := (h.out i).trans (eval _).symm

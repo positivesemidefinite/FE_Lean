@@ -3,6 +3,7 @@ public import ThreeXors.Paper.General.Translation.Basic
 public import ThreeXors.Paper.General.Translation.Machines
 public import ThreeXors.Paper.Translation.Conclusions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The schemes of the general construction, in the terms of the statements

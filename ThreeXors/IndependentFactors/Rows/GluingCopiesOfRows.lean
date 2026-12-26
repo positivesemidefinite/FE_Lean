@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Rows.RowsWithRevealedFactors
 public import Foundations.Prob.SharedCirc
 public import Foundations.Prob.Transpose
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Gluing copies of the rows

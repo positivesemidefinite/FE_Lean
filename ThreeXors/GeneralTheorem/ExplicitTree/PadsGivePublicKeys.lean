@@ -15,6 +15,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.ObfuscationByMachines
 public import ThreeXors.GeneralTheorem.ExplicitTree.PadsFromDecomposition
 public import ThreeXors.GeneralTheorem.ExplicitTree.PolynomialAndSubexponentialHardness
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The general construction, in the working definitions

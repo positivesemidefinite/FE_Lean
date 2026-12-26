@@ -2,6 +2,7 @@ module
 public import Foundations.Circuit.Boolean
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Gaussian elimination by a circuit

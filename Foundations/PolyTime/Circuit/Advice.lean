@@ -3,6 +3,7 @@ public import Foundations.Extra.Counting
 public import Foundations.PolyTime.Circuit.ClassW
 public import Foundations.PolyTime.Circuit.Threshold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Circuits that merely exist become uniform relative to advice, by including their description in the code

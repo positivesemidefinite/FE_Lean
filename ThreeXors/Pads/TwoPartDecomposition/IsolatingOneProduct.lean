@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.SeparatedSubsets
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Isolating one product

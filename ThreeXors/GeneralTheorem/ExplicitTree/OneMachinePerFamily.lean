@@ -5,6 +5,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One machine for a family of maps

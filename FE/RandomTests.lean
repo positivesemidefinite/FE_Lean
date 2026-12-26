@@ -3,6 +3,7 @@ public import FE.RandomTime
 public import FE.Dialogue
 public import Shared.Complexity.PolyTime.Machine.Circuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform randomized computations with advice give distributions on
@@ -57,7 +58,7 @@ theorem random_test {V : Type} [Bits V] {μ : V → Law F2} {s : ℕ}
   let t (r : Str m) : {g : V → F2 // HasCirc g s} :=
     ⟨fun x => f (x,r),hf.comp_proj (IsProj.id.prodMk (IsProj.const r))⟩
   refine ⟨law t,fun x => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   rw [H]
   rfl
 

@@ -3,6 +3,7 @@ public import Foundations.Prob.Uniform
 public import Foundations.PolyTime.Bits.Renaming
 public import Foundations.PolyTime.Bits.Resize
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Proves the existence of maps that pad elements of a space to bit strings of a given width and cut them back,
@@ -22,8 +23,8 @@ theorem Listed.exists_padding (h : Listed e fun a => Idx (X a)) (hw : PTime e w)
     ∃ (pad : ∀ a, X a →+ Fin (w a) → F2) (cut : ∀ a, (Fin (w a) → F2) →+ X a),
       (UProj e fun a => pad a) ∧ (UProj e fun a => cut a) ∧ ∀ a x, cut a (pad a x) = x := by
   obtain ⟨φ, hφ, hφ', ren⟩ := h.exists_isRenaming
-  exact ⟨fun a => .mk' (fun x => resize _ _ (φ a x)) fun x y => by dsimp only; rw [(ren a).map_add, map_add],
-    fun a => .mk' (fun v => (φ a).symm (resize _ _ v)) fun v v' => by dsimp only; rw [map_add, (ren a).symm.map_add],
+  exact ⟨fun a => .mk' (fun x => resize _ _ (φ a x)) fun x y => by dsimp -failIfUnchanged only; rw [(ren a).map_add, map_add],
+    fun a => .mk' (fun v => (φ a).symm (resize _ _ v)) fun v v' => by dsimp -failIfUnchanged only; rw [map_add, (ren a).symm.map_add],
     hφ.resize (.len h), hφ'.comp (UProj.id.resize hw), fun a x => by simp [resize_resize (le a)]⟩
 
 variable [∀ a, Coded (X a)] (h : PSpace e X) (hw : PTime e w) (le : ∀ a, len (X a) ≤ w a)

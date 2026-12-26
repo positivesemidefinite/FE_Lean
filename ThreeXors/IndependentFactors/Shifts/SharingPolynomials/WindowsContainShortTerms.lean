@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.TermsInRowWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of the sharing are large

@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Program.Dag
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Parity branching programs with several output bits, in uniform families. -/

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Pads.TwoPartDecomposition.WhatTheRefereeKnows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From one lookup to many

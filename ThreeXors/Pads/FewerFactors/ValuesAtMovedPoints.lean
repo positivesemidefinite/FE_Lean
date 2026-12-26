@@ -3,6 +3,7 @@ public import ThreeXors.Pads.FewerFactors.ExpansionOverMovedPoints
 public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A product as a polynomial in translates

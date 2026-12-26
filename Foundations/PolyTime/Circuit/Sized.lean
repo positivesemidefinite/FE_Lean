@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Circuit.GateGraphOps
 public import Foundations.PolyTime.Machine.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Treats size-bounded circuits written in polynomial time: they are evaluated in polynomial time, and

@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.CompressingObfuscator.OneRandomTranslate
 public import Foundations.PolyTime.Circuit.Sized
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Writing the circuit for one sample
@@ -88,6 +89,6 @@ theorem uCirc_copy {w : ∀ a, Wires ((C a × (W a × I a) × Z a × W a) × I a
       (X a).sheet (w a) (fun x => (p.1.1, p.1.2.1, z, x)) p.2 (p.1.2.2.2 z)) contexts
     (uCirc_sheet (make.pull _ ptree_ext) (hI.pull _ ptree_ext) hw.weaken data UProj.id.snd coins)
   exact (((UProj.id.snd.fst.uCirc (s := fun _ => 0)).prodMk ((UProj.id.snd.snd.fst.uCirc (s := fun _ => 0)).prodMk
-    (once.share texts))).mono fun a => by dsimp only; omega)
+    (once.share texts))).mono fun a => by dsimp -failIfUnchanged only; omega)
 
 end Pke.IndependentFactors

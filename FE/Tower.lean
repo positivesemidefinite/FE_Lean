@@ -1,6 +1,7 @@
 module
 public import FE.OneLevel
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Composition, with bounds, adapted from the N73 tree of merges.

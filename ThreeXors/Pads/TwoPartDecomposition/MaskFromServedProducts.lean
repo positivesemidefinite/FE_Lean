@@ -3,6 +3,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.BilinearMasks
 public import ThreeXors.Pads.TwoPartDecomposition.ServedMaps
 public import Foundations.Math.Hasse
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Good products make a map exposing

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Switching one gate

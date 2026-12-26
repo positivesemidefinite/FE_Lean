@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Background.Circuits.AffineMapsOfGroups
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Triangular systems of equations

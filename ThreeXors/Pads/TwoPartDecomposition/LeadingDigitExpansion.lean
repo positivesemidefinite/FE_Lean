@@ -3,6 +3,7 @@ public import Mathlib.Data.Nat.Size
 public import ThreeXors.Pads.TwoPartDecomposition.ServedMaps
 public import Foundations.Math.Hasse
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Moving leading digits between Hasse derivatives
@@ -134,9 +135,9 @@ theorem hasse_mul_hasse_topOn (i : σ →₀ ℕ) {O P : Finset σ} (hP : P ⊆ 
     · rw [Finsupp.notMem_support_iff.1 fun h => hj (hs h)]
       exact Nat.zero_le _
   · intro x hx
-    dsimp only; rw [← HasAntidiagonal.mem_antidiagonal.1 hx, add_tsub_cancel_right]
+    dsimp -failIfUnchanged only; rw [← HasAntidiagonal.mem_antidiagonal.1 hx, add_tsub_cancel_right]
   · intro x hx
-    dsimp only; rw [← HasAntidiagonal.mem_antidiagonal.1 (mem_filter.1 hx).1, add_tsub_cancel_right]
+    dsimp -failIfUnchanged only; rw [← HasAntidiagonal.mem_antidiagonal.1 (mem_filter.1 hx).1, add_tsub_cancel_right]
   -- Matching terms are equal: the digits outside P all go back, with an odd binomial coefficient.
   · intro x hx
     have hx j := DFunLike.congr_fun (HasAntidiagonal.mem_antidiagonal.1 hx) j

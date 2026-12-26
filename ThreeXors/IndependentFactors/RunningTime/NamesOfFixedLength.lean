@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.Windows.NamesOfFixedLength
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing names

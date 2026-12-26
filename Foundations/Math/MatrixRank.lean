@@ -73,7 +73,7 @@ private theorem support_rows [Finite m] (A : Matrix m n k) (s : Finset m)
       rw [hi]
       exact Submodule.zero_mem _
     exact Submodule.subset_span ⟨⟨i,h i hi⟩,rfl⟩
-  exact (Submodule.finrank_mono inc).trans (by simpa using finrank_range_le_card f (R := k))
+  exact (Submodule.finrank_mono inc).trans (by simpa [Set.finrank] using finrank_range_le_card f (R := k))
 
 /-- Rank bound for a matrix each of whose nonzero entries is in a row from `s` or a column from `t`. -/
 theorem rank_le_of_cover [Finite m] {A : Matrix m n k} {s : Finset m} {t : Finset n}

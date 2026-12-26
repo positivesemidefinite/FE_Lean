@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.OpeningAtManyN
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.ProductsOverPositions
 public import ThreeXors.ThinTables.Windows.DimensionBound
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The normal form of unknown terms
@@ -344,7 +345,7 @@ theorem cof_mem (o : Dbt × Choice Pos Ty) : ν.cof o ∈ F.symbols.span fun W G
       choose n hw hτ using fun j => h j (Finset.mem_univ j)
       refine ⟨_, _, ⟨n, rfl, rfl, Finset.sum_congr rfl fun j _ => hτ j⟩, Finset.subset_of_le <| Finset.le_inf fun j _ => ?_, by grind⟩
       exact hw j ▸ Finset.union_subset_union_right (Finset.subset_of_le <| Finset.inf_le (Finset.mem_univ j))
-    · dsimp only; cases o.2.1 j with
+    · dsimp -failIfUnchanged only; cases o.2.1 j with
       | none => exact Symbols.Mon_le_span_of ⟨rfl, ⟨∅, by simp⟩, rfl, rfl⟩ (Symbols.C_mem_Mon one_mem_Bl)
       | some ty =>
         refine Symbols.span_le_span ?_ ((ν.ren j).ze_mem _ _ ty)
@@ -440,7 +441,7 @@ theorem cof_mem_linesOf {y} (k) (hk : k ∈ ν.roots y) : ν.cof k.1 ∈ support
 omit [∀ j, Fintype (Cell j)] in
 /-- A bin's left factor reads only the children of its roots and the lines of its terms (Theorem 23.22(c)). -/
 theorem left_mem_supported (y ty) : ν.left y ty ∈ supported (Table X) (ν.Pads y ∪ ν.LinesOf y) :=
-  openLeft_mem_supported (fun k hk c => .inl (child_mem_pads k hk c)) cof_mem_linesOf ty
+  openLeft_mem_supported (fun k hk c => Or.inl (child_mem_pads k hk c)) cof_mem_linesOf ty
 
 omit [∀ j, Fintype (Cell j)] in
 /-- A bin's right factor reads only the children of its roots. -/
@@ -450,15 +451,15 @@ theorem right_mem_supported (y ty) : ν.right y ty ∈ supported (Table X) (ν.P
 omit [∀ j, Fintype (Cell j)] in
 /-- The remainder of a bin reads only the children of its roots and the lines of its terms. -/
 theorem restOpen_mem_supported (y) : ν.restOpen y ∈ supported (Table X) (ν.Pads y ∪ ν.LinesOf y) :=
-  openRest_mem_supported (fun k hk c => .inl (child_mem_pads k hk c)) cof_mem_linesOf
+  openRest_mem_supported (fun k hk c => Or.inl (child_mem_pads k hk c)) cof_mem_linesOf
 
 /-- The remainders of a term read only the lines, the children of the new roots, and what the data read. -/
 theorem rest_mem_supported (hA : ∀ d, ν.used d → A d ∈ supported (Table X) S) (d) :
     ν.restAll A d + ν.restData A d + ν.restPads d ∈ supported (Table X) (S ∪ ν.Lines ∪ ⋃ y, ν.Pads y) := by
   have cof (τ) : ν.cof (d, τ) ∈ supported (Table X) (S ∪ ν.Lines ∪ ⋃ y, ν.Pads y) :=
-    cof_mem_supported fun _ j _ hn => .inl (.inr (ν.line_subset j _ hn))
-  refine add_mem (add_mem (ite_mem.2 ⟨fun used => mul_mem (supported_mono (fun _ hn => .inl (.inl hn)) (hA d used))
-    (prod_mem fun j _ => supported_mono (fun _ hn => .inl (.inr hn)) (xi_mem_supported d j)), fun _ => zero_mem _⟩)
+    cof_mem_supported fun _ j _ hn => Or.inl (Or.inr (ν.line_subset j _ hn))
+  refine add_mem (add_mem (ite_mem.2 ⟨fun used => mul_mem (supported_mono (fun _ hn => Or.inl (Or.inl hn)) (hA d used))
+    (prod_mem fun j _ => supported_mono (fun _ hn => Or.inl (Or.inr hn)) (xi_mem_supported d j)), fun _ => zero_mem _⟩)
     (sum_mem fun τ _ => mul_mem (Post.foreign_mem_supported (fun o => ?_) _) (cof τ)))
     (sum_mem fun τ _ => mul_mem (Post.foreign_mem_supported (fun o => ?_) _) (cof τ))
   · exact supported_mono Set.subset_union_left (msg_mem_supported (hA o.1))

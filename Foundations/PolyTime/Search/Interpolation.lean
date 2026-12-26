@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Bits.Coeff
 public import Foundations.PolyTime.Search.Solve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Interpolation recovers the coefficients of low-degree functions. -/

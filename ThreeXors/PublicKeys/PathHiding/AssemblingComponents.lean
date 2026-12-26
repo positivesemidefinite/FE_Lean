@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.GarblingTheObfuscator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The components of the encoding

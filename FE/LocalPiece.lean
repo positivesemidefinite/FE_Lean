@@ -3,6 +3,7 @@ public import FE.IndexedTime
 public import FE.GarbleTime
 public import FE.ItemCircuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Sufficient information for a single literal bit. The size of an

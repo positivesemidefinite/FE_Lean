@@ -51,7 +51,7 @@ theorem ex_exp_sum_le (h1 : ∀ a, |y a| ≤ 1) (h0 : ∑ a, y a = 0) (w : ι �
       _ ≤ _ := cosh_le_exp_half_sq c
   simp only [Finset.mul_sum, Finset.sum_div, exp_sum, ← mul_assoc, ← mul_pow]
   rw [ex_unif_prod fun i a => exp (l * w i * y a)]
-  exact Finset.prod_le_prod (fun _ _ => Law.ex_nonneg _ _ fun _ => (exp_pos _).le) fun _ _ => factor _
+  exact Finset.prod_le_prod₀ (fun _ _ => Law.ex_nonneg _ _ fun _ => (exp_pos _).le) fun _ _ => factor _
 
 /-- The two-sided form of Hoeffding's inequality. -/
 theorem rare_lt_abs_sum (h1 : ∀ a, |y a| ≤ 1) (h0 : ∑ a, y a = 0) {a t : ℝ} {T : ℕ} (ha : 0 < a) (ht : 0 ≤ t)
@@ -77,7 +77,7 @@ theorem rare_lt_abs_pr_sub {K : Type} [Fintype K] [Nonempty K] [Finite α] (E : 
     (fun a => by
       have := (unif α).pr_nonneg E
       have := (unif α).pr_le_one E
-      dsimp only; split_ifs <;> rw [abs_le] <;> constructor <;> linarith)
+      dsimp -failIfUnchanged only; split_ifs <;> rw [abs_le] <;> constructor <;> linarith)
     (by simp [pr_unif, mul_div_cancel₀ _ hα.ne']) hK (by positivity)
     (by
       have h' : (2 : ℝ) * S ^ 2 * (T + 1 : ℕ) ≤ Fintype.card K := by exact_mod_cast h

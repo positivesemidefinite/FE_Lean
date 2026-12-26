@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.SeededCompressionSchemes
 public import ThreeXors.PublicKeys.CompressingObfuscator.WiresOfLocalEncoding
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Compressing one slice of the truth table

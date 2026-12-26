@@ -4,6 +4,7 @@ public import ThreeXors.Compression.NoiseSpaces.PlainStates
 public import ThreeXors.Compression.NoiseSpaces.SetsOfMoves
 public import ThreeXors.Compression.NoiseSpaces.WindowsAndSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Terms inside the halves of names

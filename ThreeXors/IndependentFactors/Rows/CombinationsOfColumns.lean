@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Probability.UniformOnSubspace
 public import ThreeXors.ThinTables.Tables.RestrictionToPublicSet
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Random combinations of uniform columns

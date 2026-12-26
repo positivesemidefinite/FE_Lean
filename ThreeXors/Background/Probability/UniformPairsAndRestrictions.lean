@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThreeObjects.HintProblem.HiddenBitsOfKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.BinaryPositionsAndSelection
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Two ways to see that a random variable is uniform: it is a pair of independent uniform variables, or it consists of

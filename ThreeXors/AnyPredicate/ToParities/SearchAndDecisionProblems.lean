@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.RandomLocalFunctions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From any predicate to noisy parities: the definitions and the steps

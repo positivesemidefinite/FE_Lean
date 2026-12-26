@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.CountingGridsAndAssignments
 public import ThreeXors.Compression.NoiseSpaces.CountingStatesAndOptions
 public import ThreeXors.Compression.NoiseSpaces.WindowsAndSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting the windows

@@ -5,6 +5,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.ParityCheckMatrices
 public import ThreeXors.Pads.TwoPartDecomposition.RefereeAndPlayers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The maps for the referee and the players

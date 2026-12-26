@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ToolsFromCodes
 public import Foundations.PolyTime.Calculus.Finset
 public import Foundations.PolyTime.Calculus.Tagged
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the unknown terms of the noise factors

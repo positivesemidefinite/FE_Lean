@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.FramesAndSlots
 public import ThreeXors.Compression.NoiseSpaces.TracksColorsAndGrids
 public import ThreeXors.ThinTables.Windows.NamedDisjointSets
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Helper codes and feasible sets

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.TablesBlindToWindows
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The aggregates are affine in the open data (Lemma 27.14)

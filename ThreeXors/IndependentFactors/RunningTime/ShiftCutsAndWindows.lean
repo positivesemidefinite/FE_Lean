@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.RunningTime.ComputingShiftSettings
 public import Foundations.PolyTime.Calculus.Tactic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing cuts, windows and tags
@@ -252,7 +253,7 @@ theorem win (hν : PTime e ν) (low : UConst e fun a => (ν a).1.depth) : PTime 
     | .slot .. => .empty
     | .node i _ | .leaf (.tree i _) => (S a).itemTag i
     | _ => .empty) (by ptimes) fun a => ?_
-  dsimp only; obtain _ | (_ | _ | _) | ⟨_ | _ | _, _, _ | _, _⟩ := g a <;> rfl
+  dsimp -failIfUnchanged only; obtain _ | (_ | _ | _) | ⟨_ | _ | _, _, _ | _, _⟩ := g a <;> rfl
 @[ptime] theorem ptime_unknownTag (hπ : PTime e π) (hb : PTime e b) :
     PTime e fun a => (S a).unknownTag (π a) (b a) := by
   unfold Ledger.unknownTag

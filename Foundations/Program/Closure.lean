@@ -309,7 +309,7 @@ theorem hasProg_subst_fst {g : β × γ → F2}
   have right : IsAffine fun x : α × γ => c + ∑ i : Idx γ, a (.inr i) * bit i x.2 :=
     (IsAffine.const c).add (IsAffine.sum _ fun i => (IsProj.id.snd.bit i).isAffine.const_mul _)
   refine ((left.add right.hasProg).congr fun x => ?_).mono (by simp [card_idx])
-  dsimp only; rw [ea, split, add_left_comm]
+  dsimp -failIfUnchanged only; rw [ea, split, add_left_comm]
   rfl
 
 end Pke

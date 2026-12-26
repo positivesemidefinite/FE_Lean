@@ -1,6 +1,7 @@
 module
 public import FE.Limit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! No independently assumed hardness for either generator. The same

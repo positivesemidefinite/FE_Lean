@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ForestAndNormalForms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The noise products of the batches (Lemma 26.25)

@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Notions.EveryLength
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The subexponential size 2^(n^β). This file serves other papers, and the main theorem does not need it. -/

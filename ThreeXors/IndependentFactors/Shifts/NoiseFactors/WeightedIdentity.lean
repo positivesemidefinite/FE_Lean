@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.SumOfErrorTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity, with weights

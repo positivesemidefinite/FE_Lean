@@ -2,6 +2,7 @@ module
 public import FE.Factory
 public import ThreeXors.Paper.General.Construction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The shared-string obfuscator itself is a theorem. Security of its

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.IndependentFactors.QuadraticGenerator.SettingAndInclusions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The reduction for the primed factors: indices and windows

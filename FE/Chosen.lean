@@ -1,6 +1,7 @@
 module
 public import FE.ChoicePair
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! In selective mode the public seed computation is indexed by the

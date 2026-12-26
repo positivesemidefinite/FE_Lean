@@ -3,6 +3,7 @@ public import ThreeXors.Paper.Translation.Descriptions
 public import Bridges.ThreeXors.Descriptions
 public import Shared.Complexity.PolyTime.Bridge
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscating a list of gates

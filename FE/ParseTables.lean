@@ -4,6 +4,7 @@ public import Shared.Complexity.PolyTime.Calculus.Parse
 public import Shared.Complexity.PolyTime.Calculus.MoreLists
 public import Shared.Complexity.PolyTime.Binary.Nat
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Total recovery of unary fields and finite tables. Malformed graphs

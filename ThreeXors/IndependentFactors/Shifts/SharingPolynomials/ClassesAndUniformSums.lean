@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Probability.HybridOverSubspaces
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.SplitMasksAndSharings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Multidegrees, products and uniform sums

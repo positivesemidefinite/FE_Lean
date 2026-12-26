@@ -5,6 +5,7 @@ public import ThreeXors.PublicKeys.CompressingObfuscator.RemovingErrorByMajority
 public import Foundations.Prob.XorLemma
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Path-hiding encodings from compression

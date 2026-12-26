@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.KeyEncapsulation.WordsBlocksAndTags
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The chain is correct
@@ -83,11 +84,11 @@ private theorem Good.walk (h : S.Good k ω) (x : V (ρ + 1)) {y : Blocks (ρ + 1
   · rw [name_last] at this
     exact ⟨this.1, this.2.1⟩
   · -- Start outputs the true first tag, since its hidden branch is closed.
-    dsimp only; rw [name_zero, h.1, S.head_value, if_neg (h.2.2 _)]
+    dsimp -failIfUnchanged only; rw [name_zero, h.1, S.head_value, if_neg (h.2.2 _)]
     exact ⟨rfl, rfl, fun _ _ => rfl⟩
   · -- The current tag unmasks the output of Step.
     rintro i ⟨_, t⟩ ⟨rfl, ht⟩
-    dsimp only
+    dsimp -failIfUnchanged only
     rw [h.2.1, S.link_value, show block s (x i) = start s x i from rfl, cons_tail_name, post_name (hy i)]
     exact ⟨by rw [ht.first_block i.is_le, name_succ], ht.unpack _ _⟩
 

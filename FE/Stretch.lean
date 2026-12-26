@@ -1,6 +1,7 @@
 module
 public import FE.Generator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Running a generator repeatedly. The matrix in the state never
@@ -66,7 +67,7 @@ theorem secure (hg : Pseudorandom (law g) B ε) (hc : HasCirc g c)
       exact h
     have last := hg.map hm (more_cost (cost hc r)) (by omega)
     rw [Nat.cast_succ,add_mul,one_mul,add_comm _ ε]
-    simpa only [zero_add] using last
+    simpa only [zero_add] using! last
 
 theorem expand [Finite Y] [Nonempty Y] (hg : Pseudorandom (law g) B ε) (hc : HasCirc g c)
     (room : S + r*c ≤ B) (take : (Fin r → X) → Y)

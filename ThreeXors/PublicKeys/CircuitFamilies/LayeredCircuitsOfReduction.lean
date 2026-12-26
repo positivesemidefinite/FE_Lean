@@ -2,6 +2,7 @@ module
 public import ThreeXors.GeneralTheorem.Parameters.PaddedCircuits
 public import ThreeXors.IndependentFactors.ShallowCircuit.ShallowLabelsFromHypotheses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A hard circuit pair
@@ -99,7 +100,7 @@ theorem hard_circuit_pair_exists : HardCircuitPairsExist := fun R c => by
   refine ⟨(2 ^ g) ^ 2 - (2 * (D + 11) + 2),
     ⟨_, _, _, _, _, _, D + 11, D + 11, lab, firstWires (Nat.mul_le_mul_left _ (R * 2 ^ w).le_succ),
       ⟨0, Nat.two_pow_pos _⟩, pad, ⟨0, Nat.add_pos_right _ (Nat.two_pow_pos _)⟩⟩, ?_,
-    ⟨Nat.le_sub_of_add_le (by dsimp only; omega), by dsimp only; omega, by dsimp only; omega, by dsimp only; omega⟩,
+    ⟨Nat.le_sub_of_add_le (by dsimp -failIfUnchanged only; omega), by dsimp -failIfUnchanged only; omega, by dsimp -failIfUnchanged only; omega, by dsimp -failIfUnchanged only; omega⟩,
     weak, hard⟩
   rw [add_assoc, Nat.sub_add_cancel (by omega), ← pow_mul, ← pow_mul]
   exact pow (le_trans (le_of_eq (by ring)) hu)

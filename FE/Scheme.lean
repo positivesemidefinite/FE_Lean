@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import FE.Interaction
 public import Shared.Complexity.Definitions.Netlist
 @[expose] public section
@@ -13,29 +14,8 @@ open Complexity Cryptography
 open scoped Classical
 variable {n a b k l : ℕ} {F Y M T U V : Type}
 
-/-- Each netlist carries its own output length. -/
-abbrev Query (n : ℕ) := Σ o : ℕ, Netlist (Fin n) (Fin o)
-abbrev Answer := Σ o : ℕ, Str o
-def queryEval (f : Query n) (x : Str n) : Answer := ⟨f.1, f.2.run x⟩
-def querySize (f : Query n) := f.2.1 + f.1
 
-abbrev Literal (n k : ℕ) (T : Type) := T × Rows n k
-abbrev Issued (l : ℕ) (F V : Type) := F × Str l × V
 
-/-- M stores the public generator description. T stores the garbled table.
-U and V are the two kinds of obfuscation. -/
-structure Ingredients (n a b k l : ℕ) (F Y M T U V : Type) where
-  eval : F → Str n → Y
-  maps : Law M
-  tag : M → Str a → Str b
-  R : Str k → Str b → Bundle n k
-  P : Mask k l
-  garble : F → Str k → Str b → Literal n k T
-  decode : F → T → Active n k → Y
-  packSend : M → Str k → Law U
-  packRead : F → Str l → Str k → Str k → Law V
-  sendEval : U → Str a → Rows n k
-  readEval : F → V → Str b → Literal n k T
 
 namespace Ingredients
 variable (I : Ingredients n a b k l F Y M T U V)
@@ -48,23 +28,10 @@ def literal (j : Str l) (w : Bundle n k) (g : Literal n k T) : Literal n k T :=
 def read (f : F) (j : Str l) (r s : Str k) (t : Str b) : Literal n k T :=
   I.literal j (I.R r t) (I.garble f s t)
 
-def setup : Law ((M × U) × Str k) :=
-  I.maps.bind fun m => (unif (Str k)).bind fun r =>
-    (I.packSend m r).map fun u => ((m,u),r)
 
-def enc (pk : M × U) (x : Str n) (σ : Str a) : CT b n k :=
-  (I.tag pk.1 σ, chooseRows (I.sendEval pk.2 σ) x)
 
-def keygen (r : Str k) (f : F) : Law (Issued l F V) :=
-  (unif (Str l)).bind fun j => (unif (Str k)).bind fun s =>
-    (I.packRead f j r s).map fun v => (f,j,v)
 
-def dec (sk : Issued l F V) (ct : CT b n k) : Y :=
-  let w := I.readEval sk.1 sk.2.2 ct.1
-  I.decode sk.1 w.1 (unwrap I.P sk.2.1 w.2 ct.2)
 
-def real : Law (Experiment (M × U) (Str n) F (Issued l F V) (CT b n k)) :=
-  I.setup.map fun z => ⟨z.1, I.keygen z.2, fun x => law (I.enc z.1 x)⟩
 
 def GarblingCorrect : Prop :=
   ∀ f s t x, let g := I.garble f s t
@@ -75,8 +42,6 @@ def SendGood (m : M) (r : Str k) (u : U) : Prop := ∀ σ, I.sendEval u σ = I.s
 def ReadGood (f : F) (j : Str l) (r s : Str k) (v : V) : Prop :=
   ∀ t, I.readEval f v t = I.read f j r s t
 
-def KeyGood (pk : M × U) (f : F) (sk : Issued l F V) : Prop :=
-  ∀ x σ, I.dec sk (I.enc pk x σ) = I.eval f x
 
 theorem correct (gc : I.GarblingCorrect) {m r u f j s v}
     (hs : I.SendGood m r u) (hr : I.ReadGood f j r s v) :
@@ -98,15 +63,7 @@ theorem issue_error (gc : I.GarblingCorrect) {m r u} (hs : I.SendGood m r u)
   rw [Law.pr_map]
   exact (Law.pr_mono _ fun _ h h' => h (I.correct gc hs h')).trans (hr f j s)
 
-/-- All adaptive issuing strategies, with an arbitrary stopping rule. -/
-inductive Requests (Q K : Type) : ℕ → Type where
-  | stop {q} : Requests Q K q
-  | ask {q} (f : Q) (next : K → Requests Q K q) : Requests Q K (q+1)
 
-def failure (pk : M × U) (r : Str k) : {q : ℕ} → Requests F (Issued l F V) q → ℝ
-  | _, .stop => 0
-  | _, .ask f next => (I.keygen r f).ex fun sk =>
-    if I.KeyGood pk f sk then failure pk r (next sk) else 1
 
 theorem failure_range (pk : M × U) (r : Str k) {q} (A : Requests F (Issued l F V) q) :
     I.failure pk r A ≤ 1 := by

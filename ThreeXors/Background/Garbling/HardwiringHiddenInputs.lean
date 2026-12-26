@@ -6,6 +6,7 @@ public import Foundations.PolyTime.Bits.Renaming
 public import Foundations.PolyTime.Bits.Resize
 public import Foundations.PolyTime.Bridge.Regime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From polynomial-time maps to descriptions and programmable circuits
@@ -59,7 +60,7 @@ theorem exists_hardwiring {f : ∀ a, D a → V (l a) → Y a} (hD : PSpace e D)
   have write : UProj e' fun a (v : V (len (D (φ a)))) r => (π a r).elim id v :=
     ⟨fun a j => (π a j.1).elim .inr fun r => .inl ⟨r, ()⟩, by ptime, fun a v j => by
       change (π a j.1).elim id v = _
-      dsimp only
+      dsimp -failIfUnchanged only
       cases π a j.1 <;> rfl⟩
   refine ⟨fun a x r => (π a r).elim id (δ _ x), fun a y => resize _ _ (η _ y), fun a v => (η _).symm (resize _ _ v),
     write.comp (hδ.pull φ hφ), (hη.pull φ hφ).symm.ptime (.resize_apply (hm.pull φ hφ).weaken .var),

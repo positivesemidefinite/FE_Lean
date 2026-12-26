@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Encoding.RowAndColumnIndicators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The encoding hides its input

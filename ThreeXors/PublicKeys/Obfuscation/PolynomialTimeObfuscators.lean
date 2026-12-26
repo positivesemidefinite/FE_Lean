@@ -15,6 +15,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.WhatTheRefereeKnows
 public import ThreeXors.ThreeObjects.MatrixAndFunction.ComposingLocalGenerators
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The two polynomial-time obfuscators

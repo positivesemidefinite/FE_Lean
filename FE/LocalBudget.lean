@@ -3,6 +3,7 @@ public import FE.LocalEval
 public import FE.UniformDescription
 public import FE.Factory
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 /-! Compiling all legal local inputs using a common polynomial in b.
 The encoded input to the circuit simulation omits the outer circuit. -/

@@ -5,6 +5,7 @@ public import Foundations.PolyTime.Machine.Locality
 public import Foundations.PolyTime.Machine.PolyBd
 public import Foundations.PolyTime.Machine.StacksIn
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 noncomputable section
@@ -50,13 +51,13 @@ theorem TM2PolyOn.hasUGates {inp out : (Σ a, X a) → List Bool} (h : TM2PolyOn
     fun _ _ _ => rfl, fun a x => funext fun j => ?_⟩
   · refine Iterate.rec (motive := fun c : tm.Cfg => StacksIn (symbols tm) c.stk) ?_
       (fun _ => .next (pushed_subset_symbols tm)) t k b (List.mem_of_getElem? hb)
-    dsimp only; exact initList_eq tm _ ▸ StacksIn.update (fun _ => nofun) fun b _ => input_mem_symbols tm b
-  · dsimp only; refine initList_eq tm _ ▸ congrArg (Prod.mk _ <| Prod.mk _ ·) (funext fun k => ?_)
+    dsimp -failIfUnchanged only; exact initList_eq tm _ ▸ StacksIn.update (fun _ => nofun) fun b _ => input_mem_symbols tm b
+  · dsimp -failIfUnchanged only; refine initList_eq tm _ ▸ congrArg (Prod.mk _ <| Prod.mk _ ·) (funext fun k => ?_)
     by_cases hk : k = tm.k₀
     · subst hk
       simp [comp_def]
     · simp [hk]
-  · dsimp only; rw [← input, iterate_next_eq_haltList tm (runs ⟨a, x⟩).some (by simpa [input] using le a)]
+  · dsimp -failIfUnchanged only; rw [← input, iterate_next_eq_haltList tm (runs ⟨a, x⟩).some (by simpa [input] using le a)]
     rcases F2.eq_zero_or_one (f a x j) with z | z <;> simp [column, haltList_stk, output, z]
 
 variable [∀ a, Finite (ι a)]

@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Mathlib.Algebra.BigOperators.Expect
 public import Shared.Cryptography.Definitions.Attackers
 public import Vendor.Garbled
@@ -14,12 +15,6 @@ open scoped BigOperators
 noncomputable section
 variable {n k b l : ℕ}
 
-abbrev Lbl (k : ℕ) := F2 × Str k
-abbrev Rows (n k : ℕ) := Fin n → F2 → Lbl k
-abbrev Active (n k : ℕ) := Fin n → Lbl k
-abbrev Bundle (n k : ℕ) := Str n × (Fin n → F2 → Str k)
-abbrev CT (b n k : ℕ) := Str b × Active n k
-abbrev Mask (k l : ℕ) := Str k → Str l → Lbl k
 
 theorem flip (x y : F2) : x + y + y = x := by revert x y; decide
 theorem colour_ne (u : F2) : u + 1 ≠ u := by revert u; decide
@@ -27,13 +22,10 @@ theorem colour_ne (u : F2) : u + 1 ≠ u := by revert u; decide
 def outer (r : Bundle n k) : Rows n k :=
   fun i v => (v + r.1 i, r.2 i (v + r.1 i))
 
-def chooseRows (a : Rows n k) (x : Str n) : Active n k := fun i => a i (x i)
 
 def wrap (P : Mask k l) (j : Str l) (r : Bundle n k) (a : Rows n k) : Rows n k :=
   fun i u => a i (u + r.1 i) + P (r.2 i u) j
 
-def unwrap (P : Mask k l) (j : Str l) (d : Rows n k) (x : Active n k) : Active n k :=
-  fun i => d i (x i).1 - P (x i).2 j
 
 theorem recover (P : Mask k l) (j : Str l) (r : Bundle n k) (a : Rows n k) (x : Str n) :
     unwrap P j (wrap P j r a) (chooseRows (outer r) x) = chooseRows a x := by

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.ValidGrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Closure of the grids

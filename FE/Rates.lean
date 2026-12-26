@@ -2,6 +2,7 @@ module
 public import FE.Reduction
 public import FE.Asymptotic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The quantitative loss at the two generator scales. Only the long

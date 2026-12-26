@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.PlainStates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Each group of atoms is feasible

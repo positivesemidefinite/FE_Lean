@@ -2,6 +2,7 @@ module
 public import FE.Printing
 public import FE.BatchTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Running the obfuscator and its evaluator, including generation

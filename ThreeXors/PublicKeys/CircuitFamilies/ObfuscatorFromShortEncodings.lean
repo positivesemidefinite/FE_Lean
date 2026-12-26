@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.CircuitFamilies.LocalEncodingsOfCircuits
 public import ThreeXors.PublicKeys.CircuitFamilies.ObfuscatorFromLocalEncodings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The compressing obfuscator as a circuit

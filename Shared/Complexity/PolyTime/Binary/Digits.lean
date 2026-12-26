@@ -129,7 +129,7 @@ private theorem carry_spec (m n i : ℕ) : carry m n i ≤ 1 ∧ (m + n) / 2 ^ i
     (f := fun p => Decidable.decide
       ((((m p.1).testBit p.2).toNat + ((n p.1).testBit p.2).toNat + carry (m p.1) (n p.1) p.2) % 2 = 1))
     (by polytime) fun p => ?_)
-  dsimp only; rw [Nat.toNat_testBit, Nat.toNat_testBit, Nat.testBit_eq_decide_div_mod_eq, (carry_spec ..).2, decide_eq_decide]
+  dsimp -failIfUnchanged only; rw [Nat.toNat_testBit, Nat.toNat_testBit, Nat.testBit_eq_decide_div_mod_eq, (carry_spec ..).2, decide_eq_decide]
   omega
 
 private theorem BTime.complement (hn : BTime e n) (hk : PTime e k) (lt : ∀ a, n a < 2 ^ k a) :

@@ -1,6 +1,7 @@
 module
 public import FE.Widths
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The maximum over short parameters is polynomial in the public
@@ -41,7 +42,7 @@ theorem poly_pubCap (s : Setting κ c₀) (a₀ t : ℕ)
   have pw : PolyBounded (fun i => sendBound (q i) (d i)) := by
     have seed : PolyBounded (fun i => shortSeed (q i)) := pA
     unfold sendBound senderPrice branchPrice siblingsWork walk
-    dsimp only
+    dsimp -failIfUnchanged only
     fun_prop
   have pD := dim_poly (u := u) (d := fun i => 2*A i) (by fun_prop)
     (by intro i; have P : 0 < A i := (shortDraw u (l i,0)).bits; beta_reduce; omega)
@@ -54,7 +55,7 @@ theorem poly_pubCap (s : Setting κ c₀) (a₀ t : ℕ)
   unfold q at pw; unfold d at pw pl
   unfold A at pA pL
   unfold pubCap wiresAt reserveLength
-  dsimp only
+  dsimp -failIfUnchanged only
   fun_prop
 
 theorem polynomial_cap (s : Setting κ c₀) (a₀ t : ℕ)

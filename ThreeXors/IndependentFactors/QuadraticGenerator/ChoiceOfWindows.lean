@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.ListsOfNamedWindow
 public import ThreeXors.IndependentFactors.QuadraticGenerator.TemplateOfCodes
 public import ThreeXors.IndependentFactors.Share.CountingAggregatesAndRows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The choice of the windows

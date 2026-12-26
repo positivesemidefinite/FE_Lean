@@ -1,6 +1,7 @@
 module
 public import FE.FillingTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform direct jobs for both sides, usable on exceptional indices.

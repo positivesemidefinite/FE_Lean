@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThreeObjects.MatrixAndFunction.ComposingLocalGenerators
 public import ThreeXors.ThreeObjects.MatrixAndFunction.SumOfIndependentCopies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Locality gives the matrix and the function

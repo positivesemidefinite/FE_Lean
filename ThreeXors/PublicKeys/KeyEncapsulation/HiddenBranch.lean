@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.KeyEncapsulation.WordsBlocksAndTags
 public import Foundations.Prob.Beside
 public import Foundations.Prob.Hash
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hidden branch of Start

@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Shifts.Hybrids.OwnersOfKeys
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.RedrawnKeysAreUniform
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.HidingWithPseudorandomSymbols
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hybrids for root bundles and sharing bundles

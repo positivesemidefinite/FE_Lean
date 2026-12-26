@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.CountingAggregatesAndRows
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.MasksAlongLevels
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Words for the indices of the sharing

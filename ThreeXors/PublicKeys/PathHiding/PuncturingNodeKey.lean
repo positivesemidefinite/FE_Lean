@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.NodeProgramAndEncoding
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The unused labels are secret

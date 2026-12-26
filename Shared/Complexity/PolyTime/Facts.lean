@@ -49,7 +49,7 @@ theorem BTime.weaken {ι : α → Type} [∀ a, Coded (ι a)] (h : BTime e f) : 
 @[ptime] theorem BTime.ite {c : α → Prop} [∀ a, Decidable (c a)] (hc : PDec e c) (hf : BTime e f) (hg : BTime e g) :
     BTime e fun a => if c a then f a else g a := (PTime.ite hc hf hg).congr fun _ => apply_ite ..
 @[ptime] theorem BTime.cond {c : α → Bool} (hc : PTime e c) (hf : BTime e f) (hg : BTime e g) :
-    BTime e fun a => cond (c a) (f a) (g a) := (PTime.cond hc hf hg).congr fun a => by dsimp only; cases c a <;> rfl
+    BTime e fun a => cond (c a) (f a) (g a) := (PTime.cond hc hf hg).congr fun a => by dsimp -failIfUnchanged only; cases c a <;> rfl
 @[polytime] theorem PDec.eqBinary (hf : BTime e f) (hg : BTime e g) : PDec e fun a => f a = g a :=
   (PDec.eq hf hg).congr fun _ => by simp
 @[polytime] theorem PDec.neBinary (hf : BTime e f) (hg : BTime e g) : PDec e fun a => f a ≠ g a :=

@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Bits.Degree
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! For each index `c`, a linear map `e c` reads linear forms as Boolean functions. The space `lift e Y V` is the sum of

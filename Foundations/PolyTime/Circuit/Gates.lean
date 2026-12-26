@@ -2,6 +2,7 @@ module
 public import Foundations.Circuit.Gates
 public import Foundations.PolyTime.Bits.Space
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Gate lists computed in polynomial time. -/

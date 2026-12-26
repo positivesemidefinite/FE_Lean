@@ -7,6 +7,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 public import ThreeXors.PublicKeys.Encryption.PublishingRandomString
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From scales to security parameters

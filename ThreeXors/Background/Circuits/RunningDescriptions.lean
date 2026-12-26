@@ -4,6 +4,7 @@ public import Foundations.PolyTime.Circuit.RichAdvice
 public import Foundations.PolyTime.Machine.Circuit
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Running a description
@@ -48,7 +49,7 @@ theorem ptime_run {α : Type} {e : α → Unif.Tree} {n s m : α → ℕ} {c : �
 an unnamed exponent. -/
 theorem exists_hasCirc_run : ∃ k, ∀ n s m, HasCirc
     (fun p : V (4 * (n + s + m) ^ 2) × V n => Description.run (s := s) (m := m) p.1 p.2) ((n + s + m + 2) ^ k) := by
-  have number {n : ℕ × ℕ × ℕ → ℕ} (le : ∀ a, n a ≤ a.1 + a.2.1 + a.2.2 + 2 := by intro a; dsimp only; omega) :=
+  have number {n : ℕ × ℕ × ℕ → ℕ} (le : ∀ a, n a ≤ a.1 + a.2.1 + a.2.2 + 2 := by intro a; dsimp -failIfUnchanged only; omega) :=
     eventually_ptime_of_le le
   obtain ⟨k, h⟩ := exists_le_pow_of_eventually (fun _ => Nat.le_add_left ..)
     (((number (n := (·.1))).and ((number (n := (·.2.1))).and (number (n := (·.2.2))))).mono fun e ⟨hn, hs, hm⟩ =>

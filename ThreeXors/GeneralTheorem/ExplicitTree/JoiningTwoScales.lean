@@ -2,6 +2,7 @@ module
 public import ThreeXors.GeneralTheorem.ExplicitTree.GeneratorsWithLongSeeds
 public import ThreeXors.GeneralTheorem.Parameters.PairingTwoScales
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # An encoding at the scale U m and a generator at the scale m

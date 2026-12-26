@@ -3,6 +3,7 @@ public import ThreeXors.Background.Probability.HybridOverSubspaces
 public import ThreeXors.IndependentFactors.Rows.CombinationsOfColumns
 public import ThreeXors.IndependentFactors.ShallowCircuit.AffineFormsInWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Embedding the hint problem into columns

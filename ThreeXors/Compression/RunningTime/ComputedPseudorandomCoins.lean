@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.ComputedNoiseIndices
 public import ThreeXors.ThinTables.RunningTime.SamplersFromWindowLists
 public import Foundations.PolyTime.Bits.SpannedCases
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computable coin maps

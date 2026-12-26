@@ -3,6 +3,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.PadsFromSplitNodes
 public import ThreeXors.Pads.Splitting.SplittingAtTwoScales
 public import ThreeXors.Pads.Tree.PadsFromSplitNodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Pads from two-part forms

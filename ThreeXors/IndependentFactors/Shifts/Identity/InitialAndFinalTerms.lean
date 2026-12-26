@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Identity.FiberSumsAndExpansions
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Initial terms, remainders and terminals (Lemma 27.5)

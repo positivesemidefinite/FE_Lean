@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.PolynomialTimeFamilies
 public import Foundations.PolyTime.Machine.Circuit
 public import Foundations.PolyTime.Search.Solve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A computable compression scheme

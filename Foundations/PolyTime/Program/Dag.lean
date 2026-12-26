@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Program.Closure
 public import Foundations.PolyTime.Bits.Affine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform families of parity branching programs: their definition, reparametrization, case distinction, and
@@ -96,7 +97,7 @@ theorem Written.branch {c : α → Prop} (hc : PDec e c) (yes : Written (sub e c
   refine ⟨fun a => if h : c a then P ⟨a, h⟩ else Q ⟨a, h⟩,
     hc.branch (hP.congr fun p => congrArg Program.code (dif_pos p.2))
       (hQ.congr fun p => congrArg Program.code (dif_neg p.2)), fun a => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   split
   exacts [good ⟨a, ‹_›⟩, good' ⟨a, ‹_›⟩]
 theorem Written.optionCases {G : ∀ a, Option (ι a) → Program (X a) → Prop} {o : ∀ a, Option (ι a)} (ho : PTime e o)
@@ -106,7 +107,7 @@ theorem Written.optionCases {G : ∀ a, Option (ι a) → Program (X a) → Prop
   obtain ⟨Q, hQ, good'⟩ := hs
   refine ⟨fun a => (o a).elim (P a) fun i => Q ⟨a, i⟩,
     PTime.optionCases (f := fun a o => (Option.elim o (P a) fun i => Q ⟨a, i⟩).code) ho hP hQ, fun a => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   cases o a with
   | none => exact good a
   | some i => exact good' ⟨a, i⟩
@@ -117,7 +118,7 @@ theorem Written.sumCases {G : ∀ a, ι a ⊕ κ a → Program (X a) → Prop} {
   obtain ⟨Q, hQ, good'⟩ := hr
   let R (a : α) (s : ι a ⊕ κ a) : Program (X a) := s.elim (fun i => P ⟨a, i⟩) fun k => Q ⟨a, k⟩
   refine ⟨fun a => R a (s a), PTime.sumCases (f := fun a s => (R a s).code) hs hP hQ, fun a => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   cases s a with
   | inl i => exact good ⟨a, i⟩
   | inr k => exact good' ⟨a, k⟩

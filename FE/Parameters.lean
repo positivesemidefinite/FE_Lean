@@ -1,6 +1,7 @@
 module
 public import FE.Eventual
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A sequence of legal settings. The internal LWE dimension 4^(n^12)

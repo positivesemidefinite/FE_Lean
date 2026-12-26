@@ -3,6 +3,7 @@ public import FE.Base
 public import ThreeXors.Statements.GeneralTheorem
 public import ThreeXors.GeneralTheorem.ExplicitTree.PadsGivePublicKeys
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The general construction and the conditions for pads, for the paper's own tree

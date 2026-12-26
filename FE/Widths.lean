@@ -1,6 +1,7 @@
 module
 public import FE.Length
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Full widths of item publications and of a finite table fallback. -/

@@ -2,6 +2,7 @@ module
 public import Foundations.Prob.NearUniform
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Computing nearly uniform elements from coins, and selecting among many draws the first that passes a test. -/

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.TwoPartDecomposition.IngredientsOfMasks
 public import ThreeXors.Pads.TwoPartDecomposition.ParityCheckMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Families of separated subsets
@@ -129,6 +130,6 @@ theorem exists_separated_subsets {σ : Type} [DecidableEq σ] (o1 : 1 ≤ o) (hm
     · rw [if_congr (⟨fun h => back χ ▸ hsub _ h, hsub χ⟩ : T ⊆ P (χ + d) ↔ T ⊆ P χ) rfl rfl]
       exact CharTwo.add_self_eq_zero _
     · exact d0 (add_left_cancel (a := χ) (h.trans (add_zero χ).symm))
-    · exact mem_blockVectors.2 fun x hx => by dsimp only; rw [Pi.add_apply, mem_blockVectors.1 hχ x hx, dg x hx, add_zero]
+    · exact mem_blockVectors.2 fun x hx => by dsimp -failIfUnchanged only; rw [Pi.add_apply, mem_blockVectors.1 hχ x hx, dg x hx, add_zero]
 
 end Pke.Halving.Step

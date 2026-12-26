@@ -2,6 +2,7 @@ module
 public import FE.OrderedPadding
 public import FE.ClockedTests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Polynomial-time packing and independent sampling of a computed

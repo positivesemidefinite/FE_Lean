@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Background.Translation.CircuitsSchemesAndMachines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Every circuit in the working definition converts to a library circuit (`Notions.Circuit`) of the same size with

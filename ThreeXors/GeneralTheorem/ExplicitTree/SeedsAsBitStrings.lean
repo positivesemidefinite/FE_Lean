@@ -2,6 +2,7 @@ module
 public import ThreeXors.AnyPredicate.NoisyParities.ClosurePropertiesOfHiding
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Keys of pads as strings of bits

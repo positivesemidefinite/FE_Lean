@@ -128,7 +128,7 @@ theorem pConfig_run (M : TuringMachine) (hx : PTime e x) (ht : PTime e t) : PCon
     config_snapshot_run (fun u hu k => (M.natAbs_head_le _ u k).trans (hu.trans hi)) ((M.length_output_le _ i).trans hi)
   have := PTime.recurrence (σ := fun a i => (M.run (x a) i).snapshot (x a).length (t a) (t a))
     (f := fun a _ p => p.step (x a)) (M.bounded_snapshot hx.length ht ht)
-    (fun a i hi => by dsimp only; rw [Snapshot.step, exact a i hi.le]; rfl) ht
+    (fun a i hi => by dsimp -failIfUnchanged only; rw [Snapshot.step, exact a i hi.le]; rfl) ht
     (PConfig.snapshot ⟨.const _, .const _, fun _ => .const _, fun _ => .const _, .const _⟩ hx.length ht ht)
     (ptime_snapshot_step hx.weaken.weaken ht.weaken.weaken ht.weaken.weaken .var)
   simpa only [exact _ _ le_rfl] using pConfig_config this ht

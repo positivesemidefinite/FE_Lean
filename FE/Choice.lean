@@ -1,6 +1,7 @@
 module
 public import FE.BothScales
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The least integer m for which T ≤ edge m gives one sequence of

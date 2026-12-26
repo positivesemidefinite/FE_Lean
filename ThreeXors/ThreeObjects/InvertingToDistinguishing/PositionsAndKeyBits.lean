@@ -4,6 +4,7 @@ public import ThreeXors.Definitions
 public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Positions written in binary

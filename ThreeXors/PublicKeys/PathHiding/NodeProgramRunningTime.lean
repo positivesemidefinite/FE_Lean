@@ -5,6 +5,7 @@ public import ThreeXors.PublicKeys.PathHiding.PolynomialTimeTreePrograms
 public import Foundations.PolyTime.Bits.Compare
 public import Foundations.PolyTime.Machine.Circuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The node program is small

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorFromComponents
 public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Generator families

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Noise.NoisePolynomial
 public import ThreeXors.Compression.NoiseSpaces.NoiseProductsAndNames
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The spaces of a noise design

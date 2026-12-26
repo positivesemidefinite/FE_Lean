@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorFromCompo
 public import ThreeXors.IndependentFactors.Share.SumsOverClasses
 public import Foundations.Circuit.Degree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A tree of quadratic generators

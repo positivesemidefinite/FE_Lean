@@ -9,6 +9,7 @@ public import Foundations.Prob.Independent
 public import Foundations.Prob.MapsIn
 public import Foundations.Program.Closure
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Splitting in terms of rules

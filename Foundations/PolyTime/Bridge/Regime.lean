@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Bridge.PolySize
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Proves that the pair formed from two trees of polynomially bounded size again has polynomially bounded size. -/

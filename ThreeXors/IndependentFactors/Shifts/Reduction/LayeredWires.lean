@@ -2,6 +2,7 @@ module
 public import FE.Base
 public import ThreeXors.ThinTables.Tables.BlindTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Wire systems (Definition 25.1)

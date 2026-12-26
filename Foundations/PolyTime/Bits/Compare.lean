@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Bits.Positions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Digitwise comparison of binary numbers, with no requirement that their values be small. -/

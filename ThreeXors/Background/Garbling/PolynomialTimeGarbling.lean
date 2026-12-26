@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Garbling.PointAndPermute
 public import Foundations.PolyTime.Circuit.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Garbling in polynomial time

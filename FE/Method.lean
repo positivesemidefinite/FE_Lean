@@ -1,6 +1,7 @@
 module
 public import FE.Extension
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A choice of the direct small-program construction or its itemwise

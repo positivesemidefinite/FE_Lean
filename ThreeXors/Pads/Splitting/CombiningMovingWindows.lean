@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Pads.Splitting.MovingWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Gluing rules and tables

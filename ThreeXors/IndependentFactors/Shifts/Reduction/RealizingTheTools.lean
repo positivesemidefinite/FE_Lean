@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.GadgetsFromPads
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.RealizationOfSharing
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Realizing the gadgets

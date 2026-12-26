@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Circuit.Levels
 public import Foundations.PolyTime.Circuit.Simulation
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Threshold gates over polynomially many leaves belong to the class W, for any depth and fan-in: one gate
@@ -112,7 +113,7 @@ theorem exists_uW_climb (A : ℕ) : ∃ t₀ : ℕ, ∀ ⦃α : Type u⦄ ⦃e :
         (n := fun a => t a * ((t a).sqrt ^ c * (Nat.log 2 ((t a).sqrt ^ c) + 1))) (m := t) (by ptime) members
         (uW_climb_round (l := fun p => k p.1.1) (hL.pull _ (by ptree)) (by ptime) (by ptime) (by ptime) (by ptime)
           (by ptime) (Nat.le_add_left 1 _) (fun _ => (Nat.pow_pos (one _)).trans_le (big _)) (fun _ => digits _)
-          (fun p => by dsimp only; have := step p.1.1; omega)
+          (fun p => by dsimp -failIfUnchanged only; have := step p.1.1; omega)
           (fun p pos => (pow_one _).ge.trans (power _ (by have := step p.1.1; omega) ((h _).2.trans (big _))))
           (fun p j hj => power _ hj (Nat.pow_log_le_self _ (Nat.ne_of_gt (one _)))) fun _ => one _)
       have spread : UAffine e fun a (y : s (r + 1) a → F2) w => if h : w ∈ s (r + 1) a then y ⟨w, h⟩ else 0 := by

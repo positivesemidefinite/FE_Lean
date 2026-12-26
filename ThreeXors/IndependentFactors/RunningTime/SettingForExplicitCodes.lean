@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.BaseDataOfNoise
 public import ThreeXors.IndependentFactors.RunningTime.ComputingShiftSettings
 public import ThreeXors.IndependentFactors.RunningTime.SignatureForAllCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the associated setting

@@ -2,6 +2,7 @@ module
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.GeneralTheorem.Parameters.ConstantsAtOneScale
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The construction at one scale
@@ -111,7 +112,7 @@ theorem scaleSt (fit : TreeFitsCoordinates) (tabs : HardDataGiveEncoding) (gens 
       (Nat.add_le_add_right a.big _).trans a.room⟩
   have generators := gens (k := k') (m := k + k') ka42 (by omega) (by omega) (by omega) (Nat.le_add_left ..)
     (L := ScaleOfSetting.L) (L' := fun a => 3 * (2 * a.L)) (lam := ScaleOfSetting.lam') hB hJ ScaleOfSetting.wide
-    fun a => by dsimp only; omega
+    fun a => by dsimp -failIfUnchanged only; omega
   obtain ⟨F, hF⟩ : ∃ F, F = K + c + 5 * i + 54 := ⟨_, rfl⟩
   refine ⟨_, par, _, _, _, _, _, _, fun a => _ ∧ _, F,
     encodings.mono fun _ => And.left, generators.mono fun _ => And.right, fun kk => ?_⟩

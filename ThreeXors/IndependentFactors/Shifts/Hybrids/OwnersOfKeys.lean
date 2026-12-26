@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.EntriesAndParts
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # No key belongs to two bundles

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.CombiningSelectors
 public import ThreeXors.IndependentFactors.Shifts.Windows.WindowsOfPostedFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The remainders of the posts

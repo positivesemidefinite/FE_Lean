@@ -2,6 +2,7 @@ module
 public import FE.UniformFamilies
 public import FE.MonitorTests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Real key responses to a padded request. The index of the identifier

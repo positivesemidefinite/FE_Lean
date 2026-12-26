@@ -8,6 +8,7 @@ public import Foundations.Prob.Stream
 public import Foundations.Machines
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Stretching a generator in polynomial time

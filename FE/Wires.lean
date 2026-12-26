@@ -1,6 +1,7 @@
 module
 public import FE.Security
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Explicit bounds on every expanded stream. No maximum circuit size

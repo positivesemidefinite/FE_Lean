@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.IdentityOfOneStep
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The monomials of a row

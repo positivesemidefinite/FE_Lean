@@ -4,6 +4,7 @@ public import Foundations.PolyTime.Bits.Affine
 public import Foundations.PolyTime.Circuit.Xor
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The class W: uniform families of layered circuits. -/

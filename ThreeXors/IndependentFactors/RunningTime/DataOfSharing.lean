@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.NamesOfFixedLength
 public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 public import ThreeXors.ThinTables.RunningTime.SpanningThinSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the ingredients of a sharing

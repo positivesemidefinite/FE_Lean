@@ -1,6 +1,7 @@
 module
 public import FE.Retire
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Lemma U.2. Lift by one precision bit at a time. At each step we

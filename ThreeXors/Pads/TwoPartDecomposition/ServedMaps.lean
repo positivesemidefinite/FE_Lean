@@ -3,6 +3,7 @@ public import Foundations.Bits.Degree
 public import Foundations.Math.BorderedDet
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Good functions and the determinant step

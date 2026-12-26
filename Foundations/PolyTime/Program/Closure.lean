@@ -2,6 +2,7 @@ module
 public import Foundations.PolyTime.Program.Graft
 public import Foundations.PolyTime.Program.Wiring
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Proves that uniform programs over F2 are closed under sums, products, adding constants, and substitution of
@@ -42,7 +43,7 @@ private theorem UNode.prod_fin {n : α → ℕ} {q : ∀ a, Fin (n a) → X a �
   have step : (Finset.univ.filter fun i : Fin (n a) => i.val < k.val + 1) =
       insert k (Finset.univ.filter fun i => i.val < k.val) := Finset.ext fun i => by
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Fin.ext_iff]; omega
-  dsimp only; rw [step, Finset.prod_insert (by simp), mul_comm, lowerSum]
+  dsimp -failIfUnchanged only; rw [step, Finset.prod_insert (by simp), mul_comm, lowerSum]
   congr 1
   obtain ⟨_ | k, hk⟩ := k
   · simp

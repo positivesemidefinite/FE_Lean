@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.TemplateOfCodes
 public import ThreeXors.IndependentFactors.RunningTime.NamesOfFixedLength
 public import ThreeXors.IndependentFactors.RunningTime.TargetsOfCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the template and the names of the generator

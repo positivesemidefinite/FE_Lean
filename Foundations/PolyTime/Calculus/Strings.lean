@@ -4,6 +4,7 @@ public import Foundations.Bits.Strings
 public import Foundations.PolyTime.Calculus.Algebra
 public import Foundations.PolyTime.Calculus.Finset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Rules concerning bit strings: listing all strings, taking halves, the weight, and binary numbers. -/

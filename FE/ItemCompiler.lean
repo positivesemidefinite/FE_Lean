@@ -1,6 +1,7 @@
 module
 public import FE.ItemSize
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compile each output of a garbling to a common shape and select
@@ -74,7 +75,7 @@ theorem compile (hk : 0 < κ) (c₀ u : ℕ) : ∀ᶠ a : ℕ in atTop,
   have gate (v) (x) : HasCirc (A.item v x) P.t := by
     rw [ht]; exact programmed_cost F ha hp hn hL hd D rfl j v x
   have hy : len F2 ≤ P.t := by
-    rw [len_F2,ht]; unfold priceAt itemPrice; dsimp only; omega
+    rw [len_F2,ht]; unfold priceAt itemPrice; dsimp -failIfUnchanged only; omega
   let jobs (v) : Job κ c₀ (A.item v) :=
     Job.fromSize P (hl.symm ▸ pos) (by simp [hl]) hy (gate v)
   let E : Extension κ c₀ run :=

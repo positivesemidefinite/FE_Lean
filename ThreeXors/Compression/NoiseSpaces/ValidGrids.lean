@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.GridOperations
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Term widths of grids

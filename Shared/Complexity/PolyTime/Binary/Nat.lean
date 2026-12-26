@@ -19,7 +19,7 @@ variable {α : Type u} {e : α → Tree} {ι : α → Type} [∀ a, Coded (ι a)
     (fun a i x => if (n a).testBit i = true then x + m a <<< i else x) (fun a i _ => ?_) (hk.addNat hk).pbound
     (fun a i _ => ?_) hk ((BTime.const 0).congr fun _ => by simp [Nat.mod_one]) (by polytime)).congr fun a => by
       rw [Nat.mod_eq_of_lt (lt a).2]
-  · dsimp only; rw [Nat.mod_pow_succ, ← Nat.toNat_testBit, Nat.shiftLeft_eq]
+  · dsimp -failIfUnchanged only; rw [Nat.mod_pow_succ, ← Nat.toNat_testBit, Nat.shiftLeft_eq]
     cases (n a).testBit i <;> simp [Nat.mul_add]
   · rw [Nat.pow_add]
     exact Nat.mul_lt_mul'' (lt a).1 ((Nat.mod_le ..).trans_lt (lt a).2)
@@ -44,7 +44,7 @@ theorem BTime.of_pdec_le (h : PDec (ext e fun _ => Binary ℕ) fun x => x.2.val 
 @[ptime] theorem BTime.divNat (hm : BTime e m) (hn : BTime e n) : BTime e fun a => m a / n a := by
   refine .of_pdec_le (PDec.congr (p := fun x => if n x.1 = 0 then x.2.val = 0 else x.2.val * n x.1 ≤ m x.1) (by polytime)
     fun x => ?_) hm fun _ => Nat.div_le_self ..
-  dsimp only; split_ifs with h
+  dsimp -failIfUnchanged only; split_ifs with h
   · simp [h]
   · exact Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero h)
 @[ptime] theorem BTime.modNat (hm : BTime e m) (hn : BTime e n) : BTime e fun a => m a % n a :=
@@ -113,12 +113,12 @@ end Lists
 @[ptime] protected theorem BTime.choose (hn : PTime e n) (hk : PTime e k) : BTime e fun a => (n a).choose (k a) := by
   refine BTime.congr (f := fun a => if k a ≤ n a then (n a).factorial / ((k a).factorial * (n a - k a).factorial) else 0)
     (by polytime) fun a => ?_
-  dsimp only; split_ifs with h
+  dsimp -failIfUnchanged only; split_ifs with h
   exacts [Nat.choose_eq_factorial_div_factorial h, Nat.choose_eq_zero_of_lt (not_le.1 h)]
 @[ptime] protected theorem BTime.nthRoot (hk : PTime e k) (hn : BTime e n) : BTime e fun a => Nat.nthRoot (k a) (n a) := by
   refine .of_pdec_le (PDec.congr (p := fun x => if k x.1 = 0 then x.2.val ≤ 1 else x.2.val ^ k x.1 ≤ n x.1) (by polytime)
     fun x => ?_) (hn.addNat (.const 1)) fun a => ?_
-  · dsimp only; split_ifs with h
+  · dsimp -failIfUnchanged only; split_ifs with h
     exacts [by rw [h]; rfl, Nat.le_nthRoot_iff h]
   · obtain h | h := eq_or_ne (k a) 0
     exacts [by rw [h]; exact Nat.le_add_left 1 _,
@@ -150,7 +150,7 @@ theorem BTime.powMod (hm : BTime e m) (hn : BTime e n) (hq : BTime e q) (pos : �
     (fun a i x => x ^ 2 * m a ^ ((n a).testBit (k a - (i + 1))).toNat % q a) (fun a i hi => ?_) hk.pbound
     (fun a i _ => (Nat.mod_lt _ (pos a)).trans (lt a).2) hk
     (((BTime.const 1).modNat hq).congr fun a => by simp [Nat.div_eq_of_lt (lt a).1]) (by polytime)).congr fun a => by simp
-  dsimp only; rw [show k a - i = k a - (i + 1) + 1 by omega, Nat.pow_succ (n := 2), ← Nat.div_div_eq_div_mul, Nat.toNat_testBit,
+  dsimp -failIfUnchanged only; rw [show k a - i = k a - (i + 1) + 1 by omega, Nat.pow_succ (n := 2), ← Nat.div_div_eq_div_mul, Nat.toNat_testBit,
     Nat.mul_mod, ← Nat.pow_mod, ← Nat.mul_mod, ← Nat.pow_mul, ← Nat.pow_add, Nat.div_add_mod']
 
 /-! ## Euclid's algorithm -/

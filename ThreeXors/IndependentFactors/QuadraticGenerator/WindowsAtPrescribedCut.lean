@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorAtPrescribedCut
 public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorIsPseudorandom
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The generator at a prescribed cut

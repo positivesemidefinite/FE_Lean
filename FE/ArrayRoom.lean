@@ -1,6 +1,7 @@
 module
 public import FE.Counting
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A common choice of the many-key resources for all block lengths. -/

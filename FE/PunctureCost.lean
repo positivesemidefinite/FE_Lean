@@ -3,6 +3,7 @@ public import FE.RowCost
 public import FE.BinCalc
 public import Shared.Complexity.PolyTime.Calculus.Coded
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Gate counts for fixed fillings of both types of GGM programs. The
@@ -36,7 +37,7 @@ def searchPrice (p k c : ℕ) := p + walk p k c + 3*k
 theorem leaf_cost (hg : HasCirc G c) (r : Str k) :
     HasCirc (leaf G id r : Str p → Str k) (walk p k c) := by
   have H := (hasCirc_ggm (l := p) hg).comp_proj ((IsProj.const r).prodMk IsProj.id)
-  simpa only [leaf,id,walk,len_fun,Fintype.card_fin,len_F2,mul_one] using H
+  simpa only [leaf,id,walk,len_fun,Fintype.card_fin,len_F2,mul_one] using! H
 
 theorem off_cost (hg : HasCirc G c) (z : Siblings p k) :
     HasCirc (off G id z) (p*searchPrice p k c) := by

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CancellingAtOneName
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The seven rows list every unknown term

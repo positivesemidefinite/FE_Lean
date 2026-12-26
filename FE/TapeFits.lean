@@ -1,6 +1,7 @@
 module
 public import FE.TapeBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Every tape switch has a test for the actual continuation, including

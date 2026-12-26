@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.CountingWindowIndices
 public import ThreeXors.Compression.NoiseSpaces.ProductsAreThin
 public import ThreeXors.ThinTables.Tables.SumsOfBlindSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Few windows, and large ones
@@ -130,7 +131,7 @@ theorem Base.exists_sys (p : Base w.ground) {L₀ nLeg k u a b : ℕ} {nH : Bool
   obtain ⟨enc₂, h₂⟩ := ((h.names (G := G) ha).of_range (p := fun q => ∃ π, G.IsName ⟨π, q.1, q.2⟩)
     (fun y => (y.1.x, y.1.j)) fun _ ⟨_, hy⟩ => ⟨⟨_, hy⟩, rfl⟩).mono.exists_injOn hC
   obtain ⟨enc₃, h₃⟩ := (h.helperNames (G := G) ha hb).mono.exists_injOn hC
-  refine ⟨⟨G, fun y => enc₂ (y.x, y.j), ?_, fun _ _ e e' => by dsimp only; rw [e, e'], enc₃, h₃⟩, rfl, rfl, rfl, rfl⟩
+  refine ⟨⟨G, fun y => enc₂ (y.x, y.j), ?_, fun _ _ e e' => by dsimp -failIfUnchanged only; rw [e, e'], enc₃, h₃⟩, rfl, rfl, rfl, rfl⟩
   rintro ⟨π, x, j⟩ ⟨π', x', j'⟩ e e' rfl eq
   cases h₂ ⟨_, e⟩ ⟨_, e'⟩ eq
   rfl

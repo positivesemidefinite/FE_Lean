@@ -13,6 +13,7 @@ public import ThreeXors.ThreeObjects.HintProblem.HiddenBitsOfKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.ReadingKeysAndSamples
 public import Foundations.Prob.Characters
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! With a key of n = 2^u bits, a factor C log⁶ n is eventually below n^(1/d). This is how the reductions absorb

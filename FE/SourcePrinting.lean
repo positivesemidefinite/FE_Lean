@@ -2,6 +2,7 @@ module
 public import FE.MethodTime
 public import FE.AllControllers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Applying the same compiler to ordinary and punctured data. -/

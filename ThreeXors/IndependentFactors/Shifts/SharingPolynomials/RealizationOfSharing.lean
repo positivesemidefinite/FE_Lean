@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.SharingHide
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.WindowsContainShortTerms
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.WindowsKeepCommonSet
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sharing products of polynomials

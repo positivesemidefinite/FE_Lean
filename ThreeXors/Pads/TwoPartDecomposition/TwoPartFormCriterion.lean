@@ -1,6 +1,7 @@
 module
 public import ThreeXors.ThreeObjects.MatrixAndFunction.LocalAndComposedGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Recognizing a two-part form

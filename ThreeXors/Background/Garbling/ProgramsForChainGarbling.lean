@@ -4,6 +4,7 @@ public import ThreeXors.Background.Garbling.PolynomialTimeGarbling
 public import Foundations.PolyTime.Program.SumCases
 public import Foundations.PolyTime.Program.Tests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Garbling with chains of keys in polynomial time

@@ -6,6 +6,7 @@ public import ThreeXors.IndependentFactors.RunningTime.RepresentingShiftIndices
 public import ThreeXors.IndependentFactors.Shifts.Reduction.FinitelyManyCodeOwners
 public import ThreeXors.IndependentFactors.Shifts.Reduction.RoughValidity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Settings that can be computed
@@ -146,19 +147,19 @@ theorem graded {g : ∀ a, Fam (T a).R → ℕ → ℕ} (G : ∀ p : Consts, Fam
 theorem sN (hi : PTime e i) (le : ∀ a, i a ≤ (T a).R + 1) :
     (PTime e fun a => (T a).sN (i a)) ∧ UConst e fun a => (T a).sN (i a) :=
   let ⟨G, eq⟩ := h.bounds
-  h.graded (g := fun a _ => (T a).sN) (fun p _ => (G p).1) (fun a => by dsimp only; rw [← eq a]) ptime_inp hi le
+  h.graded (g := fun a _ => (T a).sN) (fun p _ => (G p).1) (fun a => by dsimp -failIfUnchanged only; rw [← eq a]) ptime_inp hi le
 
 /-- The width of the terms β and μ in a header of pass `i`. -/
 theorem wB (hi : PTime e i) (le : ∀ a, i a ≤ (T a).R + 1) :
     (PTime e fun a => (T a).wB (i a)) ∧ UConst e fun a => (T a).wB (i a) :=
   let ⟨G, eq⟩ := h.bounds
-  h.graded (g := fun a _ => (T a).wB) (fun p _ => (G p).2.1) (fun a => by dsimp only; rw [← eq a]) ptime_inp hi le
+  h.graded (g := fun a _ => (T a).wB) (fun p _ => (G p).2.1) (fun a => by dsimp -failIfUnchanged only; rw [← eq a]) ptime_inp hi le
 
 /-- The term width of the carrier in a header. -/
 theorem wD (hf : PTime e f) (hi : PTime e i) (le : ∀ a, i a ≤ (T a).R + 1) :
     (PTime e fun a => (T a).wD (f a) (i a)) ∧ UConst e fun a => (T a).wD (f a) (i a) :=
   let ⟨G, eq⟩ := h.bounds
-  h.graded (fun p => (G p).2.2) (fun a => by dsimp only; rw [← eq a]) hf hi le
+  h.graded (fun p => (G p).2.2) (fun a => by dsimp -failIfUnchanged only; rw [← eq a]) hf hi le
 
 /-- The term width of the carrier of a bin. -/
 theorem W (hf : PTime e f) (hi : PTime e i) (le : ∀ a, i a ≤ (T a).R + 1) :
@@ -343,7 +344,7 @@ omit h in
     | .node i β, d => (Wire.node i β).kid d (b a)
     | .leaf l, d => (Wire.leaf l).kid d (b a)) ?_ fun a => ?_
   · pcases hd <;> pcases <;> (try simp only [Wire.kid]) <;> ptime
-  · dsimp only; obtain _ | _ | ⟨_, _, _ | _, _⟩ := g a <;> cases d a <;> rfl
+  · dsimp -failIfUnchanged only; obtain _ | _ | ⟨_, _, _ | _, _⟩ := g a <;> cases d a <;> rfl
 
 /-- The juntas on at most `i` bits can be listed if `i` is bounded by a constant: go through all supports and all truth
 tables. -/

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorIsPseudorandom
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Weakening the hypotheses of the generator

@@ -2,6 +2,7 @@ module
 public import FE.Assembly
 public import FE.Residue
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The finite sampler is sufficient for the correctness theorem, which

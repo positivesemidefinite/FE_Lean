@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ForestAndNormalForms
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.PostingBothFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One pass (Constructions 26.33 and 26.34)

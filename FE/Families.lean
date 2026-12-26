@@ -1,6 +1,7 @@
 module
 public import FE.PublicWidth
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The strongest combined statement. Existence, correctness and both

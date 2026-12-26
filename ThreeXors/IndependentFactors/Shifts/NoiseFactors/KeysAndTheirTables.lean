@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.TablesFromSeeds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Keys and their bundles

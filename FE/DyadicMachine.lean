@@ -1,6 +1,7 @@
 module
 public import FE.ResidueTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single machine for all dimensions, with the integer weights on

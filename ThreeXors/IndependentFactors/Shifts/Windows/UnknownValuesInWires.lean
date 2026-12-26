@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.TagsOfWires
 public import ThreeXors.IndependentFactors.Shifts.Windows.CriteriaForCancelling
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The unknowns in the value of a wire

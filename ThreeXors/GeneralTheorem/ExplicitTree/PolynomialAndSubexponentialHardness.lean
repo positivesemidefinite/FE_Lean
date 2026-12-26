@@ -1,6 +1,7 @@
 module
 public import ThreeXors.GeneralTheorem.ExplicitTree.FixingThePublicString
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Polynomial and subexponential hardness in a fixed setting
@@ -84,7 +85,7 @@ theorem exists_ccaFamily (h : EncI (budget id) (fun m => m + c) H) (pos : 0 < c)
   have a := loss_lv (Z := 2) (x := 1) (β := β) (L := β') le_rfl lt
   have b := loss_lv (Z := 2) (x := 1) (β := β) (L := 2 ^ (m + c) + 1) le_rfl (by omega)
   rw [Nat.cast_two] at a b
-  dsimp only
+  dsimp -failIfUnchanged only
   linarith
 
 /-- The obfuscators for equally many inputs and gates form an `ObfuscatorFamily`. -/

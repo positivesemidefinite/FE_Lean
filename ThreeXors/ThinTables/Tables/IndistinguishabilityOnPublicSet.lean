@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.Tables.BlindTables
 public import Foundations.Prob.Indist
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Indistinguishability on a public set

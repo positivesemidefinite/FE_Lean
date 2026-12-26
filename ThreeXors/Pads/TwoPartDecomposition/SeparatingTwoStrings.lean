@@ -14,6 +14,7 @@ public import Foundations.Prob.Plant
 public import Foundations.Program.Closure
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Affine functions that separate two strings

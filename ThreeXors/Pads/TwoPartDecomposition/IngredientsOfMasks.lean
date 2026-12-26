@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Random codes, decoding and a greedy choice
@@ -57,7 +58,7 @@ theorem exists_forms (Bl : FewSmallSubsets) {κ Ω X : Type} [Fintype κ] [Finty
     have e : 2 ^ #(G x \ E) = ∏ k : κ, if k ∈ G x \ E then 2 else 1 := by
       rw [prod_ite, prod_const_one, mul_one, prod_const, filter_mem_eq_inter, univ_inter]
     rw [e, Fintype.card_piFinset, ← prod_mul_distrib, tot]
-    refine Finset.prod_le_prod (fun _ _ => Nat.zero_le _) fun k _ => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) fun k _ => ?_
     by_cases hk : k ∈ G x \ E
     · rw [if_pos hk, if_pos hk, mul_comm]; exact half x hx k (mem_sdiff.1 hk).1
     · rw [if_neg hk, if_neg hk, mul_one, card_univ]

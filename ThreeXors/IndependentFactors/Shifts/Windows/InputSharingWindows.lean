@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.RealizationOfSharing
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemainderLiteralsAndGrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of the sharing at the inputs

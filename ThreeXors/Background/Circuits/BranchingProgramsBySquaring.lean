@@ -2,6 +2,7 @@ module
 public import Foundations.Program.Closure
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Branching programs by repeated squaring

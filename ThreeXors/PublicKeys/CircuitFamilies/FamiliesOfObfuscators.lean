@@ -5,6 +5,7 @@ public import Foundations.Math.Diagonal
 public import Foundations.Notions.ObfuscationLevels
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One obfuscator for each size

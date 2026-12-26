@@ -2,6 +2,7 @@ module
 public import FE.Rates
 public import FE.Target
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Section 4.5. An integer u with uρ > 2 suffices for both scales.

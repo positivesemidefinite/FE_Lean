@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.TwoPartDecomposition.FunctionsOfView
 public import ThreeXors.Pads.TwoPartDecomposition.GeometricDescent
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bilinear map `B` masks a monomial in `t` and `u` if the monomial agrees with a function of `(u, w + B t u)` up

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.OpeningsFromPads
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ChoiceOfWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The sizes of the index sets

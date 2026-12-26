@@ -2,6 +2,7 @@ module
 public import FE.Arithmetic
 public import FE.General
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! All reductions applied to one construction. Prepared only asks for
@@ -74,7 +75,7 @@ theorem local_security (transfer : Transfer ρ c h i₀)
   exact ⟨Method.ready _ transfer pub,fun f hf => Method.ready _ transfer (keys f hf)⟩
 
 /-- The strongest composition theorem. The existential construction
-satisfying both remaining premises is still required for Theorem 4.1. -/
+satisfying both remaining premises is still required for the compact functional encryption theorem. -/
 theorem linked (hr : 0 < ρ) (hr' : ρ < 1) (lwe : Assumption21 ρ) :
     ∃ u : ℕ, 1/ρ < ((u:ℚ):ℝ) ∧ ∃ κ > 0, ∃ c₀ a₀ z c h i₀, ∃ O : Obf κ c₀ a₀,
       ObfuscationWorks κ c₀ a₀ z O ∧

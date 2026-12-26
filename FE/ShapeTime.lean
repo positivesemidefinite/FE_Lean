@@ -2,6 +2,7 @@ module
 public import FE.ExtensionTime
 public import FE.ParametersTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! For the selected jobs, the only public topology data required

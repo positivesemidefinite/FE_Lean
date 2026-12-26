@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Bits.Affine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Families of spaces of bit strings with polynomial-time reading and writing of elements, and the evaluation

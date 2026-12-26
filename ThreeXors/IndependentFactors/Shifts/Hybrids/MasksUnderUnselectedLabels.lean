@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.RunningTime.RootClassesAndColors
 public import ThreeXors.IndependentFactors.Shifts.Reduction.FinitelyManyCodeOwners
 public import ThreeXors.IndependentFactors.Shifts.Reduction.OneTimePads
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One-time pads under the labels that are not selected

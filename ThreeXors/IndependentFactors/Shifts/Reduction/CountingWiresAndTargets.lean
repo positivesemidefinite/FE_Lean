@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.RoughValidity
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.ErrorTermNormalForm
 public import Foundations.Math.CardFinset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Counting wires, bins and headers (a form of Lemma 27.18(a))

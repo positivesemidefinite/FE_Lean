@@ -2,6 +2,7 @@ module
 public import FE.Compile
 public import FE.Finite
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A joint finite reduction. The obfuscator and its security hypothesis

@@ -4,6 +4,7 @@ public import ThreeXors.Compression.NoiseSystem.CoinsOnSelectedColumns
 public import ThreeXors.PublicKeys.CircuitFamilies.ReadingCircuit
 public import ThreeXors.PublicKeys.CircuitFamilies.SeededShortEncodings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Compression schemes as circuits

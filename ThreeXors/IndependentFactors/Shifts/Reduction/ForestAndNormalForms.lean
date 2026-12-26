@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.FinitenessOfIndexSet
 public import ThreeXors.IndependentFactors.Shifts.Reduction.RenamingsAndTargets
 public import ThreeXors.IndependentFactors.Shifts.Reduction.SelectorsAndEdges
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The forest and the normal form of a batch

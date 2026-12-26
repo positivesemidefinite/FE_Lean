@@ -4,6 +4,7 @@ public import ThreeXors.PublicKeys.CircuitFamilies.ObfuscatorFromShortEncodings
 public import Foundations.Math.ExpBounds
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # An obfuscator smaller than the truth table

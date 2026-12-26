@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.IntersectionsInRemainderWindows
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ToolsFromCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The remainders lie in the base spaces

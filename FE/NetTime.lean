@@ -2,6 +2,7 @@ module
 public import FE.ConcreteNet
 public import Shared.Complexity.PolyTime.Circuit.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Computing the predecessors of the explicit programmable network.

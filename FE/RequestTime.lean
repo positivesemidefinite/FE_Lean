@@ -2,6 +2,7 @@ module
 public import FE.ParseGates
 public import Shared.Complexity.PolyTime.Bridge
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The controller interface, including malformed and truncated requests.
@@ -30,7 +31,7 @@ theorem read_request {w : ℕ} (n : ℕ) (x : Str w) :
   · rename_i h; exact read_valid h.choose h.choose_spec
   · rename_i h
     unfold read
-    dsimp only
+    dsimp -failIfUnchanged only
     rw [if_neg (fun e => h ⟨_,e⟩)]
 
 variable {α : Type} {e : α → Complexity.Tree} {w n : α → ℕ}

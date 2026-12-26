@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Noise.ThinnessOfNoise
 public import ThreeXors.Compression.NoiseSystem.CommonZerosOfSeed
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Absorption and translation
@@ -90,7 +91,7 @@ private theorem Shifts.fold_add (h : Shifts V A B g₀ s ε)
     exact law_prod _
   have := (h.add m₀ (proj.hasCirc (s := 0)) mem (s' := s' + _) (le_trans (le_of_eq (by simp; ring)) hs)).map hf le_rfl
   rw [e fun _ => 0, e fun ω => z (ω.1.val.withFrame g₀ m₀)] at this
-  simpa only [add_zero] using this
+  simpa only [add_zero] using! this
 
 /-- **(Absorption)**, Proposition 13.13(a). Adding m₀f to the first component of the noise vector is a shift. -/
 theorem Shifts.absorption (h : Shifts V A B g₀ s ε)

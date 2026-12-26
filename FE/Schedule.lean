@@ -1,6 +1,7 @@
 module
 public import FE.Dimensions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Plug both dimension choices into the final adaptive loss. The

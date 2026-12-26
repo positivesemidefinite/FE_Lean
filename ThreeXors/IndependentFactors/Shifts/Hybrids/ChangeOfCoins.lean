@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.OrderOfHybrids
 public import ThreeXors.IndependentFactors.Shifts.Reduction.SidesOfEncryptedTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # New coins

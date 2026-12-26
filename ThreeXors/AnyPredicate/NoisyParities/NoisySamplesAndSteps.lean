@@ -5,6 +5,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Statements.AnyPredicate
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.RandomLocalFunctions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Public keys from noisy parities: the definitions and the plan

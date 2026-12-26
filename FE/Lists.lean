@@ -1,6 +1,7 @@
 module
 public import FE.RingCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Two comparisons with the same decision-LWE distribution. Dropping

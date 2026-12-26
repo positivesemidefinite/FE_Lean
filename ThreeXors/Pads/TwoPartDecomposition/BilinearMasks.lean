@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Pads.TwoPartDecomposition.PolynomialsInFunctions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Exposing bilinear maps

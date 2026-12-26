@@ -2,6 +2,7 @@ module
 public import FE.Hard
 public import FE.Clock
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Composition at the quantifiers of the adaptive and selective games.

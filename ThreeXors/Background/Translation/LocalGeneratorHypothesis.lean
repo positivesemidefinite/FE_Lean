@@ -8,6 +8,7 @@ public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.ReadingKeysAndSamples
 public import ThreeXors.ThreeObjects.MatrixAndFunction.ComposingLocalGenerators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hypothesis of a local generator

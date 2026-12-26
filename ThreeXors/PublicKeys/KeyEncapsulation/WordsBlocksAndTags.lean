@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.KeyEncapsulation.ChainOfPrograms
 public import Foundations.Math.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Names, blocks and tags
@@ -130,9 +131,9 @@ private theorem complete_apply (i : Fin (ρ + 1)) : complete φ j z y i =
     (f := fun y i => if i.1 < j then y else Function.update y i (φ i.castSucc (name z y i.castSucc)).2)
     (fun k w => ∀ i : Fin (ρ + 1), w i =
       if j ≤ i.1 ∧ i.1 < k.1 then (φ i.castSucc (name z w i.castSucc)).2 else y i) (by simp) fun k w hw i => ?_
-  · simpa only [Fin.val_last, i.2, and_true] using all i
+  · simpa only [Fin.val_last, i.2, and_true] using! all i
   rw [Fin.val_succ]
-  dsimp only at hw ⊢; rw [Fin.val_castSucc] at hw
+  dsimp -failIfUnchanged only at hw ⊢; rw [Fin.val_castSucc] at hw
   by_cases given : k.1 < j
   · rw [if_pos given, hw i]
     exact if_congr (by omega) rfl rfl
@@ -202,8 +203,8 @@ theorem explain_post [Bits Ks] [LinearBits Ks] {φ : Fin (ρ + 2) → Blocks (ρ
     {z y : Blocks (ρ + 1) s} (h : ∀ i, y i = (φ i.castSucc (name z y i.castSucc)).2) :
     explain (fun i => post (φ i.castSucc) (φ i.succ) (name z y i.castSucc)) y (φ (Fin.last _) y).1 = (φ 0 z).1 := by
   have := foldr_finRange_eq (f := fun i t => post (φ i.castSucc) (φ i.succ) (name z y i.castSucc) + pack (y i) t)
-    (fun i => (φ i (name z y i)).1) fun i => by dsimp only; rw [post_name (h i), LinearBits.add_add_cancel_right]
-  dsimp only at this; rwa [name_last, name_zero] at this
+    (fun i => (φ i (name z y i)).1) fun i => by dsimp -failIfUnchanged only; rw [post_name (h i), LinearBits.add_add_cancel_right]
+  dsimp -failIfUnchanged only at this; rwa [name_last, name_zero] at this
 
 /-! ## Programs -/
 

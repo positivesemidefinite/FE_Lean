@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Circuit.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Relative to its lists of gates, a family of circuits is computed. -/

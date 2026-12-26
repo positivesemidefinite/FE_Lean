@@ -3,6 +3,7 @@ public import ThreeXors.Background.Circuits.PlacementOnUniversalTopology
 public import Foundations.PolyTime.Circuit.Gates
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Writing a description in polynomial time

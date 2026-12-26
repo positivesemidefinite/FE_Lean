@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Translation.SumsProgramsAndCircuits
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A solver for the hint problem (Definition 12.42) in the working definitions is one in the library's sense. So

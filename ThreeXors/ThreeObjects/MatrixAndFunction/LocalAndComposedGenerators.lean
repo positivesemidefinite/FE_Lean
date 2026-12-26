@@ -9,6 +9,7 @@ public import Foundations.Prob.Hits
 public import Foundations.Prob.Independent
 public import Foundations.Prob.MapsIn
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Local generators and their compositions

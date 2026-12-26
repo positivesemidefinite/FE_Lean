@@ -14,7 +14,9 @@ open Lean Meta Elab Command Mathlib.Meta.Positivity
 
 /-- The extension of `positivity` that applies one lemma, and proves its hypotheses by `assumption` or `positivity`. -/
 meta def positivityByLemma (name : Name) : PositivityExt where
-  eval {_ _} _ _ e := do
+  eval {_ _} _ p e := match p with
+  | none => failure
+  | some _ => do
     let lem ← mkConstWithFreshMVarLevels name
     let (args, binders, conclusion) ← forallMetaTelescope (← inferType lem)
     guard (← withReducibleAndInstances (isDefEq conclusion.appArg! e))

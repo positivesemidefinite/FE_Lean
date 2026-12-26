@@ -4,6 +4,7 @@ public import ThreeXors.Background.Translation.SumsAndAffineForms
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.Pads.TwoPartDecomposition.TwoPartFormCriterion
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The conditions for pads, in the working definitions

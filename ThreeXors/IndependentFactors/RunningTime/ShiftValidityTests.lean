@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.RunningTime.ShiftCutsAndWindows
 public import Foundations.PolyTime.Calculus.Tactic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Deciding which objects are valid
@@ -72,7 +73,7 @@ include h
     | _ => False) ?_ fun a => ?_
   · pcases hf <;> ptime
     ptimes
-  · dsimp only; cases f a <;> simp only [Ledger.OnSide]
+  · dsimp -failIfUnchanged only; cases f a <;> simp only [Ledger.OnSide]
     · obtain _ | _ | _ | ⟨_ | _ | _, _⟩ := g a <;> simp
     · refine or_congr_right ⟨?_, ?_⟩
       · rintro ⟨g', i, β, c, eg, e, pass, side⟩

@@ -1,6 +1,7 @@
 module
 public import FE.ScanTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A polynomial machine for the very same recursive decoder as the

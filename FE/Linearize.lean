@@ -3,6 +3,7 @@ public import FE.Tower
 public import FE.Iterate
 public import Foundations.Program.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Extend the referee on point indicators linearly over ZMod q.

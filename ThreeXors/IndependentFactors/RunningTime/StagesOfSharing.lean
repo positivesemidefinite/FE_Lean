@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.TemplateOfCodes
 public import ThreeXors.IndependentFactors.RunningTime.DataOfSharing
 public import ThreeXors.IndependentFactors.Share.IntersectionsInAllRounds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the sharing along the filtration

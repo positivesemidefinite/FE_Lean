@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.NormalFormIdentity
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemainderLiteralsAndGrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The remainders of the normal form

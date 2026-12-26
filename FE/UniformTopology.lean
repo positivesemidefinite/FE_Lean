@@ -3,6 +3,7 @@ public import FE.ItemCompiler
 public import FE.BatchTime
 public import Shared.Complexity.PolyTime.Machine.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the four tables of a shared public gate list from a

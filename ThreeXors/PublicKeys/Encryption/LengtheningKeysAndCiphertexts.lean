@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.Encryption.SchemesAndEncapsulations
 public import Foundations.Prob.Wrapped
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Padding a scheme

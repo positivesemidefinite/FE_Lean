@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Complexity.Definitions.PolyTime
 public import Shared.Cryptography.Definitions.Attackers
 @[expose] public section
@@ -18,19 +19,10 @@ open Complexity
 section
 variable {α : Type} [Coded α] {X Y : α → Type} [∀ a, Coded (X a)] [∀ a, Coded (Y a)]
 
-/-- One machine computes `f a x` in time polynomial in the lengths of the codes of `a` and `x`. Numbers are coded in
-unary unless their type is `Binary`, and functions as tables. -/
-def Efficient (f : ∀ a, X a → Y a) : Prop := PolyTime fun p : Σ a, X a => f p.1 p.2
 
-/-- Given `a`, one machine draws exactly from `μ a` in polynomial time. So all probabilities are dyadic fractions. -/
-def Samplable (μ : ∀ a, Law (Y a)) : Prop :=
-  ∃ (coins : α → ℕ) (g : ∀ a, Str (coins a) → Y a), PolyTime coins ∧ Efficient g ∧ ∀ a, μ a = law (g a)
 
 end
 
-/-- Probabilistic polynomial time: `f a x` is the distribution of the output of one machine on the input `a`, `x`. -/
-def PPT {α : Type} [Coded α] {X Y : α → Type} [∀ a, Coded (X a)] [∀ a, Coded (Y a)] (f : ∀ a, X a → Law (Y a)) : Prop :=
-  Samplable fun p : Σ a, X a => f p.1 p.2
 
 /-- `f x` is the distribution of the output of a circuit with at most `S` gates and at most `S` fair coins. -/
 def HasRandomCirc {X Y : Type} [Bits X] [Bits Y] (f : X → Law Y) (S : ℕ) : Prop :=

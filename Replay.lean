@@ -2,6 +2,7 @@ module
 public import Lean.CoreM
 public import Lean.Replay
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Independent kernel check of this whole collection of project modules.

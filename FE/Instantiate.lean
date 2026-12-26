@@ -1,6 +1,7 @@
 module
 public import FE.ProgramFits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single family of methods independent of the adversary's running

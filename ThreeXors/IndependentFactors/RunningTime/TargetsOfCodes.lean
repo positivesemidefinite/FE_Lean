@@ -4,6 +4,7 @@ public import ThreeXors.ThinTables.Windows.NamedDisjointSets
 public import Foundations.Math.FixedOrder
 public import Foundations.PolyTime.Search.FewConst
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the target of a code

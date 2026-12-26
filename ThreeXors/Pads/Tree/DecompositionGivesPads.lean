@@ -4,6 +4,7 @@ public import ThreeXors.Pads.Tree.SplittingLookupsAtNodes
 public import ThreeXors.ThinTables.Tables.PointAlongCut
 public import ThreeXors.ThinTables.Windows.DimensionByCountingTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From the two-part decomposition to pads

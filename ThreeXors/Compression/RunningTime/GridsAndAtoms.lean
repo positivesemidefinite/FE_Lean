@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.TracksColorsAndGrids
 public import ThreeXors.ThinTables.RunningTime.ComputingSetSystems
 public import Foundations.PolyTime.Search.FewConst
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing with tracks, grids and atoms

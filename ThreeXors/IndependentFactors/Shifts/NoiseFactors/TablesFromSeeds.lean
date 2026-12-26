@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ErrorTermsAndInclusions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The tables of the noise factors

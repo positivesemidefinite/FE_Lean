@@ -4,6 +4,7 @@ public import Foundations.Prob.Hits
 public import Foundations.Prob.Part
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Random assignments of columns

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.IntersectionsOfGrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Intersections of tags

@@ -2,6 +2,7 @@ module
 public import FE.CombinedTime
 public import FE.FilledTopology
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Topology

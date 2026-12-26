@@ -2,6 +2,7 @@ module
 public import FE.OrderedPadding
 public import FE.UniversalGenerator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Independent scales for the public and per-circuit programs. The

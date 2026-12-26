@@ -5,6 +5,7 @@ public import ThreeXors.PublicKeys.KeyEncapsulation.RunningTimeOfChain
 public import ThreeXors.PublicKeys.PathHiding.PseudorandomnessOfPuncturedKeys
 public import Foundations.PolyTime.Circuit.RichAdvice
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The generators of the chain

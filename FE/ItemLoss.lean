@@ -1,6 +1,7 @@
 module
 public import FE.UseSmall
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Quantitative estimates for a polynomial-size circuit decomposed into

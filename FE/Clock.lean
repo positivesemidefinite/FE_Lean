@@ -1,6 +1,7 @@
 module
 public import FE.Construction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The controller cannot ask for a circuit larger than the description

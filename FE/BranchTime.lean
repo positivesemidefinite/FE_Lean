@@ -1,6 +1,7 @@
 module
 public import FE.RandomTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A decidable branch can select between machines with different

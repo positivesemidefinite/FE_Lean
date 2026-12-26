@@ -213,7 +213,7 @@ theorem Codes.ptree_run (hM : ∀ l, pushed (M l) ⊆ G) {c : α → Cfg Γ Λ �
     (PTime.table Option.isSome (x := fun s : State => s.1.1.l) PTree.self.fst)
     (ptree_next hM (fun s => s.1.2.1) .self) (fun s live => ⟨?_, congrArg _ (later s)⟩) (PTree.self.congr ?_)
   · obtain ⟨⟨c, _ | j⟩, mem, h⟩ := s
-    · exact absurd (by dsimp only; rw [show c.l = none from h]; rfl) live
+    · exact absurd (by dsimp -failIfUnchanged only; rw [show c.l = none from h]; rfl) live
     · have := hD c
       simp only [Nat.add_sub_cancel, Nat.mul_succ]
       omega

@@ -1,6 +1,7 @@
 module
 public import FE.PairMachine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform implementation of each tick and of the complete fixed-pair

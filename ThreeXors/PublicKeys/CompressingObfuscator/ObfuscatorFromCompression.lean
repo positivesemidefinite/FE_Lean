@@ -5,6 +5,7 @@ public import ThreeXors.PublicKeys.CompressingObfuscator.IndependentCopies
 public import ThreeXors.PublicKeys.CompressingObfuscator.PolynomialTimeLocalEncoding
 public import Foundations.PolyTime.Search.First
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The compressing obfuscator in polynomial time
@@ -60,7 +61,7 @@ private theorem UTexts.exists_sized : ∃ Z₀ Z₂ : α → ℕ, PBound e Z₀ 
     ((bd₁.add bd₂).add bd₃).add
       (((PTime.len hK.idx).pbound.add (PTime.len hK'.idx).pbound).add (PTime.len hA.idx).pbound),
     aux.mono fun a => by omega, columns.mono fun a => by omega, fun a => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   exact ⟨(aux.hasCirc a).mono (by omega), (columns.hasCirc a).mono (by omega),
     fun o => ((coin.hasCirc a).comp_proj (f := fun k => (k, o)) (by fun_prop)).mono (by omega), by omega,
     make.hasCirc a, lens a, (good.hasCirc a).mono (by omega), (read.hasCirc a).mono (by omega)⟩

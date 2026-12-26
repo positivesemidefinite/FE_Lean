@@ -5,6 +5,7 @@ public import ThreeXors.Compression.RunningTime.ListingNoiseIndices
 public import ThreeXors.ThinTables.RunningTime.SamplersFromWindowLists
 public import Foundations.PolyTime.Calculus.Tactic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the windows of a noise design
@@ -211,7 +212,7 @@ theorem UBase.exists_sys {p : ∀ a, Base (w a).ground} (hp : UBase e p) (hw : U
       ⟨⟨y, hy⟩, eq.symm⟩).mono) hC
   obtain ⟨enc₃, c₃, h₃⟩ :=
     hG.few_helperNames.exists_injOn words (fun a => ((h a).helperNames (G := G a) (hi a) (hj a)).mono) hC
-  refine ⟨fun a => ⟨G a, fun y => enc₂ a (y.x, y.j), ?_, fun _ _ e e' => by dsimp only; rw [e, e'], enc₃ a, h₃ a⟩,
+  refine ⟨fun a => ⟨G a, fun y => enc₂ a (y.x, y.j), ?_, fun _ _ e e' => by dsimp -failIfUnchanged only; rw [e, e'], enc₃ a, h₃ a⟩,
     ⟨hG, by ptime, c₃⟩, fun _ => ⟨rfl, rfl, rfl, rfl⟩⟩
   rintro ⟨π, x, j⟩ ⟨π', x', j'⟩ v v' rfl eq
   cases h₂ a ⟨_, v, rfl⟩ ⟨_, v', rfl⟩ eq

@@ -3,6 +3,7 @@ public import Foundations.Bridge.PolySize
 public import Foundations.PolyTime.Bridge.PolyTime
 public import Foundations.PolyTime.Machine.Circuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Polynomial size follows from polynomial time, even relative to polynomially long advice. -/

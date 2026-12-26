@@ -107,7 +107,7 @@ variable [∀ a, CommRing (β a)] {f g : ∀ a, β a} {n : α → ℕ}
 @[ptime] theorem PTime.ringInverse [∀ a, Finite (β a)] (hβ : Listed e β) (h : PAdd e β) (h' : PMul e β)
     (hf : PTime e f) : PTime e fun a => Ring.inverse (f a) := by
   refine of_unique (p := fun a x => x * f a = 1 ∨ x = 0 ∧ ¬∃ y, f a * y = 1) hβ (by ptime) fun a x => ?_
-  dsimp only; rw [← isUnit_iff_exists_inv]
+  dsimp -failIfUnchanged only; rw [← isUnit_iff_exists_inv]
   by_cases hu : IsUnit (f a)
   · simpa [hu] using (Ring.eq_mul_inverse_iff_mul_eq x 1 (f a) hu).symm
   · have : x * f a ≠ 1 := fun h => hu (IsUnit.of_mul_eq_one_right _ h)

@@ -57,7 +57,7 @@ theorem PTime.finset_of_list (l : ∀ a, List (β a)) (hl : PTime e l) (h : ∀ 
   finset_of_list (fun a => (Complexity.sorted (s a)).flatMap fun x => (Complexity.sorted (t a)).map fun y => (x, y)) (by ptime)
     (by simp)
 @[ptime] theorem PTime.iio {i : ∀ a, Fin (n a)} (hi : PTime e i) : PTime e fun a => Finset.Iio (i a) :=
-  finset_of_list (fun a => (List.finRange (i a)).map (Fin.castLE (i a).2.le)) (by ptime) fun _ j => by
+  finset_of_list (fun a => (List.finRange (i a)).map (Fin.castLE (i a).2.le)) (by ptime <;> exact fun a => (i a.1).2.le) fun _ j => by
     simpa using ⟨fun h => ⟨⟨j, h⟩, rfl⟩, fun ⟨k, hk⟩ => hk ▸ k.2⟩
 @[ptime] theorem PTime.ioi {i : ∀ a, Fin (n a)} (hn : PTime e n) (hi : PTime e i) :
     PTime e fun a => Finset.Ioi (i a) :=

@@ -2,6 +2,7 @@ module
 public import FE.Timings
 public import FE.Intervals
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A uniform Turing machine for searching one arithmetic-decoding

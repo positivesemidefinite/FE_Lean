@@ -1,6 +1,7 @@
 module
 public import FE
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 open CompactFE
 

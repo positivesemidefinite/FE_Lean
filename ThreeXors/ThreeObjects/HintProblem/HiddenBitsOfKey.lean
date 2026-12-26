@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThreeObjects.HintProblem.GeneralizedHintProblem
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.KeysAndSamples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hidden bits

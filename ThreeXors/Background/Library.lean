@@ -73,6 +73,7 @@ public import Foundations.Prob.XorLemma
 public import Foundations.Program.Vectors
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Imports the parts of the library `Foundations` that the proof uses: bits, circuits, branching programs, probability

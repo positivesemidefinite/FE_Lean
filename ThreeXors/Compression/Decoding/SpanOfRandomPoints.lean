@@ -3,6 +3,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Foundations.Prob.Uniform
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The span of random points

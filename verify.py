@@ -1,4 +1,4 @@
-"""Recheck the project offline with Lean 4.30 and a built mathlib package tree."""
+"""Recheck the project offline with Lean 4.36.0-rc1 and a built mathlib package tree."""
 import argparse
 import concurrent.futures
 import os
@@ -43,8 +43,8 @@ def run():
         return
     version = subprocess.check_output(['lean','--version'], text=True).strip()
     print(version, flush=True)
-    if 'version 4.30.0' not in version:
-        raise RuntimeError('Expected Lean 4.30.0 on PATH')
+    if 'version 4.36.0-rc1' not in version:
+        raise RuntimeError('Expected Lean 4.36.0-rc1 on PATH')
     packages = args.packages.resolve()
     deps = sorted(packages.glob('*/.lake/build/lib/lean'))
     if not (packages/'mathlib/.lake/build/lib/lean/Mathlib.olean').is_file():

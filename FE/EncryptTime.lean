@@ -1,6 +1,7 @@
 module
 public import FE.EncWiring
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniformity of the encryption algorithm, given the evaluator of the

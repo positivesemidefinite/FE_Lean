@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.NoiseFactorIndices
 public import ThreeXors.IndependentFactors.RunningTime.StagesOfSharing
 public import ThreeXors.IndependentFactors.RunningTime.TargetsOfCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The spaces of the aggregates of the noise factors

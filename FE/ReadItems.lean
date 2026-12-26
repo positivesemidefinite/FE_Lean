@@ -2,6 +2,7 @@ module
 public import FE.ReadCost
 public import FE.Printers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Join the item evaluator circuits and decode all labels. -/

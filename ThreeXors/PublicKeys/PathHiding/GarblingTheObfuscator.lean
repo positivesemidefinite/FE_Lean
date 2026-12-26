@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Garbling.LocalityOfGarbling
 public import ThreeXors.PublicKeys.PathHiding.PuncturableKeyTree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The outer garbling

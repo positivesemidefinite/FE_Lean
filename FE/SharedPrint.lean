@@ -3,6 +3,7 @@ public import FE.Specialize
 public import FE.ObfCost
 public import FE.ItemTests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compile an item using the same gate list for all fillings of a
@@ -71,7 +72,7 @@ theorem job_of_joint (P : ObfuscatorParameters κ c₀) (hl : 0 < P.l)
     · exact works _ _ _ _ _
   refine ⟨⟨P,codes,a.write,b.read,?_,?_⟩,rfl,⟨a.writeWire,b.readWire⟩,cost⟩
   · intro z x
-    rw [spec]; dsimp only; rw [a.left,b.left]
+    rw [spec]; dsimp -failIfUnchanged only; rw [a.left,b.left]
   · intro i j h
     rw [spec,spec,h]
 

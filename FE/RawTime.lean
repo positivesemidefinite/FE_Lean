@@ -2,6 +2,7 @@ module
 public import FE.SamplerTime
 public import FE.Generator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform evaluation of the public generator. The residue decoder is

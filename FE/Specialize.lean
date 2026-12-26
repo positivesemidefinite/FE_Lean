@@ -1,6 +1,7 @@
 module
 public import FE.Compile
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Specializing a fixed gate list to private data costs one gate per

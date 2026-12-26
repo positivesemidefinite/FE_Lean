@@ -1,6 +1,7 @@
 module
 public import FE.ReadBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Every read switch has a test for the actual continuation, including

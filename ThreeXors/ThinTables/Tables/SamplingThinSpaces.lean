@@ -1,6 +1,7 @@
 module
 public import ThreeXors.ThinTables.Tables.SumsOfBlindSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sampling a thin table from a short string

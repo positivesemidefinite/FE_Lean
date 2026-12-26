@@ -4,6 +4,7 @@ public import ThreeXors.Pads.Splitting.SplittingEqualityIndicator
 public import ThreeXors.ThinTables.Tables.BlindTables
 public import Foundations.Circuit.Boolean
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Expanding a product over copies

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.PathHiding.PolynomialTimeTreePrograms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Writing states and coins as strings

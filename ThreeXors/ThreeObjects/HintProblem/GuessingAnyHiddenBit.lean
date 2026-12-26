@@ -4,6 +4,7 @@ public import ThreeXors.Background.Circuits.PlacementOnUniversalTopology
 public import Foundations.Bridge.Circuit
 public import Foundations.Prob.Predict
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hint problem is complete

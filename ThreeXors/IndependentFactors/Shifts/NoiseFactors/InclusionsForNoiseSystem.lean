@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ProgramsAndSites
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.TablesFromSeeds
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ToolsFromCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The abstract conditions hold for a noise design

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.TermsFollowingAssignment
 public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Labels with prescribed signs

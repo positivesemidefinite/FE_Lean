@@ -126,7 +126,7 @@ theorem ciphers_hide (le : L + ℓ + 2 ≤ L') (w : H.Node) (E : Tables (Blocks 
   rw [← law_equiv coins, ← law_equiv coins (Ω := (F2 → κ → F2) × (F2 → G.Ω))]
   simp only [split]
   refine Indist.law_prod fun ⟨_, active, header⟩ => ?_
-  dsimp only
+  dsimp -failIfUnchanged only
   generalize cipher G w ν (H.label σ w + G.key active) (G.table active, G.pad active) = A
   have hidden := Alike.process (G.hides fun a y => coefficient (y, a.1) a.2)
     (f := fun D => ((), A + cipher G w (ν + 1) header D + E))

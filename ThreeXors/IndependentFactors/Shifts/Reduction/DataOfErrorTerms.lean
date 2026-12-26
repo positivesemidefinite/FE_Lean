@@ -3,6 +3,7 @@ public import ThreeXors.Background.Arithmetic.LinearChoiceOfSummands
 public import ThreeXors.IndependentFactors.Shifts.Reduction.CancellingOneBatch
 public import ThreeXors.IndependentFactors.Shifts.Reduction.TriangularFixedPoints
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # What each pass has to cancel (Section 26.7)

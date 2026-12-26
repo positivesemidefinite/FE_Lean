@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.PathHiding.NodeProgramAndEncoding
 public import Foundations.Math.Fold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Correctness of the encoding
@@ -86,7 +87,7 @@ theorem read_enc (h : S.Exact) (a : St) (r) (z : V S.depth) :
       have next : S.node a ((List.ofFn z).take (i + 1)) = S.next (S.node a ((List.ofFn z).take i)) (z i) := by
         rw [List.take_succ_eq_append_getElem (by simp), List.getElem_ofFn]
         exact List.foldl_concat ..
-      dsimp only; rw [Fin.val_succ,next]; exact hp.descend h i.2 (z i)
+      dsimp -failIfUnchanged only; rw [Fin.val_succ,next]; exact hp.descend h i.2 (z i)
   refine (congrArg (fun T => (S.eval T 0).2.2) text).trans ?_
   rw [h.obf, Fin.val_last, program_leaf (num_bin h.depth_lt), List.take_of_length_le (by simp)]
   rfl

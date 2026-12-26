@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Cryptography.Definitions.Puncturing
 public import Shared.Cryptography.Pseudorandom.Tree
 @[expose] public section
@@ -46,8 +47,6 @@ theorem exists_sibling_prefix (pos : 0 < t) {p : Fin t → Str l} {x : Str l} (n
   rw [List.take_of_length_le (by simp)] at pre
   exact new a (List.ofFn_injective (pre.eq_of_length (by simp))).symm
 
-/-- A punctured key holds the `t` leaves, and a place for a seed at every depth of every path. -/
-abbrev PuncturedKey (t l : ℕ) (K : Type) : Type := (Fin t → Str l) × (Fin t × Fin l → K)
 
 section
 variable [Zero K]

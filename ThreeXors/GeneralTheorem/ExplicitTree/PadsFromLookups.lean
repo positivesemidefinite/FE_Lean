@@ -5,6 +5,7 @@ public import ThreeXors.Background.Translation.SumsAndAffineForms
 public import ThreeXors.GeneralTheorem.ExplicitTree.ConstructionAtOneScale
 public import ThreeXors.Pads.TwoPartDecomposition.ComposingMerges
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Pads from a lookup matrix

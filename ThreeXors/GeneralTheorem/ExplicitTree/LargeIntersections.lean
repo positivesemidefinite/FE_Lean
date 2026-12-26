@@ -4,6 +4,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.TermsInRowWindows
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Random labels and columns give large intersections

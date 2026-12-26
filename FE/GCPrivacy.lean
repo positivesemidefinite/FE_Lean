@@ -36,7 +36,7 @@ theorem view_cost (x : Str n) (v : Active n k) (ω : Coins k Γ) :
   unfold view garble
   refine LocalCirc.prodMk (.pi fun ρ => ?_) (IsProj.const _).localCirc
   unfold row
-  dsimp only
+  dsimp -failIfUnchanged only
   exact ((IsProj.const _).localCirc (s := 0) |>.add (pick _ _ _)).add (pick _ _ _)
 
 omit [DecidableEq Γ] [Finite O] in

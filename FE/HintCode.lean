@@ -3,6 +3,7 @@ public import FE.Placement
 public import FE.ListFromLWE
 public import ThreeXors.Paper.General.Hypothesis
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A hint description with the translated coefficients as its only

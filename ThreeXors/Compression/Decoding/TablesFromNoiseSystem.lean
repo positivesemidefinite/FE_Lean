@@ -3,6 +3,7 @@ public import ThreeXors.Compression.Decoding.EncodingOfCellProgram
 public import ThreeXors.Compression.Decoding.RandomTablesOfPrograms
 public import ThreeXors.Compression.NoiseSystem.CoinsOnSelectedColumns
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a noise system to encodings

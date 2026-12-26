@@ -2,6 +2,7 @@ module
 public import FE.FilledTopology
 public import FE.SourcePrinting
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the public seed topology with a common gate list for

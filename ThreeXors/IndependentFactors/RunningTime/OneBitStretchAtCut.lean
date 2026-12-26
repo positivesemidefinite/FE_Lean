@@ -3,6 +3,7 @@ public import ThreeXors.Background.Library
 public import ThreeXors.IndependentFactors.RunningTime.OneBitStretchGenerator
 public import ThreeXors.IndependentFactors.RunningTime.PrescribedCutsAndForests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One bit of stretch from the generator family

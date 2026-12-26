@@ -1,6 +1,7 @@
 module
 public import FE.Wires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two LWE scales have enough separation for all costs of expanding

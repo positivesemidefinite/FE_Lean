@@ -2,6 +2,7 @@ module
 public import Foundations.Program.PathSum
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # What is needed of the encoding of Ishai and Kushilevitz

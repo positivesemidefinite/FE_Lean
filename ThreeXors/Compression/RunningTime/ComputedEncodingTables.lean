@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.CircuitForOneEntry
 public import ThreeXors.Compression.RunningTime.ComputedNoiseSystem
 public import ThreeXors.Compression.RunningTime.PolynomialTimeFamilies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computable encodings from a computable noise system

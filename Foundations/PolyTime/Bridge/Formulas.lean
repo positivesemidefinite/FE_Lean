@@ -3,6 +3,7 @@ public import Foundations.Bridge.Circuit
 public import Foundations.PolyTime.Bridge.PolyTime
 public import Foundations.PolyTime.Circuit.Threshold
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Concerns the code length of a formula of given depth on n inputs with fan-in m. -/

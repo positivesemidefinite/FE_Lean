@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Share.StagesAlongLevels
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.ClassesAndUniformSums
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.WindowsOfOneStep
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Common factors from a key

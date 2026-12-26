@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Program.Tests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Builds uniform programs over F2 that track a state updated step by step from bits of the input
@@ -117,7 +118,7 @@ theorem UProg.weightedSum [∀ a, AddCommMonoid (Q a)] (hadd : PAdd e Q) {s : �
       (ptree_ext.node (hs.weaken.sorted.getElem (by ptime)))).congr fun p x => ?_) fun a i hi x => ?_).congr
     fun a x => ?_
   · simp
-  · dsimp only; rw [List.take_add_one, List.getElem?_eq_getElem (lt ⟨a, i, hi⟩), List.map_append, List.sum_append]
+  · dsimp -failIfUnchanged only; rw [List.take_add_one, List.getElem?_eq_getElem (lt ⟨a, i, hi⟩), List.map_append, List.sum_append]
     exact congrArg _ (add_zero _)
   · rw [← length_sorted, List.take_length, sum_map_sorted, Finset.sum_filter]
 end

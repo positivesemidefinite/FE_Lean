@@ -1,6 +1,7 @@
 module
 public import FE.OrdinaryTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The public-program test in Variable.Costs, with arbitrary identifiers,

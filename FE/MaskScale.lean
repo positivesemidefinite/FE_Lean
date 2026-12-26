@@ -4,6 +4,7 @@ public import FE.Lifting
 public import ThreeXors.Pads.TwoPartDecomposition.BilinearMasks
 public import Foundations.Math.Roots
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! For large `γ`, masks at scale `γ` give the referee lemma for `γ ^ 4` players and strings of at most `γ ^ A` bits

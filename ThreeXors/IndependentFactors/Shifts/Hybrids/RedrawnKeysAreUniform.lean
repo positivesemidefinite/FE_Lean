@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.HybridsByRank
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Fresh keys are uniform

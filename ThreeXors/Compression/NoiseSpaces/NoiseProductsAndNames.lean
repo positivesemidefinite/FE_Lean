@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.IntersectionsOfGrids
 public import ThreeXors.Compression.NoiseSpaces.StatesAndMoves
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Noise products, names and main cofactors

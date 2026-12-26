@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.ComponentsOfFrameWindows
 public import ThreeXors.Compression.NoiseSpaces.SetsOfMoves
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A move leads to a state

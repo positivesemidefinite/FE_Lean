@@ -3,6 +3,7 @@ public import ThreeXors.Background.Library
 public import ThreeXors.IndependentFactors.ShallowCircuit.LabelAndFunctionCircuits
 public import ThreeXors.ThreeObjects.HintProblem.ReductionsBetweenHintProblems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Generalized weak pseudorandom functions

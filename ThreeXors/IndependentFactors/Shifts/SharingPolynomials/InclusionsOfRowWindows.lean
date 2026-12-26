@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.MasksAlongLevels
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Inclusions between the windows of the row schemes

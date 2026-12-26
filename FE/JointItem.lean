@@ -3,6 +3,7 @@ public import FE.SharedPrint
 public import FE.ItemCompiler
 public import FE.Sibling
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The punctures and the replacement literal are now live input wires.

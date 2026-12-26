@@ -6,6 +6,7 @@ public import LearningDnf.ManyKeys.HardInstances
 public import LearningDnf.Encryption.PadsFromArray
 public import ThreeXors.Paper.General.Translation.HypothesisOnStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Appendix V. Use the many-key conversion on the single-piece

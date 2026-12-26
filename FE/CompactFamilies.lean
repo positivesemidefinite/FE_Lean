@@ -1,6 +1,7 @@
 module
 public import FE.PublicProgram
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compactness is proved independently of uniform algorithms and

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.OrderOfHybrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Bundles and their outputs

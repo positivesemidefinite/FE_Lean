@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.WeakeningCorrectness
 public import ThreeXors.PublicKeys.Obfuscation.FromCompressingObfuscator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscation from a compression scheme

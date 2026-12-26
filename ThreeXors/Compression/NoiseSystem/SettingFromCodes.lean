@@ -7,6 +7,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.ReplacingShortTerm
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CodesForGadgets
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ValidErrorTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The setting of the reduction

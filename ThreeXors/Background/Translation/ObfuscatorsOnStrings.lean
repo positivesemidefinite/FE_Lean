@@ -18,6 +18,7 @@ public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Characters
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! An obfuscator in the sense of the proof (`Obf`) gives one in the sense of the working definitions (`ofObf`),

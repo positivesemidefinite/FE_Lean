@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.GeneratorFromCompo
 public import ThreeXors.ThinTables.Tables.SamplingThinSpaces
 public import Foundations.PolyTime.Program.Closure
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A generator that stretches by one bit
@@ -46,6 +47,7 @@ private theorem Quadratic.HoldsOn.pseudorandom {X Pr Co : Type} [Fintype X] [Dec
   rw [Pseudorandom]
   convert h using 1
   · exact law_congr fun b => funext fun x => (Quadratic.value_apply q.word (fun γ => (f b γ : Table X)) x).symm
+  · simp [zeroOn]
 
 
 variable {α : Type} {e : α → Unif.Tree} {n : α → ℕ} {Pr Co : α → Type} [∀ a, Fintype (Pr a)] [∀ a, Fintype (Co a)]

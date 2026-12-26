@@ -4,6 +4,7 @@ public import ThreeXors.PublicKeys.CompressingObfuscator.OneRandomTranslate
 public import Foundations.Circuit.Select
 public import Foundations.Prob.FirstGood
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The compressing obfuscator

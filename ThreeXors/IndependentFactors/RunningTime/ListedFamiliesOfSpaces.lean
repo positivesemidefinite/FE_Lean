@@ -4,6 +4,7 @@ public import ThreeXors.ThinTables.RunningTime.SpanningThinSpaces
 public import ThreeXors.ThinTables.Tables.SubspacesAndPublicSeeds
 public import Foundations.PolyTime.Bits.SpannedCases
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Families of spaces that can be computed

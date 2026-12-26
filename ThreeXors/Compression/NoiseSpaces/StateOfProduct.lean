@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.StateAfterMove
 public import ThreeXors.Compression.NoiseSpaces.WindowsOfHelpers
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The induced terms have carriers

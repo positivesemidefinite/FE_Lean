@@ -3,6 +3,7 @@ public import ThreeXors.Background.Translation.EnumeratingLists
 public import ThreeXors.GeneralTheorem.ExplicitTree.EncryptionByMachines
 public import ThreeXors.GeneralTheorem.ExplicitTree.PolynomialAndSubexponentialHardness
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscation by machines, on strings of one length

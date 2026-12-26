@@ -46,6 +46,7 @@ public import Foundations.Prob.Stream
 public import Foundations.Prob.Transpose
 public import Foundations.Prob.Tree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hypotheses of the sharing

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.KeysAndSamples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The two predictors of Section 15

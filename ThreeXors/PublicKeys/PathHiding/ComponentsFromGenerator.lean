@@ -3,6 +3,7 @@ public import ThreeXors.Background.Circuits.StretchingInPolynomialTime
 public import ThreeXors.Background.Garbling.HardwiringHiddenInputs
 public import ThreeXors.PublicKeys.PathHiding.NodeProgramRunningTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # All generators from one

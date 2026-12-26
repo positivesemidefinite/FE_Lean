@@ -1,6 +1,7 @@
 module
 public import FE.Instantiate
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two unbounded families. The existence and correctness of a family

@@ -2,6 +2,7 @@ module
 public import FE.QueryNet
 public import FE.GarbledTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The decoder computes its own wiring, deserializes the two auxiliary

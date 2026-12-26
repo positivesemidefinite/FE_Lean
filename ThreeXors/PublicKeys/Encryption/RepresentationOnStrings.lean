@@ -6,6 +6,7 @@ public import Foundations.PolyTime.Bits.Renaming
 public import Foundations.PolyTime.Bridge.Regime
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Schemes whose maps read one string

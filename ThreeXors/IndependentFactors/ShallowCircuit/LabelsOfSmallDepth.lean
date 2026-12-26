@@ -3,6 +3,7 @@ public import ThreeXors.Background.Circuits.LayersOfQuadraticPolynomials
 public import ThreeXors.IndependentFactors.ShallowCircuit.DecryptingGarbledRows
 public import ThreeXors.ThreeObjects.MatrixAndFunction.GeneralizedWeakPseudorandomFunction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Labels of small depth

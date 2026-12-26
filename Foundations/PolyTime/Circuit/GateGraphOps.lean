@@ -2,6 +2,7 @@ module
 public import Foundations.Circuit.GateGraphOps
 public import Foundations.PolyTime.Circuit.GateGraph
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Combining computed graphs of gates: in parallel, one after another, and in a chain. -/

@@ -3,6 +3,7 @@ public import FE.Base
 public import ThreeXors.Background.Circuits.ValuesOfLayeredCircuits
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ProgramVertices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The decryption circuit (a form of Construction 26.12 and Lemma 26.13)

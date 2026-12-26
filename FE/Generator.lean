@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import FE.Sample
 @[expose] public section
 
@@ -11,8 +12,6 @@ open Cryptography Complexity Filter
 open scoped Classical
 variable {d m b : ℕ}
 
-def serial (x : Fin m → ZMod (modulus d)) (i : Fin (m*ell d)) :=
-  binary (x (finProdFinEquiv.symm i).1) (finProdFinEquiv.symm i).2
 
 theorem serial_uniform (d m : ℕ) : law (serial (d := d) (m := m)) = unif _ := by
   have all : (law fun x : Fin m → ZMod (modulus d) => fun i => binary (x i)) =
@@ -25,8 +24,6 @@ theorem serial_uniform (d m : ℕ) : law (serial (d := d) (m := m)) = unif _ := 
      fun f => by funext i j; simp, fun f => funext fun i => congrArg f (finProdFinEquiv.apply_symm_apply i)⟩
   exact (law_comp all e).trans (law_bijective e.bijective)
 
-def takeReply (h : b ≤ samples d * ell d) (x : Reply d) : Str b :=
-  fun i => serial x (Fin.castLE h i)
 
 theorem uniform_bits (h : b ≤ samples d * ell d) : law (takeReply h) = unif _ :=
   (law_comp (serial_uniform d (samples d)) (fun w i => w (Fin.castLE h i))).trans
@@ -39,8 +36,6 @@ theorem wire_bits (h : b ≤ samples d * ell d) : IsProj (takeReply h) := by
     ⟨p.2.val, by rw [modulus,Nat.clog_pow _ _ (by decide)]; exact p.2.isLt⟩
   exact Or.inl ⟨⟨p.1,j⟩,rfl⟩
 
-def generator (h : b ≤ samples d * ell d) (f : Str (coins d) → Reply d)
-    (A : PublicMatrix d) (x : Str (shortSeed d)) := takeReply h (raw f A x)
 
 theorem specified_generator (hd : 0 < d) {S : ℕ} {ε : ℝ}
     (hard : (experiment d hd).DecisionHard S ε) (h : b ≤ samples d * ell d)

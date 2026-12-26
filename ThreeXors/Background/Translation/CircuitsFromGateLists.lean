@@ -5,6 +5,7 @@ public import Foundations.PolyTime.Bridge.Regime
 public import Foundations.Machines
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Circuits of polynomial size count as written

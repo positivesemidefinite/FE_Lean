@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.FewLargeWindows
 public import ThreeXors.Compression.NoiseSystem.CoinsFromOneRow
 public import ThreeXors.Compression.NoiseSystem.InputAndGuessSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of the coins

@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.QuadraticGenerator.ViewLooksUniform
 public import Foundations.Math.Sizes
 public import Foundations.Prob.Predict
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A distinguisher solves the hint problem

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.RunningTime.NoiseFactorSeedSpaces
 public import ThreeXors.IndependentFactors.RunningTime.NoiseFactorSites
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Choosing a factor naming in polynomial time

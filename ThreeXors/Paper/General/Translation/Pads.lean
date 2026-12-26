@@ -2,6 +2,7 @@ module
 public import ThreeXors.Paper.General.Translation.Probability
 public import ThreeXors.Paper.General.Translation.Tree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The two definitions of pads agree
@@ -127,8 +128,13 @@ theorem Columns.Agree.pads_iff {t : PadTree} {col : t.Columns} {number : Generic
         ∃ ν : t.Nodes (· = e), g ∈ blind (D ∪ path col ν) := by
     simp only [isNode_iff, exists_exists_and_eq_and, List.length_map, agree.path_iff, Subtype.exists, ← blind_iff,
       Set.mem_union, exists_prop, and_assoc]
-  refine forall_congr' fun D : Set (Fin t.n) =>
-    (distinct.surjective_comp_right (γ := Set (Fin t.n))).forall.trans (forall_congr' fun cut => ?_)
+  have ws : Function.Surjective (fun D : Set (Fin t.n) => fun x => x ∈ D) :=
+    fun d => ⟨{x | d x}, rfl⟩
+  have cs := ws.comp_left (α := Generic.Steps × Fin t.ω)
+  refine Iff.trans ?_ ws.forall.symm
+  refine forall_congr' fun D : Set (Fin t.n) => ?_
+  refine Iff.trans ?_ cs.forall.symm
+  refine (distinct.surjective_comp_right (γ := Set (Fin t.n))).forall.trans (forall_congr' fun cut => ?_)
   refine Iff.trans ?_ (padOnLists_iff products distinct (span_iff (windows D)) _ (fun η x => x ∈ cut η)).symm
   simp only [name, agree.nodeSet_iff]
   rfl

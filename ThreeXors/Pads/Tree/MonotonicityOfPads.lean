@@ -21,6 +21,7 @@ public import Foundations.PolyTime.Search.Kernel
 public import Foundations.Prob.Hits
 public import Foundations.Prob.Sample
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The statement that a tree has pads (`PadTree.Holds`) remains true with a larger bound on the circuits for the

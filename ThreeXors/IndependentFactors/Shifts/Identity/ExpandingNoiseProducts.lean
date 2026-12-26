@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Identity.ProductsOfPlantedTables
 public import ThreeXors.IndependentFactors.Shifts.Reduction.CorrectnessOfWireValues
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Expanding the noise products (Lemma 27.4)

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Probability.GroupedUniformSums
 public import ThreeXors.IndependentFactors.CopyAndOpen.AffineMapsAndPosts
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Hybrids in the order of ranks
@@ -32,7 +33,7 @@ theorem indist_blocks {Key : B → Type} [∀ b, Finite (Key b)] [∀ b, Nonempt
     (law fun k b => out b k) ≈[s, Fintype.card B * ε] law fun (j : ∀ b, J b) b => I b (j b) := by
   have bound (b) : rk b ≤ Finset.univ.sup rk := Finset.le_sup (Finset.mem_univ b)
   simpa using Indist.triangular (fun b => Finset.univ.sup rk - rk b) (P := fun k b => out b k) (e := fun _ => ε)
-    (fun b k k' own later => dep b k k' own fun b' lt => later b' (by have := bound b'; dsimp only; omega)) hide
+    (fun b k k' own later => dep b k k' own fun b' lt => later b' (by have := bound b'; dsimp -failIfUnchanged only; omega)) hide
 
 end Pke.IndependentFactors.Shift
 end
@@ -79,7 +80,7 @@ theorem indist_unifIn_order {Ω L ι : Type} [Finite Ω] [Nonempty Ω] [Finite L
     · exact dep₀ _ _ fun j => by rw [coins, coins]; exact h (some j)
     · exact dep _ _ _ (by rw [coins, coins]; exact h none) fun j => by rw [coins, coins]; exact h (some j)
   have main := Shift.indist_blocks (s := s) (ε := ε) (·.elim rk₀ rk) (fun o κ => F κ o (κ o)) I
-    (fun o κ κ' own later => by dsimp only; rw [own, same o κ κ' later]) fun o κ => by
+    (fun o κ κ' own later => by dsimp -failIfUnchanged only; rw [own, same o κ κ' later]) fun o κ => by
       have fixed (c) : F (Function.update κ o c) o = F κ o :=
         same o _ _ fun o' h => Function.update_of_ne (by rintro rfl; exact h.false) ..
       simp only [fixed, Function.update_self]

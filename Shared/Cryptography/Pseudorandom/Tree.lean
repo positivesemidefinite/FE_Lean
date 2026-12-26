@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Cryptography.Pseudorandom.LazyCircuits
 @[expose] public section
 
@@ -16,11 +17,7 @@ open Complexity
 
 variable {K X Y Z ι : Type} {G : K → K × K} {l S S' c : ℕ} {ε δ : ℝ}
 
-/-- The first half for the bit 0, and the second for the bit 1. -/
-def halfAt (u : K × K) (b : F2) : K := if b = 1 then u.2 else u.1
 
-/-- The seed at the node `p`, when the root has the seed `k`. -/
-def ggm (G : K → K × K) (k : K) (p : List F2) : K := p.foldl (fun k b => halfAt (G k) b) k
 
 @[simp] theorem ggm_nil (k : K) : ggm G k [] = k := rfl
 @[simp] theorem ggm_cons (k : K) (b : F2) (p : List F2) : ggm G k (b :: p) = ggm G (halfAt (G k) b) p := rfl

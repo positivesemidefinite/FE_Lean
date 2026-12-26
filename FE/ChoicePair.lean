@@ -2,6 +2,7 @@ module
 public import FE.ChoiceFromFilling
 public import FE.FallbackTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Dynamic.Construction

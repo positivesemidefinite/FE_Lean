@@ -30,7 +30,7 @@ theorem leaves (G : Str k → Str k × Str k) (expand : Str k → Y)
     simpa using (HasCirc.pi_const (f := fun w : Fin Q → Str k => fun i => expand (w i))
       fun i => ce.comp_proj (IsProj.apply i))
   have h := tree.map out circ le_rfl
-  simpa only [Fintype.card_fin, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using h
+  simpa only [Fintype.card_fin, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using! h
 
 abbrev Pads (n k Q : ℕ) := Fin n → Fin Q → Lbl k
 def hidden (P : Mask k l) (j : Fin Q → Str l) (s : Fin n → Str k) : Pads n k Q :=
@@ -43,7 +43,7 @@ theorem hidden_pads (G : Str k → Str k × Str k) (expand : Str k → Lbl k)
     Pseudorandom (law (hidden (n := n) (leaf G expand) j)) S' (n*(Q*(l*ε) + Q*δ)) := by
   have h := Pseudorandom.pi (fun _ : Fin n => leaves G expand hg he cg ce budget hj)
   rw [← law_pi_eq_pi] at h
-  simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using h
+  simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using! h
 
 /-- Transpose the table to give one fresh vector per issuance. -/
 def transpose : Pads n k Q ≃ (Fin Q → Active n k) :=

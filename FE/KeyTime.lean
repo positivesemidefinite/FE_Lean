@@ -2,6 +2,7 @@ module
 public import FE.RandomTime
 public import FE.EncWiring
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform setup and issuance from uniform public and secret printers.

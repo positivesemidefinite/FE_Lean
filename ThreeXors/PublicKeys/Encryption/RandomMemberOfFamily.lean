@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.Encryption.SchemesAndEncapsulations
 public import Foundations.Prob.Exceptional
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A random member of a family of schemes

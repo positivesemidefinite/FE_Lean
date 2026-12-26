@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Search.Few
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Proves two closure rules for listed properties (`UFew`): selecting from a finite family by a polynomial-time

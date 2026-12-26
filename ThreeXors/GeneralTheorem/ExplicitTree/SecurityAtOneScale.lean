@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.Rows.RowsArePseudorandom
 public import ThreeXors.IndependentFactors.Shifts.Reduction.InvarianceFromHintProblem
 public import ThreeXors.ThreeObjects.HintProblem.LabelsFromOutputBlocks
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The row schemes and the quadratic generators are secure

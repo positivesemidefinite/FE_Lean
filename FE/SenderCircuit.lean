@@ -1,6 +1,7 @@
 module
 public import FE.SharedCircuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single public circuit for the two sender programs. -/

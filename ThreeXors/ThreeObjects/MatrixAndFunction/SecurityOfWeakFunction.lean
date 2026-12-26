@@ -10,6 +10,7 @@ public import ThreeXors.ThinTables.RunningTime.ListingTreePaths
 public import ThreeXors.ThreeObjects.MatrixAndFunction.DepthOfWeakFunction
 public import ThreeXors.ThreeObjects.MatrixAndFunction.GeneralizedWeakPseudorandomFunction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The security of the weak pseudorandom function

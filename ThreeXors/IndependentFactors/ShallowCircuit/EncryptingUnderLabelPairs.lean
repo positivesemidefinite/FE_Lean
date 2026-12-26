@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.RootClassesAndColors
 public import ThreeXors.IndependentFactors.ShallowCircuit.FamiliesOfAffineForms
 public import ThreeXors.ThreeObjects.MatrixAndFunction.GeneralizedWeakPseudorandomFunction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Selecting tables by hidden bits

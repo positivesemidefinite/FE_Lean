@@ -6,6 +6,7 @@ public import Foundations.Math.Sizes
 public import Foundations.Prob.Majority
 public import Foundations.Prob.SharedCirc
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From encodings to a compression scheme

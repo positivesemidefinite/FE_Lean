@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSystem.ConstantsOfPasses
 public import ThreeXors.IndependentFactors.QuadraticGenerator.WindowsAtPrescribedCut
 public import ThreeXors.IndependentFactors.Shifts.Reduction.FinitelyManyCodeOwners
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A signature for all codes

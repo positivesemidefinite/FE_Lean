@@ -18,6 +18,7 @@ public import Foundations.Prob.Queries
 public import Foundations.Prob.Stream
 public import Foundations.Prob.Tree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computable noise systems

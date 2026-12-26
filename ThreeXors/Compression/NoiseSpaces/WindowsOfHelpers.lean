@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.TermsInHalves
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of factor contents and helpers

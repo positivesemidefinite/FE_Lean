@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSystem.SystemFromNoisePolynomials
 public import ThreeXors.Compression.NoiseSystem.WindowsOfCoins
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A noise system from noise designs

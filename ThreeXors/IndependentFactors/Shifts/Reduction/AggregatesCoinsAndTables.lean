@@ -5,6 +5,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.DataOfErrorTerms
 public import ThreeXors.IndependentFactors.Shifts.Reduction.TagsOfWires
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.RowsWithLargerMasks
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Aggregates, coins and the output (Section 26.8)

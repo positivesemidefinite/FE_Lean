@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.ComputingMarks
 public import ThreeXors.Compression.RunningTime.GridsAndAtoms
 public import ThreeXors.IndependentFactors.RunningTime.TargetsOfCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the feasible sets

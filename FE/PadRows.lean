@@ -2,6 +2,7 @@ module
 public import FE.BinarySecret
 public import FE.Modular
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Section 3.3. Decoding the affine row at the true key, with a

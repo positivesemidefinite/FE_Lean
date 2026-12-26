@@ -4,6 +4,7 @@ public import Foundations.Notions.Kdm
 public import Foundations.Prob.Hiding
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscators and generators

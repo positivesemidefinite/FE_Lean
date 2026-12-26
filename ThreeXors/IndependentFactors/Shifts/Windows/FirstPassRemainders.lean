@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.TagsOfWires
 public import ThreeXors.IndependentFactors.Shifts.Windows.CriteriaForCancelling
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemainderWindowsAndClasses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The remainder of pass 0

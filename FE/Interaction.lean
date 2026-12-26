@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Probability.Birthday
 public import FE.Labels
 @[expose] public section
@@ -12,25 +13,9 @@ open Complexity Cryptography
 open scoped Classical
 variable {X F K C Y P : Type}
 
-inductive Play (X F K C : Type) where
-  | halt (accept : Bool)
-  | ask (f : F) (next : K → Play X F K C)
-  | challenge (pair : X × X) (next : C → Play X F K C)
 
-def Allowed (eval : F → X → Y) (f : F) (v : X × X) := eval f v.1 = eval f v.2
 
-def side (i : Bool) (v : X × X) := if i then v.2 else v.1
 
-/-- Acceptance records the announced pair, so that fibers have their
-unconditional masses even for adversarially selected messages. -/
-def run (eval : F → X → Y) (keys : F → Law K) (enc : X → Law C) (i : Bool) :
-    Play X F K C → (X × X → Prop) → Option (X × X) → Law (Option (X × X))
-  | .halt a, ok, old => Law.pure (if a then old.filter (fun v => decide (ok v)) else none)
-  | .ask f next, ok, old =>
-    (keys f).bind fun k => run eval keys enc i (next k) (fun v => ok v ∧ Allowed eval f v) old
-  | .challenge v next, ok, none =>
-    (enc (side i v)).bind fun c => run eval keys enc i (next c) ok (some v)
-  | .challenge _ _, _, some _ => Law.pure none
 
 /-- The test with v fixed as advice aborts at an inconsistent issuance,
 even before the challenge. No conditioning on the announced pair. -/
@@ -87,16 +72,7 @@ theorem fixed_couple (eval : F → X → Y) (v : X × X) (k₀ k₁ : F → Law 
     · exact Law.ex_congr _ fun c => ih c true
     · rfl
 
-/-- The entire public-key experiment, including fresh setup. -/
-structure Experiment (P X F K C : Type) where
-  pub : P
-  issue : F → Law K
-  encrypt : X → Law C
 
-def accept (eval : F → X → Y) (A : P → Play X F K C) (i : Bool)
-    (D : Law (Experiment P X F K C)) : ℝ :=
-  D.ex fun e => (run eval e.issue e.encrypt i (A e.pub) (fun _ => True) none).pr
-    (fun z => z ≠ none)
 
 def atPair (eval : F → X → Y) (A : P → Play X F K C) (i : Bool)
     (D : Law (Experiment P X F K C)) (v : X × X) : ℝ :=

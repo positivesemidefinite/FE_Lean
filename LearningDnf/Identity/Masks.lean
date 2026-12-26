@@ -6,6 +6,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.DecodingFromTiles
 public import ThreeXors.Pads.TwoPartDecomposition.IsolatingOneProduct
 public import ThreeXors.Pads.TwoPartDecomposition.ParityCheckMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Exposing maps of all lengths

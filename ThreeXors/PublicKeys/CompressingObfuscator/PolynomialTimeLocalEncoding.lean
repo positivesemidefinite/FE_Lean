@@ -5,6 +5,7 @@ public import ThreeXors.Background.RandomizedEncodings.PolynomialTimeLocalEncodi
 public import ThreeXors.Compression.RunningTime.PolynomialTimeFamilies
 public import ThreeXors.PublicKeys.CompressingObfuscator.WiresOfLocalEncoding
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Local encodings of polynomial-time maps

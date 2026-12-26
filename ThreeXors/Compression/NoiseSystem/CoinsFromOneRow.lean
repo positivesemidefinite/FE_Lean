@@ -6,6 +6,7 @@ public import ThreeXors.Compression.NoiseSystem.CommonZerosOfSeed
 public import ThreeXors.Compression.NoiseSystem.SystemWithCoins
 public import ThreeXors.ThinTables.Tables.SamplingThinSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Coins from invariance under shifts

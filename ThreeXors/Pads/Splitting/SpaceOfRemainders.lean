@@ -3,6 +3,7 @@ public import ThreeXors.Pads.Splitting.SplittingEqualityIndicator
 public import ThreeXors.ThinTables.Tables.BlindTables
 public import Foundations.Circuit.ClassW
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The space of leftovers

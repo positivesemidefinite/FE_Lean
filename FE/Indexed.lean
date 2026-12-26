@@ -2,6 +2,7 @@ module
 public import FE.Amplify
 public import Shared.Complexity.Bits.Binary
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Address a single output bit of the local pad by a root-to-leaf

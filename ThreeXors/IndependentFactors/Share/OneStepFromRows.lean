@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Share.HidingInOneStep
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One step from rows and pads

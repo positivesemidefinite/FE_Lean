@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.CompressingObfuscator.ObfuscatorsAndGenerator
 public import ThreeXors.PublicKeys.PathHiding.EncodingWithPolynomialLoss
 public import Foundations.PolyTime.Circuit.RichAdvice
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Path-hiding encodings as circuits
@@ -84,7 +85,7 @@ theorem exists_encoding_of_task : ∃ k, ∀ a : TaskWithObfuscator, a.task.size
     a.large.trans ((Nat.le_add_left ..).trans (Nat.le_add_right ..))
   have two (a : TaskWithObfuscator) : 2 ≤ a.size := (Nat.le_add_left ..).trans (le_size a)
   have number {n : TaskWithObfuscator → ℕ} (le : ∀ a, n a ≤ a.size := by
-    intro a; have := a.large; have := a.few; unfold TaskWithObfuscator.size EncodingTask.size at *; try dsimp only
+    intro a; have := a.large; have := a.few; unfold TaskWithObfuscator.size EncodingTask.size at *; try dsimp -failIfUnchanged only
     all_goals omega) :=
       eventually_ptime_of_le le
   have hs := number (n := TaskWithObfuscator.s)
@@ -139,7 +140,7 @@ theorem exists_path_hiding_circuits : ∃ k, ∀ {St Out : Type} [Bits St] [AddC
     (maker.comp_proj (f := fun z : V (4 * (l + s + s) ^ 2 + r) => (left z, right z)) (by fun_prop))
   have run (x ρ) : (C.rename Sigma.fst fun j => ⟨j, ()⟩).run (Fin.append x ρ) = O.obf (x, ρ) := by
     rw [Gates.run_rename]
-    simpa only [left_append, right_append] using funext fun j => congrFun (hC (Fin.append x ρ)) ⟨j, ()⟩
+    simpa only [left_append, right_append] using! funext fun j => congrFun (hC (Fin.append x ρ)) ⟨j, ()⟩
   let a : TaskWithObfuscator := ⟨⟨_, _, d, l, n, c, P.recode φ ψ, G,
       IsProj.comp_circ (g := fun (y : F2 → St) b => φ (y b)) (by have := hφ.proj; fun_prop)
         (next.comp_proj hφ.proj_symm),
@@ -158,7 +159,7 @@ theorem exists_path_hiding_circuits : ∃ k, ∀ {St Out : Type} [Bits St] [AddC
   refine ⟨r', b', B.pullback φ ψ, lens.trans grow,
     (enc.comp_proj (f := fun p : St × V r' => (φ p.1, p.2)) (by have := hφ.proj; fun_prop)).mono grow,
     (hψ.proj_symm.comp_circ read).mono grow, Encoding.correct_pullback exact, fun x x' z agree => ?_⟩
-  exact ((hidden S S' ε step.secure (by simpa only [a, run] using hides) (le_trans (by gcongr) size)).pullback x x' z
+  exact ((hidden S S' ε step.secure (by simpa only [a, run] using! hides) (le_trans (by gcongr) size)).pullback x x' z
     agree).mono le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 grow) step.secure.nonneg)
 
 end Pke.Keys

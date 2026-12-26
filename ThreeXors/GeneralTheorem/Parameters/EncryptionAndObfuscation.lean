@@ -8,6 +8,7 @@ public import ThreeXors.GeneralTheorem.Parameters.PairingTwoScales
 public import ThreeXors.PublicKeys.Encryption.SchemeFromFamily
 public import ThreeXors.PublicKeys.Obfuscation.PolynomialTimeObfuscators
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Forgetting the surplus

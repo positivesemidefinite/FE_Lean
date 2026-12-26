@@ -3,6 +3,7 @@ public import Shared.Complexity.Circuit.GateGraph
 public import Shared.Complexity.PolyTime.Circuit.Gates
 public import Shared.Complexity.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! From graphs of gates of bounded fan-in computed in polynomial time one obtains computed lists of gates. -/

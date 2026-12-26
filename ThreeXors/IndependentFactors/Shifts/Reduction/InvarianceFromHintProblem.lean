@@ -8,6 +8,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.NumericalConditions
 public import ThreeXors.PublicKeys.PathHiding.AssemblingComponents
 public import ThreeXors.ThreeObjects.MatrixAndFunction.GeneralizedWeakPseudorandomFunction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Invariance under shifts (Theorem 26.51, proved in Section 27.4)
@@ -164,7 +165,7 @@ theorem indist_shiftReduction [Finite Ω] [Nonempty Ω] (small : CircuitSizeBoun
     fun p : (∀ i, S.space i) × Free S.A.chart S.B.chart => viewOf none m₀ (β + c S.v₀) p.2 fun i => p.1 i]
   refine Indist.law_prod fun a => ?_
   have last := indist_of_dummy_pads μ m₀ hε few (le_trans (by omega) small.eight) size₂ β (active a)
-  dsimp only
+  dsimp -failIfUnchanged only
   exact last
 
 end

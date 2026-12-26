@@ -8,6 +8,7 @@ public import Foundations.Math.Diagonal
 public import Foundations.PolyTime.Bridge.Regime
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From the library's obfuscators to the working definitions

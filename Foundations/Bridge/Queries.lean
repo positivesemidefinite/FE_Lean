@@ -27,7 +27,7 @@ private theorem exists_queries {s : ℕ} (C : Notions.OracleCircuit ι Q R s) :
     obtain ⟨q, hq, determined⟩ := ih
     refine ⟨fun j => if j < s then q j else fun O x i => (w i).val x (C.gates O x), fun j => ?_,
       fun O O' x same => ?_⟩
-    · dsimp only
+    · dsimp -failIfUnchanged only
       split
       · exact (hq j).mono s.le_succ
       · exact ((oracleCirc_gates C).share

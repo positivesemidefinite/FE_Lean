@@ -2,6 +2,7 @@ module
 public import FE.ItemCompiler
 public import FE.Sibling
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A shared topology for families of functions with real and

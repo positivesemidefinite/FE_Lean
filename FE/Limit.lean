@@ -1,6 +1,7 @@
 module
 public import FE.Construction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Security as a uniform bound over all message lengths in a polynomial
@@ -46,7 +47,7 @@ def upper (u : ℕ) (ρ : ℝ) (sel : Bool) (i : Index) (Q r : ℕ) : ℝ :=
 
 theorem upper_pos (i : Index) (q k : ℕ) : 0 ≤ upper u ρ sel i q k := by
   unfold upper a b loss Job.loss Job.error missingLoss tableLoss maskingLoss samplingLoss error
-  dsimp only
+  dsimp -failIfUnchanged only
   positivity
 
 theorem table_le (j n i q : ℕ) {ζ : ℝ} (hz : 0 ≤ ζ) :
@@ -86,10 +87,10 @@ theorem vanishes (hr : 0 < ρ) (hr' : ρ < 1) (hu : 2 < (u:ℝ)*ρ)
   intro i
   have eq : longDim u false (i,j i) = longDim u sel (i,n i) := by
     cases sel <;> simp [j,count,longDim]
-  dsimp only
+  dsimp -failIfUnchanged only
   rw [abs_of_nonneg (upper_pos _ _ _),eq]
   unfold upper
-  dsimp only
+  dsimp -failIfUnchanged only
   apply add_le_add_left
   apply add_le_add_right
   exact mul_le_mul_of_nonneg_left (table_le (j i) (n i) i (Q i)

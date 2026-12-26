@@ -7,6 +7,7 @@ public import Foundations.Notions.Encryption
 public import Foundations.Notions.Kdm
 public import Foundations.Prob.Rare
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Hidden strings, sparse noise and shallow functions

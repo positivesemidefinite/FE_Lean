@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Library
 public import ThreeXors.Pads.Splitting.SpaceOfRemainders
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One index set for two splittings

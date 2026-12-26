@@ -6,6 +6,7 @@ public import ThreeXors.IndependentFactors.Shifts.Windows.InducedAndInitialTerms
 public import ThreeXors.IndependentFactors.Shifts.Windows.MovingTermsToInputs
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemaindersAreCancellable
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity for the first component (Theorem 27.6)
@@ -130,7 +131,7 @@ private theorem sum_arriving_remainders (debt : ∀ d : S.Db, d.1.1.pay ∈ T) (
   refine (congrFun ((sum_congr rfl fun b _ => congrArg _ ((congrArg _ (fiber b)).trans (map_sum ..))).trans
     (sum_mul_sum_fiber (univ ×ˢ T) (fun p => S.nextBin p.1 p.2) _ _ fun b hb => sum_eq_zero fun p hp => ?_)) x).trans ?_
   -- Nothing arrives at a category without records, because remainders are cancellable.
-  · dsimp only at hp; exact (congrArg _ (Engine.eq_zero_of_no_records ((mem_filter.1 hp).2 ▸ hb)
+  · dsimp -failIfUnchanged only at hp; exact (congrArg _ (Engine.eq_zero_of_no_records ((mem_filter.1 hp).2 ▸ hb)
       (μ.remainder_cancellable _ p.1 (μ.datum_mem _ _ _ _ _) p.2))).trans (map_zero _)
   -- The kept frame and the copy of the dropped one give back the frame pair of the batch.
   · simp only [sum_product, mul_sum, Finset.sum_apply]

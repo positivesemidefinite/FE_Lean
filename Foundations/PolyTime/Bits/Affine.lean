@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Bits.Positions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform families of affine maps and of projections, that is, families with polynomial-time computable
@@ -38,7 +39,7 @@ theorem UProj.uAffine (h : UProj e f) (hX : Listed e fun a => Idx (X a)) : UAffi
   refine ⟨fun a j => Sum.elim (fun i => Pi.single (some i) 1) (fun c => Pi.single none c) (w a j), by ptime,
     fun a x j => ?_⟩
   rw [eq]
-  dsimp only
+  dsimp -failIfUnchanged only
   cases w a j <;> simp [wire, affForm_single, bits]
 theorem UProj.id : UProj e fun a (x : X a) => x := ⟨fun _ => .inl, PTime.var.inl, fun _ _ _ => rfl⟩
 theorem UProj.wire {w : ∀ a, Idx (X a) ⊕ F2} (hw : PTime e w) : UProj e fun a x => wire (w a) x :=
@@ -51,7 +52,7 @@ theorem UProj.comp {g : ∀ a, Y a → Z a} (hg : UProj e g) (hf : UProj e f) : 
   refine ⟨fun a k => Sum.elim (w a) .inr (v a k),
     hv.sumElim (PTime.substAlong (f := w) hw _ (ptree_ext.pull _ ptree_ext) .var) PTime.var.inr, fun a x k => ?_⟩
   rw [eq]
-  dsimp only
+  dsimp -failIfUnchanged only
   cases v a k with
   | inl j => exact eq' a x j
   | inr c => rfl

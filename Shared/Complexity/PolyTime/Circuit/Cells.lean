@@ -1,6 +1,7 @@
 module
 public import Shared.Complexity.PolyTime.Circuit.GateGraph
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! For a computation on a row of cells that follows a local rule, the tableau is a circuit that can be
@@ -83,7 +84,7 @@ theorem LocalStep.hasUGates (h : LocalStep cell step D) {F : Set V} (fin : F.Fin
     ⟨fun g => test g.2 (cell (step^[T a - g.1.1] (c a x)) g.1.2), fun g => ?_, out a x⟩⟩
   · by_cases lt : g.1.1.val < T a <;> simp only [N, lt, dite_true, dite_false] at e
     · cases e
-      dsimp only
+      dsimp -failIfUnchanged only
       omega
     · rcases w : (W a).getD g.1.2 (.inr 0) with i | z <;> rw [w] at e <;> cases e
   · by_cases lt : g.1.1.val < T a <;> simp only [N, lt, dite_true, dite_false, ite_true, ite_false]
@@ -92,7 +93,7 @@ theorem LocalStep.hasUGates (h : LocalStep cell step D) {F : Set V} (fin : F.Fin
     · rw [show T a - g.1.1 = 0 by omega, Function.iterate_zero_apply, start]
       by_cases inside : g.1.2.val < (W a).length
       · simp only [first, inside, decide_true, Bool.cond_true, List.getElem?_eq_getElem inside,
-          List.getD_eq_getElem _ _ inside]
+          ← List.getElem_eq_getD (h := inside)]
         rcases (W a)[g.1.2.val] with i | z <;> rfl
       · simp only [first, inside, decide_false, Bool.cond_false, List.getElem?_eq_none (not_lt.1 inside)]
         rfl

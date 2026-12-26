@@ -1,6 +1,7 @@
 module
 public import FE.TopologyBounds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single pair of gate generators for all polynomial ranges. Neither

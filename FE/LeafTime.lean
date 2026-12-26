@@ -1,6 +1,7 @@
 module
 public import FE.StreamTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The tree traversal, label masks, garbling coins and all row pads use

@@ -3,6 +3,7 @@ public import Foundations.Bits.Linear
 public import Foundations.PolyTime.Bits.Space
 public import Foundations.PolyTime.Search.Solve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Linear maps between spaces of bit strings; the images of the unit vectors serve as the code. -/

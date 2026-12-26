@@ -2,6 +2,7 @@ module
 public import FE.UniformTopology
 public import FE.SharedCircuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A public topology with two secret filling modes. All filling

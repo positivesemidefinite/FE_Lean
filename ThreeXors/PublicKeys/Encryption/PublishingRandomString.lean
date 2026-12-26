@@ -4,6 +4,7 @@ public import ThreeXors.PublicKeys.Encryption.LengtheningKeysAndCiphertexts
 public import ThreeXors.PublicKeys.Encryption.RandomMemberOfFamily
 public import Foundations.PolyTime.Bits.Padding
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Publishing a random string

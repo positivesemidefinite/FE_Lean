@@ -2,6 +2,7 @@ module
 public import FE.Base
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Defines codable properties of families of states, which hold exactly when small codes of the states are

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.EntriesAndParts
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.WeightedIdentity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The revealed tables are sums of outputs of bundles

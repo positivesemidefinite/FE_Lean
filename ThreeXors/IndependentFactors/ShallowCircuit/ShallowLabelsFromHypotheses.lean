@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.ShallowCircuit.EncryptingUnderLabelPa
 public import ThreeXors.IndependentFactors.ShallowCircuit.LabelsOfSmallDepth
 public import ThreeXors.ThreeObjects.MatrixAndFunction.FunctionAndHintHypotheses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Shallow labels and the selection of tables, at given levels of security

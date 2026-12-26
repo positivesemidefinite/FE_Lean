@@ -24,6 +24,7 @@ public import Foundations.Prob.Predict
 public import Foundations.Prob.Sample
 public import Foundations.Prob.Transpose
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Two side conditions of the reductions

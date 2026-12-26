@@ -1,6 +1,7 @@
 module
 public import ThreeXors.GeneralTheorem.Parameters.EncryptionFromTwoScales
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption from an encoding and a generator

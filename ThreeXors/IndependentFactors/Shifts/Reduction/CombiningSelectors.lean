@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ValidErrorTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Combining two juntas

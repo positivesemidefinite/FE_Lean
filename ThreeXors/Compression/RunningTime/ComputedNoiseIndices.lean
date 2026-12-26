@@ -6,6 +6,7 @@ public import Foundations.PolyTime.Bits.Renaming
 public import Foundations.PolyTime.Bits.Spanned
 public import Foundations.PolyTime.Circuit.Sized
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computable noise specifications

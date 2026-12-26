@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.CircuitForOneEntry
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A tail bound for events of different probabilities
@@ -40,7 +41,7 @@ theorem chern {ι Ω : Type} [Fintype ι] [Fintype Ω] [Nonempty Ω] (E : ι →
   have moment : ((unif (ι → Ω)).ex fun ω => ∏ i, φ i (ω i)) ≤ 1 / 2 ^ (T + t) :=
     calc ((unif (ι → Ω)).ex fun ω => ∏ i, φ i (ω i)) = ∏ i, (unif Ω).ex (φ i) := ex_unif_prod (Ω := fun _ : ι => Ω) φ
       _ ≤ ∏ i, Real.exp (-(#(univ.filter (E i)) / (2 * Fintype.card Ω))) :=
-          prod_le_prod (fun i _ => Law.ex_nonneg _ _ (nonneg i)) fun i _ => factor i
+          prod_le_prod₀ (fun i _ => Law.ex_nonneg _ _ (nonneg i)) fun i _ => factor i
       _ ≤ Real.exp (-(T + t : ℕ)) := by
           rw [← Real.exp_sum, Real.exp_le_exp, sum_neg_distrib, neg_le_neg_iff, ← sum_div,
             le_div_iff₀ (by positivity), mul_comm]

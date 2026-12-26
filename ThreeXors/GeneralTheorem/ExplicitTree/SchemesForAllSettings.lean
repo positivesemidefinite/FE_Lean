@@ -4,6 +4,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.ObfuscationFromCompression
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.GeneralTheorem.Parameters.ObfuscationFromTwoScales
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Schemes and obfuscators for all settings
@@ -54,13 +55,13 @@ theorem engSt (P : TwoScalesForAllSettings) : GeneralSchemesExist := by
       enc (φ x) (ℓ (φ x)) (pos x) (rare _) (fun y => le_trans (Nat.add_le_add_left (Nat.two_pow_pos _) _) (big y))
       fun y h => let ⟨long_seed, correct, cost_pos, saves, _⟩ := good ⟨⟨φ x, y⟩, h⟩
         ⟨(less (Nat.two_pow_pos _) (by omega)).trans (few y h), long_seed, correct, cost_pos, saves⟩
-    refine ⟨right.trans (four_parts_le (by dsimp only; omega)), fun β hyp τ _ A₁ A₂ q₁ q₂ => ?_⟩
+    refine ⟨right.trans (four_parts_le (by dsimp -failIfUnchanged only; omega)), fun β hyp τ _ A₁ A₂ q₁ q₂ => ?_⟩
     obtain ⟨fine, hβ⟩ := lev β hyp
     refine (safe (L (φ x)) β (le_trans (Nat.mul_le_mul (by omega) (by omega)) level)
       (fun y h => (good ⟨⟨φ x, y⟩, h⟩).2.2.2.2 fine) τ A₁ A₂ q₁ q₂).trans ?_
     have := four_parts_le (J := J (φ x)) (x := 2 ^ x.1.2.2 + 1) (by omega)
     have : (0 : ℝ) ≤ 1 / 2 ^ J (φ x) := by positivity
-    dsimp only
+    dsimp -failIfUnchanged only
     linarith
   -- Obfuscation. Most strings are good for whatever security X and G have.
   · obtain ⟨hJ', -, level, big, few, lev⟩ := facts x

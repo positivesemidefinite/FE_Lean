@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Share.StagesAlongLevels
 public import ThreeXors.ThinTables.Windows.StocksOfLiterals
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Large windows, pools and sign patterns

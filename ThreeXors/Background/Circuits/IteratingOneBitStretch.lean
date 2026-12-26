@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Background.Circuits.GeneratorWithPublicCoins
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Stretching a generator that has public coins

@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Prob.Hiding
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Hybrids in the order of a rank

@@ -3,6 +3,7 @@ public import Foundations.PolyTime.Bits.Linear
 public import Foundations.PolyTime.Search.Kernel
 public import Foundations.PolyTime.Search.Numbering
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Subspaces presented by a computed list of generators, possibly too large for their elements to be listed. -/

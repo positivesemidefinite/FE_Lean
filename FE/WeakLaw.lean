@@ -1,6 +1,7 @@
 module
 public import FE.WeakCode
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Mask the binary secret by a fresh common key. All the exposed

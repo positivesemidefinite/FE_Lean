@@ -2,6 +2,7 @@ module
 public import FE.Indexed
 public import FE.LeafTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Addressed inner pads. A path has precisely the ceiling of the

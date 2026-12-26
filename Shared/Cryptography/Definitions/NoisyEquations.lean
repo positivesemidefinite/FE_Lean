@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import Shared.Algebra.Hamming
 public import Shared.Cryptography.Definitions.Attackers
 @[expose] public section
@@ -15,21 +16,11 @@ noncomputable section
 namespace Cryptography
 open Complexity Matrix
 
-/-- Noisy linear equations over `R`, indexed by `ι`, in unknowns indexed by `κ`. The three parts are independent. -/
-structure NoisyEquations (R ι κ : Type) where
-  matrix : Law (Matrix ι κ R)
-  secret : Law (κ → R)
-  error : Law (ι → R)
 
 namespace NoisyEquations
 variable {R ι κ : Type} [Semiring R] [Fintype κ] (P : NoisyEquations R ι κ)
 
-/-- The instance `(A, A s + e)`, together with its secret `s`. -/
-def planted : Law ((Matrix ι κ R × (ι → R)) × (κ → R)) :=
-  P.matrix.bind fun A => P.secret.bind fun s => P.error.map fun e => ((A, A *ᵥ s + e), s)
 
-/-- The instance alone. -/
-def sample : Law (Matrix ι κ R × (ι → R)) := P.planted.map Prod.fst
 
 variable [Finite ι] [Bits R]
 
@@ -37,18 +28,12 @@ variable [Finite ι] [Bits R]
 there are enough equations to determine the secret. -/
 def SearchHard (S : ℕ) (ε : ℝ) : Prop := Unpredictable P.planted S ε
 
-/-- No circuit of size `S` tells `(A, A s + e)` from `(A, u)`, for uniform `u`, with advantage above `ε`. This is a computational
-claim only if there are enough equations and the errors are far from uniform. -/
-def DecisionHard [Finite R] (S : ℕ) (ε : ℝ) : Prop := P.sample ≈[S, ε] P.matrix.prod (unif (ι → R))
 
 end NoisyEquations
 
 /-- Learning parity with noise: `k` unknowns, `m` equations and the noise rate `η`, which is cut off at 0 and 1. -/
 def lpn (k m : ℕ) (η : ℝ) : NoisyEquations F2 (Fin m) (Fin k) := ⟨unif _, unif _, bernoulliBits (Fin m) η⟩
 
-/-- Learning with errors modulo `q`: `k` unknowns, `m` equations and independent errors drawn from `χ`. -/
-def lwe (q : ℕ) [NeZero q] (k m : ℕ) (χ : Law (ZMod q)) : NoisyEquations (ZMod q) (Fin m) (Fin k) :=
-  ⟨unif _, unif _, χ.iid (Fin m)⟩
 
 /-- A uniform string of length `n` with exactly `w` ones. This needs `w ≤ n`; otherwise the string is just uniform. -/
 def fixedWeight (n w : ℕ) : Law (Str n) := (unif (Str n)).cond (hammingNorm · = w)

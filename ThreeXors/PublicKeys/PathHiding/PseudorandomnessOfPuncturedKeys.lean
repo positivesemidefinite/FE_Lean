@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.PathHiding.TreePrograms
 public import Foundations.Prob.Beside
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The co-path of a pseudorandom tree

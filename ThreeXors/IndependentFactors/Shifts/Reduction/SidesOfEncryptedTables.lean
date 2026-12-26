@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.TablesBlindToWind
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NoiseProductsOfBatches
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The tables of a leaf are blind to its window (Lemma 26.45) -/

@@ -2,6 +2,7 @@ module
 public import Shared.Complexity.PolyTime.Circuit.Cells
 public import Shared.Complexity.PolyTime.Machine.Stacks
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 noncomputable section

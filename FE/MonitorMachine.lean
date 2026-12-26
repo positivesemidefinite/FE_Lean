@@ -2,6 +2,7 @@ module
 public import FE.PairTests
 public import FE.Observer
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The adaptive controller chooses its own challenge. Retain each

@@ -1,6 +1,7 @@
 module
 public import FE.SendTest
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! No exponent depends on the circuit, public key, random tape or

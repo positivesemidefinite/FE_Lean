@@ -1,6 +1,7 @@
 module
 public import FE.LiteralFits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Every controller test at the hardness bound. Uniform printing covers

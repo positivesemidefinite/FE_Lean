@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.Splitting.SplittingWithMovingWindows
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Splitting a two-part form

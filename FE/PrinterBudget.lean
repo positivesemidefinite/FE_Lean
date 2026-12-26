@@ -2,6 +2,7 @@ module
 public import FE.SharedPrint
 public import FE.ItemCompiler
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! All item printers fit in the reduction's budget. Only the single

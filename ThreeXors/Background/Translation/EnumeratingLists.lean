@@ -7,6 +7,7 @@ public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Characters
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Lists of outcomes and uniform distributions
@@ -120,7 +121,6 @@ theorem ind_iff [Finite Ω] [Nonempty Ω] [Finite Ω'] [Nonempty Ω'] {ι : Type
           |((law fun ω => X (f ω)).pr fun a => D a = 1) - (law fun ω => Y (g ω)).pr fun a => D a = 1| ≤ ε := by
     rw [pr_law, pr_law, ← h.prob fun a => D (X a) = 1, ← h'.prob fun a => D (Y a) = 1, ← Rat.cast_sub, ← Rat.cast_abs,
       Rat.cast_le, abs_le']
-    rfl
   exact ⟨fun H D hD => (key D).1 (H (fun z _ => D z) (hasCircuit (hasCircuit_unit_iff.2 hD))),
     fun H A hA => (key fun z => A z ()).2 (H _ (hasCircuit_unit_iff.1 (hasCircuit_iff.2 (circ_iff.1 hA))))⟩
 

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.GeneralTheorem.ExplicitTree.LargeIntersections
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the tree and drawing its set system

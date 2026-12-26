@@ -2,6 +2,7 @@ module
 public import FE.PadBridge
 public import FE.Reserve
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Quantitative estimates for the long list and modular-pad reductions.
@@ -52,7 +53,7 @@ def coeff (d : ℕ) :=
 
 theorem coeff_poly : PolyBounded coeff := by
   unfold coeff extra work gate price samples ell
-  dsimp only
+  dsimp -failIfUnchanged only
   fun_prop
 
 theorem room (m : samples d = p+1) (hq : modulus d = d^8)
@@ -81,7 +82,7 @@ theorem loss_bound (big : 8 ≤ B) (hd : B ≤ d) (he : 0 < ell d)
   let t := (2:ℝ)^(B/16)
   have ht : 1 ≤ t := one_le_pow₀ (by norm_num)
   have h₁ : (samples d:ℝ) ≤ t := by
-    unfold t; exact_mod_cast (show samples d ≤ coeff d by unfold coeff; dsimp only; omega).trans hc
+    unfold t; exact_mod_cast (show samples d ≤ coeff d by unfold coeff; dsimp -failIfUnchanged only; omega).trans hc
   have h₂ : (r:ℝ) ≤ t := by unfold t; exact_mod_cast hr
   have e (k) (hk : B ≤ k) : 1/(2:ℝ)^k ≤ 1/(2:ℝ)^B :=
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ (by norm_num) hk)

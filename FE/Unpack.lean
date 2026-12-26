@@ -1,6 +1,7 @@
 module
 public import FE.Long
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Wiring fixed-width roots into the long generator costs zero gates.

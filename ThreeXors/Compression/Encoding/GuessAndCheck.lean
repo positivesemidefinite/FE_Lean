@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Encoding.NoiseSystemRequirements
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Guess and check

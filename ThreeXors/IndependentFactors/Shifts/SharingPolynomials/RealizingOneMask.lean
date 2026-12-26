@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.MonomialsOfRows
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.OneSideHidesCofactor
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Realizing one step

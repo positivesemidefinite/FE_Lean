@@ -59,7 +59,7 @@ theorem BTime.of_sub (hm : BTime e m) (hn : BTime e n) (h : ∀ a, x a = m a - n
 @[ptime] theorem BTime.emodInt (hx : BTime e x) (hy : BTime e y) : BTime e fun a => x a % y a := by
   refine BTime.congr (f := fun a => if y a = 0 then x a else
     (((x a + (x a).natAbs * (y a).natAbs).toNat % (y a).natAbs : ℕ) : ℤ)) (by polytime) fun a => ?_
-  dsimp only; split
+  dsimp -failIfUnchanged only; split
   · simp [*]
   · have : ((x a).natAbs : ℤ) ≤ (x a).natAbs * (y a).natAbs := le_mul_of_one_le_right (by omega) (by omega)
     rw [Int.natCast_mod, Int.toNat_of_nonneg (by omega), Int.add_mul_emod_self_right, Int.natCast_natAbs, Int.emod_abs]
@@ -76,7 +76,7 @@ variable {f : ∀ a, ι a → ℤ}
     BTime e fun a => ((l a).map (f a)).sum := by
   refine .of_sub (.listSumNat (f := fun a i => (f a i).toNat) hl hf.toNat)
     (.listSumNat (f := fun a i => (-f a i).toNat) hl hf.negInt.toNat) fun a => ?_
-  dsimp only; induction l a with
+  dsimp -failIfUnchanged only; induction l a with
   | nil => rfl
   | cons z l ih =>
     simp only [List.map_cons, List.sum_cons]
@@ -85,7 +85,7 @@ variable {f : ∀ a, ι a → ℤ}
     BTime e fun a => ((l a).map (f a)).prod := by
   refine BTime.congr (f := fun a => (if (l a).countP (fun i => decide (f a i < 0)) % 2 = 0 then 1 else -1) *
     ((((l a).map fun i => (f a i).natAbs).prod : ℕ) : ℤ)) (by polytime) fun a => ?_
-  dsimp only; induction l a with
+  dsimp -failIfUnchanged only; induction l a with
   | nil => rfl
   | cons i l ih =>
     simp only [List.map_cons, List.prod_cons, ih, List.countP_cons, Int.natCast_mul, Int.natCast_natAbs, decide_eq_true_eq]
@@ -159,7 +159,7 @@ variable {f : ∀ a, ι a → ℚ}
     BTime e fun a => ((l a).map (f a)).prod := by
   refine .of_div (.listProdInt (f := fun a i => (f a i).num) hl hf.ratNum)
     (.listProdNat (f := fun a i => (f a i).den) hl hf.ratDen) fun a => ?_
-  dsimp only; induction l a with
+  dsimp -failIfUnchanged only; induction l a with
   | nil => simp
   | cons i l ih =>
     simp only [List.map_cons, List.prod_cons]
@@ -173,7 +173,7 @@ variable {f : ∀ a, ι a → ℚ}
   refine .of_div (x := fun a => ((l a).map fun i => (f a i).num * (D a / (f a i).den : ℕ)).sum) (by polytime) hD fun a => ?_
   obtain ⟨ne, dvd⟩ := h a
   rw [eq_div_iff (Nat.cast_ne_zero.2 ne)]
-  dsimp only; generalize l a = l, D a = D at dvd
+  dsimp -failIfUnchanged only; generalize l a = l, D a = D at dvd
   induction l with
   | nil => simp
   | cons i l ih =>

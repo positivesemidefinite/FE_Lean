@@ -89,7 +89,7 @@ theorem exists_monic_generator {K : Type u} [Field K] (I : Ideal K[X]) {p : K[X]
 
 theorem monic_X_pow_sub_X {K : Type u} [Field K] {q : ℕ} (h : 1 < q) :
     (X ^ q - X : K[X]).Monic ∧ (X ^ q - X : K[X]).natDegree = q :=
-  ⟨monic_X_pow_sub (degree_X.trans_lt (Nat.one_lt_cast.2 h)), FiniteField.X_pow_card_sub_X_natDegree_eq K h⟩
+  ⟨monic_X_pow_sub (degree_X.trans_lt (Nat.one_lt_cast.2 h)), FiniteField.X_pow_card_sub_X_natDegree_eq h⟩
 
 end Polynomial
 
@@ -202,12 +202,12 @@ theorem Nat.four_pow_le_pow_card_primes {n r : ℕ} (hn : 3 ≤ n) (hr : 2 * n <
       (bound.trans_lt (hr.trans_le (Nat.pow_le_pow_left large 2)))
     rw [if_neg mem, if_pos small, one_mul, show (centralBinom n).factorization p = 1 by omega, pow_one]
   have upper : centralBinom n ≤ (2 * n) ^ (r + #S) * 4 ^ (2 * n / 3) := by
-    refine (prod_factorization_pow_eq_self (centralBinom_ne_zero n)).ge.trans ((prod_le_prod (fun _ _ => Nat.zero_le _) factor).trans ?_)
+    refine (prod_factorization_pow_eq_self (centralBinom_ne_zero n)).ge.trans ((prod_le_prod₀ (fun _ _ => Nat.zero_le _) factor).trans ?_)
     rw [prod_mul_distrib, prod_ite_mem, prod_const, ← prod_filter]
     refine Nat.mul_le_mul (Nat.pow_le_pow_right (by omega) ?_) (le_trans ?_ (primorial_le_four_pow _))
     · exact (card_le_card inter_subset_right).trans
         ((card_union_le _ _).trans (Nat.add_le_add (by simp) Finset.card_image_le))
-    · refine prod_le_prod_of_subset_of_one_le (fun p hp => ?_) (fun _ _ => Nat.zero_le _) fun p hp _ => (mem_filter.1 hp).2.pos
+    · refine prod_le_prod_of_subset_of_one_le₀ (fun p hp => ?_) (fun _ _ => Nat.zero_le _) fun p hp _ => (mem_filter.1 hp).2.pos
       rw [mem_filter] at hp ⊢
       exact ⟨mem_range_succ_iff.2 hp.2, prime_of_mem_primeFactors hp.1⟩
   refine Nat.le_of_mul_le_mul_right ?_ (show 0 < 4 ^ (2 * n / 3) by positivity)

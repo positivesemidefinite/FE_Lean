@@ -7,6 +7,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.WindowsOfPlantedTabl
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.NormalFormIdentity
 public import ThreeXors.IndependentFactors.Shifts.Windows.WindowsOfPostedFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The messages of the root bundles

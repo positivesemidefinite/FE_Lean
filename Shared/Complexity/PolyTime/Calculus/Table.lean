@@ -103,7 +103,7 @@ theorem PTime.exists_preimage (hc : PTime e c) (inj : ∀ a, Function.Injective 
   classical
   have := hc.listed
   refine ⟨fun a k => (Complexity.allOf (ι a)).find? fun i => Decidable.decide (c a i = k), by ptime, fun a k γ f g => ?_⟩
-  dsimp only
+  dsimp -failIfUnchanged only
   cases h : (Complexity.allOf (ι a)).find? fun i => Decidable.decide (c a i = k) with
   | none => exact Function.extend_apply' _ _ _ (by simpa using h)
   | some i =>

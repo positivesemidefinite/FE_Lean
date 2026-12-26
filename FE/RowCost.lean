@@ -1,6 +1,7 @@
 module
 public import FE.Indexed
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single garbled row is computed from its two predecessors and one

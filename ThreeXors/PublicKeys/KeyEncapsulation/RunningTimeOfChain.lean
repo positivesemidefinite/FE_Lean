@@ -4,6 +4,7 @@ public import ThreeXors.PublicKeys.KeyEncapsulation.ChainOfPrograms
 public import ThreeXors.PublicKeys.PathHiding.PolynomialTimeTreePrograms
 public import Foundations.PolyTime.Bits.Resize
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The running time of the chain

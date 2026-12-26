@@ -2,6 +2,7 @@ module
 public import FE.Unpack
 public import Shared.Complexity.PolyTime.Bits.Space
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Address a bit by its index in the canonical ordering of the positions.

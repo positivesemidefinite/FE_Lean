@@ -4,6 +4,7 @@ public import ThreeXors.Definitions
 public import Shared.Complexity.Bits.Projection
 public import Shared.Complexity.PolyTime.Calculus.Types
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Descriptions as strings

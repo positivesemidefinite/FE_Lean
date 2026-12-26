@@ -3,6 +3,7 @@ public import FE.Base
 public import ThreeXors.Pads.Splitting.ProductsOfComputedFactors
 public import Foundations.Circuit.Boolean
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Extra summands and factors

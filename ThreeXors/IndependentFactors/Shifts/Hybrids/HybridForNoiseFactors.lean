@@ -6,6 +6,7 @@ public import ThreeXors.IndependentFactors.Shifts.Hybrids.WireValuesFromKeys
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ShownTablesLookUniform
 public import ThreeXors.IndependentFactors.Shifts.Reduction.SidesOfEncryptedTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The hybrid for the noise factors

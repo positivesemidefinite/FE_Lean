@@ -4,6 +4,7 @@ public import ThreeXors.ThinTables.Tables.SubspacesAndPublicSeeds
 public import Foundations.Math.Growth
 public import Foundations.Math.Span
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sums of few spaces of blind tables

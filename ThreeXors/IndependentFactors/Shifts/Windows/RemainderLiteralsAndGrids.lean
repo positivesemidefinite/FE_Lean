@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NoiseProductsOfBatches
 public import ThreeXors.IndependentFactors.Shifts.Windows.RemainderWindowsAndClasses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Recognizing remainder pairs and regular multidegrees

@@ -2,6 +2,7 @@ module
 public import FE.ParseTables
 public import Shared.Complexity.PolyTime.Circuit.Gates
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A total left inverse of the archive's circuit encoding. The arities

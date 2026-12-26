@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.RevealedTablesFromKeys
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NoiseProductsOfBatches
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The order of the hybrids
@@ -116,7 +117,7 @@ theorem le_rootRank {u : Use S.toSetting} (stage : IsStage u.chain u.level) {r :
   -- The roots of the other gadgets belong to earlier passes.
   case cp =>
     have := earlier h
-    dsimp only at *; split_ifs <;> omega
+    dsimp -failIfUnchanged only at *; split_ifs <;> omega
   case ren | nrm | shr => exact (earlier h).trans (Nat.le_add_right ..)
   -- The copies of the frames and the shift come after all levels.
   all_goals omega

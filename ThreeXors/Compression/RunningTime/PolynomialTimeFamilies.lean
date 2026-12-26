@@ -6,6 +6,7 @@ public import ThreeXors.PublicKeys.Encryption.SchemesAndEncapsulations
 public import Foundations.PolyTime.Circuit.Sized
 public import Foundations.PolyTime.Program.Vector
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computable families of schemes

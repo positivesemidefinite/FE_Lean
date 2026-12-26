@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Encoding.GuessAndCheck
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Changing the input at one point

@@ -2,6 +2,7 @@ module
 public import FE.NetTime
 public import FE.LeafTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two dummy inputs and the shifted gates are generated directly

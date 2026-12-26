@@ -6,6 +6,7 @@ public import ThreeXors.Pads.TwoPartDecomposition.FunctionsOfView
 public import ThreeXors.Pads.TwoPartDecomposition.MasksAndLookupMatrices
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A referee and players
@@ -426,7 +427,7 @@ theorem distributed_phase [Fintype I] [Fintype J] [Fintype K] [Fintype L] {h l r
   refine Distributed.mono (geometric_induction (c := 1) (M := r + h * l) (θ := (h + 1) * (T / a)) hh
     (P := fun r d => Distributed B B' ρ r T (max ((h + 1) * (T / a)) d)) (fun r' hr' x hx => ?_)
     (fun r' d _ hr' => distributed_use_player hB' hT ha (by omega)) hT (by omega)) le_rfl le_rfl (le_max_right _ _)
-  dsimp only; rw [max_eq_left hx]
+  dsimp -failIfUnchanged only; rw [max_eq_left hx]
   exact distributed_use_referee hB ((hMM.trans hT).trans (Nat.mul_le_mul_left _
       ((Nat.le_mul_of_pos_left _ (Nat.succ_pos h)).trans (le_max_right _ _)))) hN (le_max_left _ _) (le_max_right _ _)
     (H.mono hr' (phase_bound (Nat.mul_div_le T a)) le_rfl)

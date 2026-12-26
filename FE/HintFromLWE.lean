@@ -1,6 +1,7 @@
 module
 public import FE.HintSecurity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The two uses of the hint condition in Section 3.3 require only

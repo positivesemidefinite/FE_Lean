@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.StateOfProduct
 public import ThreeXors.IndependentFactors.Shifts.Reduction.WindowsOfPlantedTables
 public import ThreeXors.IndependentFactors.Shifts.Windows.UnknownValuesInWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Induced and initial terms are cancellable

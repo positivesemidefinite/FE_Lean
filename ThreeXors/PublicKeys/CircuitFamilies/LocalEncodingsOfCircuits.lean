@@ -3,6 +3,7 @@ public import ThreeXors.Background.Garbling.CostOfChainGarbling
 public import ThreeXors.PublicKeys.CompressingObfuscator.WiresOfLocalEncoding
 public import ThreeXors.PublicKeys.PathHiding.EncodingsOfAllPrograms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Local encodings of circuits

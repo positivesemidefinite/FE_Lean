@@ -4,6 +4,7 @@ public import FE.DirectJobTime
 public import FE.MethodTime
 public import FE.Instantiate
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 /-! The cutoff and the public gate count determine which compiler to
 use. The choice is independent of every filling and of the observer. -/

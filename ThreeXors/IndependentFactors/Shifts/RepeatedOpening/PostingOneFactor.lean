@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.ExpansionInDescendants
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Posting one factor

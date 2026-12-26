@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.ValidGrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Intersections of grids
@@ -125,7 +126,7 @@ theorem exists_term_of_full {G : Finset (Grid p Nd C)} (valid : ∀ x ∈ G, L.V
         exact ((valid x hx).fresh f _).noClash l hl l' hl' e
       -- Each has the color of its pass or is a mark of its grade. The choice of the passes leaves only the case of two
       -- marks, and marks never conflict.
-      dsimp only at a a'
+      dsimp -failIfUnchanged only at a a'
       rcases a with a | a | ⟨-, rfl, mark, a⟩ <;> (try omega) <;>
         rcases a' with a' | a' | ⟨-, rfl, mark', a'⟩ <;> (try omega) <;>
         simp only [a, a', Option.some.injEq, Prod.mk.injEq, true_and] at col

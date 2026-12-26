@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThinTables.RunningTime.ComputingSetSystems
 public import Foundations.PolyTime.Bits.Spanned
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing spanning sets of thin codes

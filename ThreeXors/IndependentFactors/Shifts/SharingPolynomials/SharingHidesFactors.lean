@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.IdentityOfSharing
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.SumsOfPseudorandomTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The sharing hides the factors

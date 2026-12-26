@@ -92,7 +92,7 @@ theorem inW_threshold {ι : Type} [Fintype ι] {k e : ℕ} (hk : Fintype.card ι
     refine (Finset.sum_of_injOn u u.injective.injOn (by simp) (fun p _ hp => ?_) fun i _ => ?_).symm
     · exact Function.extend_apply' _ _ _ fun ⟨i, hi⟩ => hp ⟨i, by simp, hi⟩
     · simp only [summand, u.injective.extend_apply]
-  rw [total]; dsimp only; rw [ ZMod.val_natCast_of_lt (Nat.lt_succ_of_le ((Finset.card_le_univ _).trans hk)), threshold]
+  rw [total]; dsimp -failIfUnchanged only; rw [ ZMod.val_natCast_of_lt (Nat.lt_succ_of_le ((Finset.card_le_univ _).trans hk)), threshold]
 
 /-- TC0 is contained in W: a gate adds `k` binary numbers, and this is repeated `e` times. -/
 theorem HasThr.inW {f : α → β} (h : HasThr f d s) {k e : ℕ} (hk : s ≤ k ^ e) (hm : k * (Nat.log 2 (k ^ e) + 1) ≤ m)
@@ -104,7 +104,7 @@ theorem HasThr.inW {f : α → β} (h : HasThr f d s) {k e : ℕ} (hk : s ≤ k 
           (f := fun (y : κ → F2) l => y (w i l)) (by fun_prop)
       have both := (IsAffine.id.inW (n := 0)).prodMk gates
       rw [zero_add, Fintype.card_fin] at both
-      dsimp only; rw [Nat.succ_mul, Nat.add_comm]
+      dsimp -failIfUnchanged only; rw [Nat.succ_mul, Nat.add_comm]
       exact hπ.isAffine.comp_inW (both.comp ha)
   obtain ⟨S, hS, hf⟩ := key
   exact ⟨S, hS, fun j => hf ⟨j, ()⟩⟩

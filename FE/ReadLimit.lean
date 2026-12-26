@@ -1,6 +1,7 @@
 module
 public import FE.ReadItems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bound on the gate count of each expanded sender. -/

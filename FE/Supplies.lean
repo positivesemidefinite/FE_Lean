@@ -2,6 +2,7 @@ module
 public import FE.Unpack
 public import FE.Composition
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Instantiation of all generator hypotheses by two instances of the

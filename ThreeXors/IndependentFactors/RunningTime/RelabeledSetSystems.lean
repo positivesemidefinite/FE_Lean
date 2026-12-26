@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.RunningTime.GridsAndAtoms
 public import ThreeXors.ThinTables.Windows.RelabelingSetSystems
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing relabeled set systems

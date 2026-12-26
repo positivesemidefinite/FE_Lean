@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.ErrorTermNormalForm
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity of the normal form
@@ -104,7 +105,7 @@ theorem exists_term_of_foreign_root {d d' : Dbt} (ne : d' ≠ d) (τ : Choice Po
     (τ.1 j).elim (σ.meet (h.2 j).1) (fun ty => (ν.ren j).left (ν.sets.cell d' j) (ν.sets.word d') ty (h.2 j).2) ∩
       (τ.1 j).elim .univ fun ty => (ν.ren j).right (ν.sets.cell d j) (ν.sets.word d) ty (n j))
     (fun j _ => by
-      dsimp only; cases τ.1 j with
+      dsimp -failIfUnchanged only; cases τ.1 j with
       | none => exact ⟨_, (h.2 j).1.2, by simp⟩
       | some ty =>
         exact (ν.ren j).distinct.inside_left_inter_right (fun e => ne (ν.good.word (congrArg Prod.snd e)))
@@ -166,7 +167,7 @@ theorem msg_mem_win (hA : ∀ d, A d ∈ F.symbols.Mon (ν.sets.Y d ∪ ν.sets.
           (Finset.inter_subset_right.trans (Finset.subset_of_le <| Finset.inf_le (Finset.mem_univ j))))
     exact ⟨_, _, ⟨⟨⟨y, hy⟩, h⟩, t₁, ht₁, t₀, rfl, rfl, rfl, small⟩, this, by grind⟩
   -- The factor at an index is a remainder Ξ or a left factor π, and Theorem 23.20 describes both.
-  · dsimp only; cases hj : o.2.1 j with
+  · dsimp -failIfUnchanged only; cases hj : o.2.1 j with
     | none =>
       refine Symbols.span_le_span ?_ (ν.xi_mem _ j)
       rintro _ _ t ⟨rfl, e, θ, hθ, rfl, ht⟩

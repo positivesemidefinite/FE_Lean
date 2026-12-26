@@ -5,6 +5,7 @@ public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PredictingOneSumm
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.VotingForKeyBits
 public import Foundations.Prob.Characters
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Candidate keys from a distinguisher

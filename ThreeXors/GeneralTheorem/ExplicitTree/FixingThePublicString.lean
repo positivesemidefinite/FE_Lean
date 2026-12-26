@@ -3,6 +3,7 @@ public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.GeneralTheorem.Parameters.EncryptionAndObfuscation
 public import ThreeXors.PublicKeys.CircuitFamilies.ObfuscatorsWithSecurityMargin
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Fixing a good common random string

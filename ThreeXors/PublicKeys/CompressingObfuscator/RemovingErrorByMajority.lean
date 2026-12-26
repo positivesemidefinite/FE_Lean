@@ -5,6 +5,7 @@ public import Foundations.Circuit.MajoritySize
 public import Foundations.Prob.ShiftedCopies
 public import Foundations.Prob.Stream
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Removing the error

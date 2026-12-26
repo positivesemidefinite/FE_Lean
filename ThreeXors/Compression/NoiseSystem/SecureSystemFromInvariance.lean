@@ -3,6 +3,7 @@ public import ThreeXors.Compression.RunningTime.AssemblingComputedNoiseSystems
 public import ThreeXors.Compression.RunningTime.BaseDataOfNoise
 public import ThreeXors.Compression.RunningTime.WindowsOfNoiseSpaces
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A computable noise system from invariance under shifts

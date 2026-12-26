@@ -1,6 +1,7 @@
 module
 public import FE.RandomTests
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A clocked chain of random transitions uses one independent block of

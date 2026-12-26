@@ -3,6 +3,7 @@ public import Foundations.Math.Counting
 public import Foundations.Math.Hasse
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Strings as polynomials

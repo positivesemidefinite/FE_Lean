@@ -2,6 +2,7 @@ module
 public import FE.StateWires
 public import FE.DynamicSecurity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The stream underlying every request is fixed before the observer,

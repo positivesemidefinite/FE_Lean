@@ -58,7 +58,7 @@ theorem PFrom.step {c : ∀ p : Σ a, D a, Y p.1} (hy : PTime e y)
     choose d hd using ex
     refine PTree.congr (h.pull (fun p => ⟨⟨p.1.1, d p⟩, hd p⟩) (PTree.self.node ?_)) fun p =>
       congrArg (fun z => enc (f p.1.1 z)) (hd p)
-    exact (PTree.snd hy.restrict.restrict).congr fun p => by dsimp only; rw [hd p, hc.code]; rfl
+    exact (PTree.snd hy.restrict.restrict).congr fun p => by dsimp -failIfUnchanged only; rw [hd p, hc.code]; rfl
   · obtain ⟨⟨a, m, t, le, eq⟩, h⟩ := p
     exact ⟨m, t, le.lt_of_ne fun h' => h (by simp [eq, tagged, Tree.fst, h']), eq⟩
 

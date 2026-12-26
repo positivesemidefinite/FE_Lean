@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.NoiseProductsAndNames
 public import ThreeXors.Compression.RunningTime.ColorsAndValidGrids
 public import ThreeXors.Compression.RunningTime.ListingFeasibleSets
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computable configurations

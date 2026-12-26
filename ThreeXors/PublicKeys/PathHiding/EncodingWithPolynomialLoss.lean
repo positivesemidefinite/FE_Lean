@@ -5,6 +5,7 @@ public import ThreeXors.PublicKeys.PathHiding.HybridsAlongPath
 public import ThreeXors.PublicKeys.PathHiding.ObfuscatingNodePrograms
 public import ThreeXors.PublicKeys.PathHiding.RenamingStatesAndCoins
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Choosing the parameters
@@ -61,7 +62,7 @@ theorem exists_encoding_of_kit (hK : Kit.Computed e K) (hM : Maker.Computed e M)
     fun a => 27000 * (((K a).depth + 2) * (10 * 2 ^ (u a + w a) * T a ^ 3) + 1) * 4 ^ w a * (c a + 1) ^ 3 +
       20 * ((K a).depth + 1) ^ 2 * 2 ^ w a * (T a + 1) * (100 * 4 ^ w a * (c a + 4)), by ptime,
     fun a serves => ⟨fun x ρ z => ?_, fun S S' ε secure obf le x x' z agree => ?_⟩⟩
-  · simpa only [Encoding.recode, Equiv.symm_apply_apply] using System.read_enc (Kit.exact (fits a) serves) x _ z
+  · simpa only [Encoding.recode, Equiv.symm_apply_apply] using! System.read_enc (Kit.exact (fits a) serves) x _ z
   -- The components are secure, and so the encoding is path hiding.
   · beta_reduce at le
     have parts := Kit.secure (s' := S' + ((K a).depth + 2) * (10 * 2 ^ (u a + w a) * T a ^ 3)) (fits a) serves secure

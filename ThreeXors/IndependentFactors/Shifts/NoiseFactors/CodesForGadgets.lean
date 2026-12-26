@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.AssignmentsWithPrescribedSigns
 public import ThreeXors.IndependentFactors.CopyAndOpen.IntersectionsInCopyWindows
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.WindowsOfErrorTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Factor tools and names for a noise design

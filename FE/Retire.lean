@@ -2,6 +2,7 @@ module
 public import FE.MonomialMasks
 public import Mathlib.Combinatorics.Pigeonhole
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Adapted from BlockCiphers/SumsOfProducts/NormalForm/RefereeLemma

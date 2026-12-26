@@ -4,6 +4,7 @@ public import ThreeXors.Background.RandomizedEncodings.PolynomialTimeLocalEncodi
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.MergingOneLevel
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One digest for many pointers

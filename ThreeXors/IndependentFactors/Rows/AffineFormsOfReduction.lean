@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Rows.RowsWithRevealedFactors
 public import ThreeXors.Pads.Tree.ChoosingFamiliesOfPads
 public import Foundations.Bits.DegreeSmul
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The forms of the reduction for rows

@@ -1,6 +1,7 @@
 module
 public import FE.Printing
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A short public program returns a leaf and a validity bit. Public

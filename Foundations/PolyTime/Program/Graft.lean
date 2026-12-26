@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Program.Dag
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Gluing of uniform programs: every program in a family starts from a sum of earlier nodes. -/
@@ -160,7 +161,7 @@ private theorem UProg.graft_uNode (hq : UNode (ext e K) (fun z => q z.1 z.2) fun
   have odd (m n : ℕ) : 2 * m + 1 < 2 * n ↔ m < n := by omega
   have even (m n : ℕ) : 2 * m < 2 * n + 1 ↔ m ≤ n := by omega
   rintro a (v | k) x
-  · dsimp only; rw [Sum.elim_inl, eq, lowerSum_sum]
+  · dsimp -failIfUnchanged only; rw [Sum.elim_inl, eq, lowerSum_sum]
     simp [lowerSum, q', even]
   · rw [lowerSum_sum]
     simp [lowerSum, q', odd]

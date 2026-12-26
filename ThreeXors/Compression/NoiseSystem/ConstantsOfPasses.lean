@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.NoiseSpaces.TracksColorsAndGrids
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The constants that describe windows

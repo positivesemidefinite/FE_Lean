@@ -4,6 +4,7 @@ public import ThreeXors.Background.Translation.EnumeratingLists
 public import Bridges.ThreeXors.Circuits
 public import Shared.Probability.Part
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Three notions of indistinguishability agree

@@ -36,7 +36,7 @@ theorem indist_unifOn_messages [∀ i, LinearBits (M i)] (rk : ι → ℕ) {θ :
   classical
   have main := Indist.triangular rk (P := fun (k : ∀ i, K i) i => G i (k i) + θ k i)
     (Y := fun i => (Subtype.val : W i → M i)) (e := fun _ => ε) (s := s)
-    (fun i k k' own earlier => by dsimp only; rw [own, dep i k k' earlier]) fun i k => by
+    (fun i k k' own earlier => by dsimp -failIfUnchanged only; rw [own, dep i k k' earlier]) fun i k => by
       have same (c) : θ (Function.update k i c) i = θ k i :=
         dep i _ _ fun j hj => Function.update_of_ne (by rintro rfl; exact hj.false) ..
       have shifted := (hG i).map_shift (f := (· + θ k i)) (by fun_prop)

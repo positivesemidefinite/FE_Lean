@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.PadsAsCommonFactors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity of the symbolic sharing

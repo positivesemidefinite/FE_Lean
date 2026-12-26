@@ -5,6 +5,7 @@ public import Foundations.Bits.Strings
 public import Foundations.Prob.Hiding
 public import Foundations.Prob.Plant
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! There are 2^|L| points that vanish outside a set of coordinates L, and the indicators of agreeing with them on L

@@ -2,6 +2,7 @@ module
 public import FE.ClockedTests
 public import FE.RequestTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Exact simulation of a fixed-pair controller. Replies may depend on the

@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.CopyAndOpen.AffineMapsAndPosts
 public import ThreeXors.IndependentFactors.Share.SumsOverClasses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Openings and sharings side by side
@@ -80,7 +81,7 @@ theorem Open.Holds.glue [Fintype X] {Cell Name Comp : Type} [Fintype Cell] [Fint
     hides κ := (ν _).hides _ }⟩
   -- The cofactors lie in their spaces.
   · rintro ⟨t, l⟩
-    dsimp only
+    dsimp -failIfUnchanged only
     split_ifs with h
     · subst h
       exact (ν _).cof_mem ..
@@ -148,7 +149,7 @@ theorem Share.Holds.glue [Fintype X] {P : Pairs X} {cls : P.O → S} {σ : ∀ s
   -- The cofactors are affine and lie in their spaces.
   · split_ifs
     exacts [degLE_pi.1 (degLE_pi.1 (((M _).cof_deg _).comp_affine (affine _)) _) _, .const 0]
-  · dsimp only
+  · dsimp -failIfUnchanged only
     split_ifs
     exacts [(M _).cof_mem _ _ (valid _ hd) .., zero_mem _]
   -- Only the shares and aggregates of the origin's own class enter its identity.

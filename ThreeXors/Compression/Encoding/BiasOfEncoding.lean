@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Encoding.ChangingOnePoint
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The encoding is thin and biased

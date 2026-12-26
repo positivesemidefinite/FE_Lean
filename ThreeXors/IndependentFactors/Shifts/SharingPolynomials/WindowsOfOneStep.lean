@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Rows.RowsAndTheirWindows
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.SplitMasksAndSharings
 public import ThreeXors.Pads.Tree.ShapeOfTree
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of one step, and of the sharing

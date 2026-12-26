@@ -2,6 +2,7 @@ module
 public import Shared.Complexity.Circuit.Gates
 public import Shared.Complexity.PolyTime.Bits.Space
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Gate lists computed in polynomial time. -/

@@ -117,7 +117,7 @@ theorem PTree.along {l : α → List Tree} {σ : α → ℕ → Tree} {b : α �
     (state.fst.node (state.snd.fst.congr fun p => (congrArg Tree.fst (rest p)).symm))
   refine (PTree.loop (σ := τ) (c := fun a i => .ofList ((l a).drop i)) ((PTree.self.node start).node hl)
     (hl.size.of_le fun a => (Tree.length_lt_size_ofList _).le) (((PBound.size.add hb).add hl.size).add (.const 2))
-    (fun a i hi => ?_) PTree.self.snd (fun a i hi => ?_) (fun a => by dsimp only; rw [List.drop_length]; rfl)
+    (fun a i hi => ?_) PTree.self.snd (fun a i hi => ?_) (fun a => by rw [List.drop_length]; rfl)
     ((state.fst.fst.node next).node (state.snd.snd.congr fun p => (congrArg Tree.snd (rest p)).symm))).fst.snd
   · have := small a i hi
     have := Tree.size_ofList_append ((l a).take i) ((l a).drop i)

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Library
 public import ThreeXors.Pads.Tree.SizesOfSegments
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sizes in the tree

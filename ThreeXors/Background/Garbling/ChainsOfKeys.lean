@@ -4,6 +4,7 @@ public import Foundations.Circuit.Local
 public import Foundations.Prob.KeyChain
 public import Foundations.Program.Vectors
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Garbling with a generator that stretches by one bit

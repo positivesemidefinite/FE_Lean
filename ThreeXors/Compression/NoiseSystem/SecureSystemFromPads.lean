@@ -7,6 +7,7 @@ public import ThreeXors.IndependentFactors.RunningTime.NamesForFirstComponent
 public import ThreeXors.IndependentFactors.RunningTime.SettingForExplicitCodes
 public import ThreeXors.IndependentFactors.Shifts.Reduction.InvarianceFromHintProblem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The noise system of public data

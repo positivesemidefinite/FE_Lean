@@ -9,6 +9,7 @@ public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.TermsInRowW
 public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.PublicKeys.Encryption.PolynomialTimeOnStrings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A generator from a public random string

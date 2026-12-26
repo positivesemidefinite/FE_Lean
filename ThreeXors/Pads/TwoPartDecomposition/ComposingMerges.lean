@@ -4,6 +4,7 @@ public import ThreeXors.Compression.RunningTime.CircuitForOneEntry
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Composing digests

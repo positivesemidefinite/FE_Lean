@@ -3,6 +3,7 @@ public import ThreeXors.ThinTables.RunningTime.ComputingSetSystems
 public import ThreeXors.ThinTables.Windows.LargeIntersections
 public import Foundations.PolyTime.Search.Draw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! If the signature can be listed, then a nearly uniform label can be drawn from uniform bits in polynomial time. This

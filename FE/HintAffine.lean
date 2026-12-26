@@ -1,6 +1,7 @@
 module
 public import FE.HintCode
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Equation (3.6). Translating all coefficients uses only the proposed

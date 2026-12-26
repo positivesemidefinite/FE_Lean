@@ -2,6 +2,7 @@ module
 public import FE.WireTime
 public import FE.UniversalGenerator
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A machine computes each output bit by iterating the state transition

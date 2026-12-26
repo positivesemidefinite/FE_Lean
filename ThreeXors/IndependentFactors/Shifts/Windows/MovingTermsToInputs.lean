@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.CombiningSelectors
 public import ThreeXors.IndependentFactors.Shifts.Reduction.TagsOfWires
 public import ThreeXors.IndependentFactors.Shifts.Windows.CriteriaForCancelling
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Transfers are cancellable

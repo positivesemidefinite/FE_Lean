@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.MasksAlongL
 public import ThreeXors.ThinTables.RunningTime.ListingTreePaths
 public import Foundations.PolyTime.Calculus.Tactic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing split masks and symbolic sharings
@@ -143,7 +144,7 @@ theorem ptime_rowPieceWin {c : ∀ a, RowPiece (Name a) (Col a) (Mask a) (Cp a)}
   have := hD.maskF
   PTime.congr (f := fun a => (c a).elim (fun _ => (t a).rowWin (r a)) fun x =>
     x.1.elim ((t a).rowWin (r a)) fun m => (D a (r a, m)).maskF x.2) (by ptime) fun a => by
-      dsimp only; rcases c a with _ | ⟨_ | _, _⟩ <;> rfl
+      dsimp -failIfUnchanged only; rcases c a with _ | ⟨_ | _, _⟩ <;> rfl
 
 end
 
@@ -333,7 +334,7 @@ theorem ptime_symbolRole (k : ℕ) {y : ∀ a, (F a).MaskSymbol k} (hy : PTime e
     refine PTime.sumCases (f := fun a (y : DrawOwn ((F a).Row k) ((F a).Col k) (F a).full.Leaf ⊕
       (F a).Child k × (F a).MaskSymbol k) => (F a).symbolRole (k + 1) y) hy ?_ (ih PTime.var.snd)
     exact PTime.congr (f := fun p => (k + 1, p.2.elim (fun x => x.1.elim DrawRole.left fun _ => .shared) fun x =>
-      bif x.1 then .col true else .col false)) (by ptime) fun p => by dsimp only; rcases p.2 with ⟨_ | _, _⟩ | ⟨_ | _, _⟩ <;> rfl
+      bif x.1 then .col true else .col false)) (by ptime) fun p => by dsimp -failIfUnchanged only; rcases p.2 with ⟨_ | _, _⟩ | ⟨_ | _, _⟩ <;> rfl
 
 omit h in
 /-- The side of a share of a split mask. -/

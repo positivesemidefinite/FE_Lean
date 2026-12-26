@@ -1,6 +1,7 @@
 module
 public import FE.SourcePrinting
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! End-to-end reduction to the deterministic compiler. The assignments

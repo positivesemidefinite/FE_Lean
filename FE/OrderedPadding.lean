@@ -2,6 +2,7 @@ module
 public import FE.Compile
 public import FE.OrderedWires
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A choice of the padding that can be computed given the wire list. -/

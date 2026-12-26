@@ -1,6 +1,7 @@
 module
 public import FE.TapeLaw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Dynamic.Construction

@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Search.FewConst
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Defines quantities bounded by one constant across all parameters. Proves that a conjunction of p and q, or q
@@ -26,7 +27,7 @@ theorem PDec.of_guard (hp : PDec e p) (hq : PDec (sub e p) fun x => q x.1) (imp 
 
 @[ptime] theorem PTime.bodd {i : α → ℕ} (hi : PTime e i) : PTime e fun a => (i a).bodd :=
   PTime.congr (f := fun a => Decidable.decide (i a % 2 = 1)) (by ptime) fun a => by
-    dsimp only; rw [Nat.mod_two_of_bodd]
+    dsimp -failIfUnchanged only; rw [Nat.mod_two_of_bodd]
     cases (i a).bodd <;> rfl
 @[ptime] theorem PTime.finOfNat [∀ a, NeZero (n a)] (hn : PTime e n) (hm : PTime e m) :
     PTime e fun a => Fin.ofNat (n a) (m a) := hm.modNat hn

@@ -1,6 +1,7 @@
 module
 public import FE.BeforeLaw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Generating the entire first test by independent draws. All calls to

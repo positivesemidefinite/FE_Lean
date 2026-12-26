@@ -63,8 +63,16 @@ protected def bind (μ : Law α) (f : α → Law β) : Law β where
     choose κ fin q y q0 q1 hq using fun i => (f (x i)).isAverage
     refine ⟨Σ i, κ i, inferInstance, fun k => p k.1 * q k.1 k.2, fun k => y k.1 k.2,
       fun k => mul_nonneg (p0 _) (q0 _ _), ?_, fun φ => ?_⟩
-    · simp only [Fintype.sum_sigma, ← Finset.mul_sum, q1, mul_one, p1]
-    · simp only [Fintype.sum_sigma, hp, hq, Finset.mul_sum, mul_assoc]
+    · rw [Fintype.sum_sigma]
+      refine Eq.trans (Finset.sum_congr rfl ?_) p1
+      intro i _
+      change (∑ j, p i * q i j) = p i
+      rw [← Finset.mul_sum, q1, mul_one]
+    · rw [hp, Fintype.sum_sigma]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [hq, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => (mul_assoc ..).symm
 def map (μ : Law α) (f : α → β) : Law β := μ.bind fun a => Law.pure (f a)
 def prod (μ : Law α) (ν : Law β) : Law (α × β) := μ.bind fun a => ν.map fun b => (a, b)
 def pi [Finite ι] {α : ι → Type*} (μ : ∀ i, Law (α i)) : Law (∀ i, α i) :=

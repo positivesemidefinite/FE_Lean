@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Bits.Linear
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Rules for strings that are cut, padded or overwritten, and rules for blocks. -/

@@ -3,6 +3,7 @@ public import ThreeXors.Background.Library
 public import ThreeXors.IndependentFactors.ShallowCircuit.LabelAndFunctionCircuits
 public import ThreeXors.IndependentFactors.ShallowCircuit.PrescribedCircuitShape
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Circuit pairs of a fixed shape

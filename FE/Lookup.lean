@@ -1,6 +1,7 @@
 module
 public import FE.Combine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! One-bit specialization of Lemma U.1, with explicit integer sizes.

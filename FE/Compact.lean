@@ -1,6 +1,7 @@
 module
 public import FE.Encrypt
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Compact public keys, ciphertexts and encryption circuits from costs of

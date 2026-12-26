@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.StatesAndMoves
 public import ThreeXors.ThinTables.RunningTime.ComputingSetSystems
 public import Foundations.PolyTime.Calculus.Tagged
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Bindings, prestates, options and helper tags as data

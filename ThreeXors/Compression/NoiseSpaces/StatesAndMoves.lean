@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSpaces.FeasibleSets
 public import ThreeXors.IndependentFactors.Shifts.Windows.SeparatingLiterals
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # States and moves

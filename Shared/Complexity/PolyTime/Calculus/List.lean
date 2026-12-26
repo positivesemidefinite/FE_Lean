@@ -50,7 +50,7 @@ theorem sorted_insert {β : Type} [Coded β] [DecidableEq β] (x : β) (s : Fins
     (hl.size.add hl'.size) fun a s hs => ?_
   have := size_enc_append s (l' a)
   have := size_enc_le_of_sublist hs.sublist
-  dsimp only; omega
+  dsimp -failIfUnchanged only; omega
 @[ptime] theorem PTime.map {f : ∀ a, β a → γ a} (hl : PTime e l) (hf : PTime (ext e β) fun p => f p.1 p.2) :
     PTime e fun a => (l a).map (f a) := by
   obtain ⟨b, hb, le⟩ := PBound.uniform (m := fun a x => (enc (f a x)).size) hf.size hl.size
@@ -73,8 +73,8 @@ theorem PTime.map_of_mem {f : ∀ a, β a → γ a} (hl : PTime e l)
   | nil => rfl
   | cons x s ih =>
     have := size_enc_append x s.flatten
-    dsimp only; rw [List.flatten_cons, size_enc_cons]
-    dsimp only at ih; omega
+    dsimp -failIfUnchanged only; rw [List.flatten_cons, size_enc_cons]
+    dsimp -failIfUnchanged only at ih; omega
 @[ptime] theorem PTime.flatMap {f : ∀ a, β a → List (γ a)} (hl : PTime e l)
     (hf : PTime (ext e β) fun p => f p.1 p.2) : PTime e fun a => (l a).flatMap (f a) := (hl.map hf).flatten
 /-- It suffices that the function is computable on the entries of the list. -/
@@ -108,7 +108,7 @@ theorem PTime.flatMap_const {I : Type} {l : List I} {f : I → ∀ a, List (γ a
   ((hl.length.subNat hn).drop hl.reverse).reverse.congr fun _ => by rw [← List.reverse_take, List.reverse_reverse]
 @[ptime] theorem PTime.getElem {h : ∀ a, n a < (l a).length} (hl : PTime e l) (hn : PTime e n) :
     PTime e fun a => (l a)[n a]'(h a) :=
-  (PTree.fst (hl.getElem? hn)).congr fun a => by dsimp only; rw [List.getElem?_eq_getElem (h a)]; rfl
+  (PTree.fst (hl.getElem? hn)).congr fun a => by dsimp -failIfUnchanged only; rw [List.getElem?_eq_getElem (h a)]; rfl
 @[ptime] theorem PTime.getD {d : ∀ a, β a} (hl : PTime e l) (hn : PTime e n) (hd : PTime e d) :
     PTime e fun a => (l a).getD (n a) (d a) := (hl.getElem? hn).optionGetD hd
 @[ptime] theorem PTime.range (hn : PTime e n) : PTime e fun a => List.range (n a) := by
@@ -158,7 +158,7 @@ theorem PTime.flatMap_const {I : Type} {l : List I} {f : I → ∀ a, List (γ a
 @[ptime] theorem PTime.toFinset [∀ a, DecidableEq (β a)] (hl : PTime e l) : PTime e fun a => (l a).toFinset := by
   refine PTime.listRec (σ := fun _ s => Complexity.sorted s.toFinset)
     (f := fun _ x y => (y.filter fun z => ¬enc x ≤ enc z) ++ x :: y.filter fun z => ¬enc z ≤ enc x)
-    (fun _ _ _ => by dsimp only; rw [List.toFinset_cons, sorted_insert]) hl (PTime.nil.congr fun _ => List.eq_nil_iff_forall_not_mem.2 (by simp))
+    (fun _ _ _ => by dsimp -failIfUnchanged only; rw [List.toFinset_cons, sorted_insert]) hl (PTime.nil.congr fun _ => List.eq_nil_iff_forall_not_mem.2 (by simp))
     (by ptime [PDec.enc_le]) hl.size fun a s hs => ?_
   obtain ⟨t, perm, sub⟩ := (nodup_sorted s.toFinset).subperm (l₂ := l a) fun x hx => hs.subset (by simpa using hx)
   exact (size_enc_of_perm perm).ge.trans (size_enc_le_of_sublist sub)

@@ -1,6 +1,7 @@
 module
 public import FE.WeakLaw
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! No assumption of a shallow weak PRF. The quantitative conclusion

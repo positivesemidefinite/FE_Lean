@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.RandomSpanningList
 public import ThreeXors.PublicKeys.Obfuscation.ObfuscatorFromShortEncodings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Obfuscation from biased tables

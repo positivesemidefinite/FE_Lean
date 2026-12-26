@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Machines
 public import Foundations.PolyTime.Circuit.Cells
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 noncomputable section

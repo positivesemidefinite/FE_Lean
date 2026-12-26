@@ -2,6 +2,7 @@ module
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PositionsAndKeyBits
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.SelectingSamples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Binary digits, and a circuit that selects a sample

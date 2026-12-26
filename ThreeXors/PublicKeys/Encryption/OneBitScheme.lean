@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.Encryption.MaskAndAuthenticate
 public import ThreeXors.PublicKeys.KeyEncapsulation.SecurityOfChain
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The scheme for one bit

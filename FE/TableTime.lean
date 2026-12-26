@@ -2,6 +2,7 @@ module
 public import FE.QueryNet
 public import FE.GarbledTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform truth tables of the very same network used for decoding. -/

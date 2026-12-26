@@ -1,6 +1,7 @@
 module
 public import FE.ReaderWidthTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Continuation after an arbitrary issued key. Only the printed string

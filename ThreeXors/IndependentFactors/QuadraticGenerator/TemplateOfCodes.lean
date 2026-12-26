@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.IndependentFactors.QuadraticGenerator.SettingAndInclusions
 public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The template, the types and their labels

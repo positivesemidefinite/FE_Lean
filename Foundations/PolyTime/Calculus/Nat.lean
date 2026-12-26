@@ -21,7 +21,7 @@ variable {m n : α → ℕ}
 /-! ## Arithmetic and comparison -/
 
 theorem PTime.pred (hn : PTime e n) : PTime e fun a => n a - 1 :=
-  (PTree.snd hn).congr fun a => by dsimp only; cases n a <;> rfl
+  (PTree.snd hn).congr fun a => by dsimp -failIfUnchanged only; cases n a <;> rfl
 @[ptime] theorem PTime.addNat (hm : PTime e m) (hn : PTime e n) : PTime e fun a => m a + n a :=
   .natRecurrence (σ := fun a i => m a + i) (f := fun _ _ x => x.succ) (fun _ _ _ => rfl) hn hm (by ptime)
     (hm.pbound.add hn.pbound) fun _ _ hi => Nat.add_le_add_left hi _
@@ -64,7 +64,7 @@ theorem PTime.of_pdec_le (h : PDec (ext e fun _ => ℕ) fun x => n x.1 ≤ x.2) 
     (fun a i _ => ?_) hb ((PTime.const 0).congr fun _ => Nat.min_zero _)
     (PTime.ite (h' (fun x => x.1.1) PTree.self.fst.fst PTime.var) PTime.var PTime.var.succ) bd fun _ _ _ => min_le_left ..).congr
     fun a => (min_eq_left (le a)).symm
-  dsimp only; split <;> omega
+  dsimp -failIfUnchanged only; split <;> omega
 @[ptime] theorem PDec.ballLT {p : α → ℕ → Prop} (hn : PTime e n) (hp : PDec (ext e fun _ => ℕ) fun x => p x.1 x.2) :
     PDec e fun a => ∀ i < n a, p a i := by
   classical
@@ -116,7 +116,7 @@ theorem PTime.min_pow {k : α → ℕ} (hm : PTime e m) (hn : PTime e n) (hk : P
     (fun a i _ => ?_) hn ((PTime.const 1).minNat hk) (by ptime) hk.pbound fun _ _ _ => min_le_right ..
   rcases Nat.eq_zero_or_pos (m a) with zero | pos
   · simp [zero]
-  · dsimp only; rw [Nat.pow_succ, ← Nat.mul_min_mul_right, min_assoc, min_eq_right (Nat.le_mul_of_pos_right _ pos)]
+  · dsimp -failIfUnchanged only; rw [Nat.pow_succ, ← Nat.mul_min_mul_right, min_assoc, min_eq_right (Nat.le_mul_of_pos_right _ pos)]
 theorem PDec.le_pow {k : α → ℕ} (hk : PTime e k) (hm : PTime e m) (hn : PTime e n) :
     PDec e fun a => k a ≤ m a ^ n a := (PDec.leNat hk (hm.min_pow hn hk)).congr fun _ => by simp
 theorem PDec.lt_pow {k : α → ℕ} (hk : PTime e k) (hm : PTime e m) (hn : PTime e n) :
@@ -161,7 +161,7 @@ theorem PTime.div_pow {k : α → ℕ} (hk : PTime e k) (hm : PTime e m) (hn : P
 @[ptime] theorem PTime.choose (hm : PTime e m) (hn : PTime e n) (bd : PBound e fun a => 2 ^ m a) :
     PTime e fun a => (m a).choose (n a) :=
   .natRecurrence (σ := fun a i => (m a).choose i) (f := fun a i x => x * (m a - i) / (i + 1))
-    (fun _ _ _ => by dsimp only; rw [← Nat.choose_succ_right_eq, Nat.mul_div_cancel _ (Nat.succ_pos _)]) hn
+    (fun _ _ _ => by dsimp -failIfUnchanged only; rw [← Nat.choose_succ_right_eq, Nat.mul_div_cancel _ (Nat.succ_pos _)]) hn
     ((PTime.const 1).congr fun _ => Nat.choose_zero_right _) (by ptime) bd fun _ _ _ => Nat.choose_le_two_pow ..
 
 @[ptime] theorem PTime.nthRoot (hn : PTime e n) (k : ℕ) : PTime e fun a => Nat.nthRoot k (n a) := by

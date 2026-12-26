@@ -2,6 +2,7 @@ module
 public import FE.Base
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Lowering a degree by a constant fraction

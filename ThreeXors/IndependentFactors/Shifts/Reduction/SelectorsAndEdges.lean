@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ColorsOfNodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Juntas and the tails of edges

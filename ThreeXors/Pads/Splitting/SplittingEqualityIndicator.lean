@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Math.F2
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Splitting the indicator of equal copies

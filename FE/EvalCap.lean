@@ -1,6 +1,7 @@
 module
 public import FE.FallbackCost
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Polynomial cost of seed evaluation. As with the public length,
@@ -40,7 +41,7 @@ theorem poly_evalCap (s : Setting κ c₀) (a₀ r t : ℕ)
   have pw : PolyBounded (fun i => sendBound (q i) (d i)) := by
     have seed : PolyBounded (fun i => shortSeed (q i)) := pA
     unfold sendBound senderPrice branchPrice siblingsWork walk
-    dsimp only
+    dsimp -failIfUnchanged only
     fun_prop
   have pD := dim_poly (u := u) (d := fun i => 2*A i) (by fun_prop)
     (by intro i; have P : 0 < A i := (shortDraw u (l i,0)).bits; beta_reduce; omega)
@@ -58,11 +59,11 @@ theorem poly_evalCap (s : Setting κ c₀) (a₀ r t : ℕ)
     fun_prop
   have exp : PolyBounded (fun j => expandedWork κ c₀ a₀ u r (sendBound (q j) (d j)) (A j)) := by
     unfold expandedWork wiresAt GC.readPrice
-    dsimp only
+    dsimp -failIfUnchanged only
     fun_prop
   have dir : PolyBounded (fun j => directWork s a₀ r (A j) (longSeed (d j)) (2^t+sendBound (q j) (d j))) := by
     unfold directWork reserveLength
-    dsimp only
+    dsimp -failIfUnchanged only
     fun_prop
   exact exp.add dir
 

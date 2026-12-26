@@ -5,6 +5,7 @@ public import Foundations.Prob.Indist
 public import Foundations.Prob.Triangular
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Let each of finitely many subspaces over F2 be assigned to at most one target, and for each target fix a vector

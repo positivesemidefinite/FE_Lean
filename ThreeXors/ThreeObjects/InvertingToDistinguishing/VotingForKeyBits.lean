@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PredictorsAndVotes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Voting on the bits of the key

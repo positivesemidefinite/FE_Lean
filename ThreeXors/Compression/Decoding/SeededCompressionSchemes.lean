@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Decoding.TableOfCellProgram
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Compression schemes

@@ -1,6 +1,7 @@
 module
 public import FE.StepAdvice
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A circuit bound for the score in a fixed challenge fibre. The

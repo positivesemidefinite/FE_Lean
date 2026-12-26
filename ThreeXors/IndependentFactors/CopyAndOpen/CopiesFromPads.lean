@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Copies from pads

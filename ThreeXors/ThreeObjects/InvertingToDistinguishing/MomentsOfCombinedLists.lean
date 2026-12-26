@@ -6,6 +6,7 @@ public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Two moments (Step 1 of Lemma 15.14)

@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.ListingErrorTerms
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 public import Foundations.PolyTime.Calculus.Tactic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The spaces of the aggregates of the first component

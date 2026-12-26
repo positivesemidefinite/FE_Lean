@@ -1,4 +1,5 @@
 module
+public import FE.Statement
 public import FE.Observer
 @[expose] public section
 
@@ -32,38 +33,10 @@ theorem omitted [Bits Y] [Finite Y] [Nonempty Y] (G : Str k → Str k × Str k)
     change (law fun r => cut G r t).prod (law fun p : Fin 1 → Y => p 0) = _
     rw [e])) |>.mono le_rfl (add_zero _).le
 
-structure Programs (n a b k l : ℕ) (F Y M W T U V : Type) where
-  eval : F → Str n → Y
-  maps : Law M
-  tag : M → Str a → Str b
-  G : Str k → Str k × Str k
-  R : Str k → Bundle n k
-  E : F → Str k → W
-  P : Mask k l
-  garble : F → W → Literal n k T
-  decode : F → T → Active n k → Y
-  fullPublic : M → Str k → Law U
-  secret : F → Str l → Str k → Str k → Law V
-  sendEval : U → Str a → Rows n k
-  readEval : F → V → Str b → Literal n k T
-  puncturePublic : M → Siblings b k → Law U
-  punctureSecret : F → Str l → Siblings b k → Siblings b k → Literal n k T → Law V
 
 namespace Programs
 variable (D : Programs n a b k l F Y M W T U V)
 
-def scheme : Ingredients n a b k l F Y M T U V where
-  eval := D.eval
-  maps := D.maps
-  tag := D.tag
-  R := leaf D.G D.R
-  P := D.P
-  garble f s t := D.garble f (leaf D.G (D.E f) s t)
-  decode := D.decode
-  packSend := D.fullPublic
-  packRead := D.secret
-  sendEval := D.sendEval
-  readEval := D.readEval
 
 def inner (f : F) (s : Str k) := D.garble f (D.E f s)
 

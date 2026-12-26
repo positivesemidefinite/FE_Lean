@@ -159,7 +159,7 @@ theorem polyTime_swap {a b c : LenExpr}
   have := level.lenExpr a
   have := level.lenExpr b
   have input : PTime e fun p => Fin.append (right p.2) (left p.2) := by unfold right left; ptime
-  simpa only [left_append, right_append] using PTime.call h level input
+  simpa only [left_append, right_append] using! PTime.call h level input
 
 /-- Every computed number has a length expression as an upper bound. -/
 theorem PTime.exists_lenExpr_ge {n : ℕ → ℕ} (h : PTime enc n) : ∃ P : LenExpr, ∀ t, n t ≤ P.eval t :=

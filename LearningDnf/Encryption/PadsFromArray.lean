@@ -2,6 +2,7 @@ module
 public import LearningDnf.ManyKeys.Defs
 public import ThreeXors.ExplicitGeneralTheorem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # An array with two parts gives pads

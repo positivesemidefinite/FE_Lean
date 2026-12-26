@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.CombiningOpeningsAndShari
 public import ThreeXors.IndependentFactors.Share.IntersectionsInAllRounds
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ErrorTermsAndInclusions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The five gadgets

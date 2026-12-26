@@ -3,6 +3,7 @@ public import ThreeXors.Background.Circuits.AffineMapsOfGroups
 public import ThreeXors.Background.RandomizedEncodings.PolynomialTimeLocalEncoding
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A lookup matrix gives pads

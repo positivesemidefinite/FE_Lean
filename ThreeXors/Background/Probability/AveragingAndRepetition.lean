@@ -6,6 +6,7 @@ public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.BinaryPositionsAndSelection
 public import ThreeXors.ThreeObjects.InvertingToDistinguishing.PredictorsAndVotes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Averaging and repetition

@@ -29,6 +29,7 @@ public import Foundations.Prob.Wrapped
 public import Foundations.Prob.XorLemma
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Turing machines for a scheme

@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Compression.Noise.NoisePolynomial
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Circuits for the noise vector

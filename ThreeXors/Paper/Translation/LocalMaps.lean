@@ -6,6 +6,7 @@ public import Shared.Cryptography.Spaces
 public import Shared.LinearAlgebra.Growth
 public import Shared.Probability.Part
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Local generators in the form that the proof uses

@@ -3,6 +3,7 @@ public import Foundations.Notions.Agreement
 public import Foundations.PolyTime.Bridge.Formulas
 public import Foundations.PolyTime.Circuit.Levels
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Small programs for threshold formulas. A formula is viewed as gates arranged in levels, and each subformula

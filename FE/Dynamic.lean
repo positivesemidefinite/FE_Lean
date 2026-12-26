@@ -4,6 +4,7 @@ public import FE.Unbounded
 public import FE.AnyInput
 public import FE.Target
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single public setup for all circuit sizes. A request determines

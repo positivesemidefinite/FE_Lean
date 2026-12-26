@@ -3,6 +3,7 @@ public import ThreeXors.Paper.Translation.Descriptions
 public import ThreeXors.Paper.Translation.LocalMaps
 public import ThreeXors.Paper.Translation.Tuples
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The assumptions in the form that the proof uses

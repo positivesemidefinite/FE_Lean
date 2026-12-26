@@ -5,6 +5,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 public import ThreeXors.Pads.TwoPartDecomposition.ParityCheckMatrices
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The parameters of the short exposing maps

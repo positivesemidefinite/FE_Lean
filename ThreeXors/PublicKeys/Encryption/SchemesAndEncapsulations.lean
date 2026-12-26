@@ -7,6 +7,7 @@ public import Foundations.Prob.LinearHash
 public import Foundations.Prob.Queries
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encryption schemes and key encapsulations

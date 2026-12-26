@@ -12,6 +12,7 @@ public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThinTables.RunningTime.ListingTreePaths
 public import ThreeXors.ThinTables.Windows.LargeIntersections
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The tree fits on its coordinates

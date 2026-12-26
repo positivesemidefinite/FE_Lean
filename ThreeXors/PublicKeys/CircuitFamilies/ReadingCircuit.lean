@@ -3,6 +3,7 @@ public import ThreeXors.Background.Circuits.GaussianEliminationCircuit
 public import ThreeXors.Compression.Decoding.SpanOfRandomPoints
 public import ThreeXors.ThinTables.Tables.BlindTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Reading a table from a list of points

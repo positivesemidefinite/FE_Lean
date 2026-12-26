@@ -3,6 +3,7 @@ public import FE.Base
 public import ThreeXors.ThinTables.Windows.DimensionBound
 public import Foundations.PolyTime.Calculus.Finset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing with set systems

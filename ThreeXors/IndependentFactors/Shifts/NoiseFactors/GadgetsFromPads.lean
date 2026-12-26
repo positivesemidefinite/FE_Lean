@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.OpeningsFromPads
 public import ThreeXors.IndependentFactors.Share.FromPadsAndRows
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.ToolsFromCodes
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Realizing the gadgets

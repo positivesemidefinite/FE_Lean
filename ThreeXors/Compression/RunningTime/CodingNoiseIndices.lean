@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSpaces.WindowsAndSpaces
 public import ThreeXors.Compression.RunningTime.BindingsAndOptions
 public import ThreeXors.Compression.RunningTime.GridsAndAtoms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The indices of a noise design as data

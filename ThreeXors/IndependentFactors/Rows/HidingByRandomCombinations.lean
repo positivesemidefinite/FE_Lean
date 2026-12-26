@@ -3,6 +3,7 @@ public import FE.Base
 public import ThreeXors.IndependentFactors.Rows.CombinationsOfColumns
 public import Foundations.Prob.Predict
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Testing a guess for the hidden bit

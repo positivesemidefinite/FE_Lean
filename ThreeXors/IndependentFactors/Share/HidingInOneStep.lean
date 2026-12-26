@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Share.IdentityOfOneStep
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One step hides the data

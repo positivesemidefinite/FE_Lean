@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Identity.FiberSumsAndExpansions
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The product of the planted tables (Lemma 27.3)

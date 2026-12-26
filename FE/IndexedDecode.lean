@@ -2,6 +2,7 @@ module
 public import FE.IndexedTime
 public import FE.DecodeAlgorithm
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Computing the decoding map of an expanded layout. -/

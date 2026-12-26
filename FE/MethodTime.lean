@@ -3,6 +3,7 @@ public import FE.Method
 public import FE.ExtensionTime
 public import FE.BranchTime
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Sufficiency of deterministic compilation. The branch and all

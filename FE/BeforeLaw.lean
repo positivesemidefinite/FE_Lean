@@ -1,6 +1,7 @@
 module
 public import FE.SendBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bit-valued experiment for the ordinary controller. Its probability

@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSystem.SpacesOfNoiseSystem
 public import ThreeXors.Compression.RunningTime.StatesAndMoves
 public import ThreeXors.ThinTables.RunningTime.SamplersFromWindowLists
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the base data of the noise system

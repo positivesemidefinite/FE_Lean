@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.RunningTime.AggregatesOfFirstComponen
 public import ThreeXors.IndependentFactors.RunningTime.NoiseFactorNames
 public import Foundations.PolyTime.Search.Reach
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The spaces of all aggregates
@@ -46,7 +47,7 @@ private theorem ptime_pmap {β : α → Type} [∀ a, Coded (β a)] {P : ∀ a, 
     {good : ∀ a x, o a = some x → P a x} (ho : PTime e o) :
     PTime e fun a => (o a).pmap (fun x h => (⟨x, good a x h⟩ : {x // P a x})) fun _ h => h :=
   PTree.congr ho fun a => by
-    dsimp only
+    dsimp -failIfUnchanged only
     generalize good a = good
     revert good
     cases o a <;> exact fun _ => rfl

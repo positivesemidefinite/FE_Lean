@@ -3,6 +3,7 @@ public import ThreeXors.Background.Circuits.RunningDescriptions
 public import ThreeXors.PublicKeys.CompressingObfuscator.IndependentCopies
 public import Foundations.Machines
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The compressing obfuscator, from any local encodings

@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Translation.EnumeratingLists
 public import ThreeXors.GeneralTheorem.ExplicitTree.NodesAsLists
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The two definitions of pads agree

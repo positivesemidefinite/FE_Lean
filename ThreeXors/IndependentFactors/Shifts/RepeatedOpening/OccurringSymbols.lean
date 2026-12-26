@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.ExpansionInDescendants
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.SplitMasksAndSharings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # What a polynomial reads
@@ -38,8 +39,9 @@ theorem Forest.expandAll_mem_supported {Nd : Type} {C : Codes} {X : Type} [Finty
     {σ : System Nd C X} {Src Ty Cmp : Type} {L : CutLaw σ Src Ty Cmp} {Rt Rc : Type} (F : Forest L Rt Rc) [Fintype Ty]
     [Fintype Cmp] (d : NodeClass Rc Ty → ℕ) {p : Rt → Prop} {f : Poly X F.Node}
     (hf : f ∈ supported (Table X) {ν | p ν.1}) : F.expandAll d f ∈ supported (Table X) {ν | p ν.1} :=
-  aeval_mem_supported (fun ν hν => supported_mono (fun _ e => e.1.symm.subst (motive := p) hν)
-    (F.expand_mem_supported ν _)) hf
+  aeval_mem_supported (fun ν hν => by
+    refine supported_mono ?_ (F.expand_mem_supported ν _)
+    exact fun _ e => e.1.symm.subst (motive := p) hν) hf
 
 /-- The aggregates of a sharing are sums and products of its ingredients, so they lie in any subring that contains
 these. -/

@@ -2,6 +2,7 @@ module
 public import FE.JointItem
 public import FE.PrinterBudget
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A choice of the compiler with provably cheap item publication.
@@ -39,7 +40,7 @@ theorem compile_joint (hk : 0 < κ) (hu : 0 < u) (ob : ObfuscationWorks κ c₀ 
   have gate (v) (x) : HasCirc (A.item v x) P.t := by
     rw [ht]; exact programmed_cost F ha hp hn hL hd D rfl j v x
   have hy : len F2 ≤ P.t := by
-    rw [len_F2,ht]; unfold priceAt itemPrice; dsimp only; omega
+    rw [len_F2,ht]; unfold priceAt itemPrice; dsimp -failIfUnchanged only; omega
   have active (v i i' e t) : HasCirc (fun w : Live F.f p (longSeed d) × Str p =>
       A.item v (i,i',e,.inr (t,w.1)) w.2) P.t := by
     rw [ht]; exact joint_program F ha hp hn hL hd hu D rfl j v i i' e t

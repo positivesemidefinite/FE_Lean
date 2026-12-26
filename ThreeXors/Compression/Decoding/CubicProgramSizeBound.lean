@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Math.Sizes
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The cost of the listed entries

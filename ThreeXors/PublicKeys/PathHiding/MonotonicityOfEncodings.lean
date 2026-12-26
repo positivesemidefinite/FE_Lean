@@ -3,6 +3,7 @@ public import ThreeXors.PublicKeys.PathHiding.EncodingsOfAllPrograms
 public import Foundations.Circuit.Local
 public import Foundations.Prob.XorLemma
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Weakening the bounds

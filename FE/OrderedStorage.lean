@@ -2,6 +2,7 @@ module
 public import FE.OrderedWires
 public import FE.Target
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The external garbled string has a canonical bit order, also on the

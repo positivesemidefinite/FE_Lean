@@ -22,6 +22,7 @@ public import Foundations.Prob.Shared
 public import Foundations.Prob.SharedCirc
 public import Foundations.Prob.Stream
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Conditions on the numbers

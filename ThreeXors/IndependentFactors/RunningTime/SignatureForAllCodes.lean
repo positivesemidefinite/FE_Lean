@@ -3,6 +3,7 @@ public import ThreeXors.Compression.NoiseSystem.NumberOfCodes
 public import ThreeXors.Compression.RunningTime.ColoredSetSystems
 public import ThreeXors.IndependentFactors.RunningTime.GeneratorAtPrescribedCut
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Computing the signature for all codes

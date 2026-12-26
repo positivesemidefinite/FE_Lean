@@ -4,6 +4,7 @@ public import ThreeXors.Compression.NoiseSystem.CoordinatesOfSeed
 public import ThreeXors.Compression.NoiseSystem.SystemWithCoins
 public import Foundations.Prob.Hiding
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Coins as functions of the column

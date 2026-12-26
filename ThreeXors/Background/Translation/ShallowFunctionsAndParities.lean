@@ -5,6 +5,7 @@ public import ThreeXors.Background.Translation.SumsAndAffineForms
 public import ThreeXors.GeneralTheorem.ExplicitTree.TreeAndStatements
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.CountingTermsAndPosts
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Shallow weak pseudorandom functions and LPN, from the working definitions

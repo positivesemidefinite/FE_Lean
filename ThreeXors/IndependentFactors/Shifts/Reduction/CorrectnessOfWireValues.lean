@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.Shifts.Reduction.EquationsOfWires
 public import ThreeXors.IndependentFactors.Shifts.Reduction.SidesOfEncryptedTables
 public import ThreeXors.IndependentFactors.Shifts.Reduction.WindowsOfPlantedTables
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The values of the wires in the reduction (Lemmas 26.45 to 26.49)

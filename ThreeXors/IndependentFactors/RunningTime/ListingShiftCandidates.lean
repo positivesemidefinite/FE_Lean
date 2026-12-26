@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.RunningTime.ComputingShiftSettings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the raw objects

@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Shifts.Identity.FiberSumsAndExpansion
 public import ThreeXors.IndependentFactors.Shifts.Reduction.AggregatesCoinsAndTables
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.NormalFormIdentity
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The identity for one batch (Lemma 27.2)

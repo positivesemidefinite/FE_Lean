@@ -2,6 +2,7 @@ module
 public import FE.Base
 public import ThreeXors.Compression.Decoding.TableOfCellProgram
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Encodings as full tables

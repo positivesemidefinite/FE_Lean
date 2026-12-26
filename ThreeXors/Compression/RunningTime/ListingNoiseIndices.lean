@@ -6,6 +6,7 @@ public import ThreeXors.Compression.RunningTime.ColoredSetSystems
 public import ThreeXors.Compression.RunningTime.StatesAndMoves
 public import Foundations.PolyTime.Calculus.Tactic
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the indices of a noise design

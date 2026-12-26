@@ -24,6 +24,7 @@ public import Foundations.PolyTime.Search.Kernel
 public import Foundations.Prob.Hits
 public import Foundations.Prob.Plant
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The sizes of the segments of the tree are given by a recursion whose depth is a constant (Construction 18.13), so

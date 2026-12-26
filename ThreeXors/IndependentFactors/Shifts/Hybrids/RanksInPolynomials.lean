@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.Shifts.Hybrids.OrderOfHybrids
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.OccurringSymbols
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Which vertices the gadgets of a batch read

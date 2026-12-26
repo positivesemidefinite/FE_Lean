@@ -3,6 +3,7 @@ public import ThreeXors.Background.Arithmetic.SizeOfSubcubes
 public import Foundations.PolyTime.Calculus.Algebra
 public import Foundations.PolyTime.Search.Few
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing a subcube of constant dimension

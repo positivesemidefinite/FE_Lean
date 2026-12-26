@@ -2,6 +2,7 @@ module
 public import ThreeXors.PublicKeys.Encryption.SchemesAndEncapsulations
 public import ThreeXors.PublicKeys.PathHiding.SimulationFromSiblings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The chain of programs

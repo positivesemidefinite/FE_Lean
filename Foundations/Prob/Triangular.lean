@@ -90,7 +90,7 @@ theorem bijective_triangular_add [∀ i, AddGroup (K i)] (rk : ι → ℕ) {g : 
     (hdep : ∀ i k k', (∀ j, rk j < rk i → k j = k' j) → g k i = g k' i) :
     Function.Bijective fun k : ∀ i, K i => k + g k :=
   Finite.injective_iff_bijective.1 (injective_triangular rk (P := fun k i c => c + g k i)
-    (fun i k k' h => by dsimp only; rw [hdep i k k' h]) fun _ _ => add_left_injective _)
+    (fun i k k' h => by dsimp -failIfUnchanged only; rw [hdep i k k' h]) fun _ _ => add_left_injective _)
 /-- Additive case: if each entry is a new coin plus a function of coins of smaller rank, the result is uniform. -/
 theorem law_triangular_add [∀ i, AddGroup (K i)] (rk : ι → ℕ) {g : (∀ i, K i) → ∀ i, K i}
     (hdep : ∀ i k k', (∀ j, rk j < rk i → k j = k' j) → g k i = g k' i) :

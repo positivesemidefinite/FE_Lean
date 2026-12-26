@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.NoiseSystem.NumberOfCodes
 public import ThreeXors.IndependentFactors.Shifts.Reduction.NumericalConditions
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The remaining constants

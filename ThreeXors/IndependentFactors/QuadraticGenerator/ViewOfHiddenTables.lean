@@ -2,6 +2,7 @@ module
 public import ThreeXors.IndependentFactors.QuadraticGenerator.SettingAndInclusions
 public import ThreeXors.IndependentFactors.Share.SumsOverClasses
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The view, and the two distributions

@@ -1,6 +1,7 @@
 module
 public import FE.PriceCap
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A choice of the same families with a polynomial public program

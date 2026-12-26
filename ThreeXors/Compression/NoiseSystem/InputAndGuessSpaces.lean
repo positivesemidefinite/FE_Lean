@@ -3,6 +3,7 @@ public import ThreeXors.Compression.Encoding.NoiseSystemRequirements
 public import ThreeXors.Compression.NoiseSpaces.FeasibilityOfParts
 public import ThreeXors.ThinTables.Tables.SubspacesAndPublicSeeds
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The spaces of the inputs and the guesses

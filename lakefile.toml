@@ -4,8 +4,8 @@ defaultTargets = ["FE"]
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.30.0"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "2cabef97b63d3275776b8b060d802de6a6fa1055"
 
 [[lean_lib]]
 name = "Vendor"

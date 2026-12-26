@@ -3,6 +3,7 @@ public import FE.UniformDescription
 public import FE.Factory
 public import FE.LayoutEval
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A direct compiler. The description bound is common to all fillings,

@@ -1,6 +1,7 @@
 module
 public import FE.Reduction
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A bounded interface for variable gate counts and variable output lengths

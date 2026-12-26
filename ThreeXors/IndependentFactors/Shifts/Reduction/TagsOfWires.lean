@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.Reduction.ForestAndNormalForms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Tags and output grids (Lemmas 26.26, 26.28 and 26.29)
@@ -319,7 +320,7 @@ theorem output_of_sink (hφ : S.IsFinal φ) (ne : ∀ j q, φ.chain ≠ .tree j 
     have := S.good.graded.two_wD_le_wt (.gate q) le_rfl
     have := S.good.graded.nC_lt_wD (.gate q) (S.R + 1)
     have := S.good.graded.four_size_le_nC
-    dsimp only
+    dsimp -failIfUnchanged only
     omega
   | tree j q => exact (ne j q rfl).elim
   | item => exact hφ.stage.elim

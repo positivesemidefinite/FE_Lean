@@ -4,6 +4,7 @@ public import ThreeXors.IndependentFactors.RunningTime.RootCodesAndSupports
 public import ThreeXors.PublicKeys.Obfuscation.ObfuscatorsWithPublicString
 public import ThreeXors.PublicKeys.Obfuscation.ThresholdProgram
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # From a compressing obfuscator to any number of inputs

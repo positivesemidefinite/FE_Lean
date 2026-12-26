@@ -1,6 +1,7 @@
 module
 public import ThreeXors.Background.Translation.SumsProgramsAndCircuits
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Sums, affine forms and branching programs of the working definitions

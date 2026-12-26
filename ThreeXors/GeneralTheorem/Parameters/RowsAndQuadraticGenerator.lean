@@ -9,6 +9,7 @@ public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.PublicKeys.PathHiding.PuncturingNodeKey
 public import ThreeXors.ThinTables.Windows.DimensionByCountingTerms
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The row schemes and the quadratic generators are secure

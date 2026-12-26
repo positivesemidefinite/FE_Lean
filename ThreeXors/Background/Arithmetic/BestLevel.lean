@@ -7,6 +7,7 @@ public import Foundations.Circuit.OnBits
 public import Foundations.Prob.Characters
 public import Foundations.Prob.Pairwise
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Choosing the largest level of security, up to a bound, at which a hypothesis holds. This lets one construction serve

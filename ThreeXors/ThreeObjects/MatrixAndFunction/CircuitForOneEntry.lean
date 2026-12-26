@@ -4,6 +4,7 @@ public import Foundations.Prob.HashGiven
 public import Foundations.Prob.Shared
 public import Foundations.Prob.XorLemma
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # A circuit for one entry of the lookup matrix

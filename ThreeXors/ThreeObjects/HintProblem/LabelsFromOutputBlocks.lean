@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Library
 public import ThreeXors.ThreeObjects.HintProblem.GeneralizedHintProblem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Hard hint problems from indistinguishability

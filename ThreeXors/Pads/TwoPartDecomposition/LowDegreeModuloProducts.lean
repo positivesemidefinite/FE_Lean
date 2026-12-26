@@ -2,6 +2,7 @@ module
 public import ThreeXors.Pads.Tree.MonotonicityOfPads
 public import ThreeXors.Pads.TwoPartDecomposition.DecompositionAndItsSteps
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Low degree, up to cylinder intersections

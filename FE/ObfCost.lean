@@ -2,6 +2,7 @@ module
 public import FE.Printing
 public import Shared.Complexity.PolyTime.Machine.Circuit
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Simulate the uniform obfuscator on each fixed tuple of parameters.

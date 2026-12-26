@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.EncodingOfCellProgram
 public import Foundations.PolyTime.Circuit.Sized
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Writing the circuit for one entry of an encoding

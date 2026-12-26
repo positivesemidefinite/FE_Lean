@@ -1,6 +1,7 @@
 module
 public import FE.Compact
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Gathering the remaining cryptographic and computational hypotheses.

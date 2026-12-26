@@ -1,6 +1,7 @@
 module
 public import FE.ItemLoss
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Sufficient gate counts for the extension, with fixed internal

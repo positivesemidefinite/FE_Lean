@@ -2,6 +2,7 @@ module
 public import ThreeXors.Compression.Decoding.ShortEncodingsFromTables
 public import ThreeXors.Compression.Decoding.SpanOfRandomPoints
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Most lists of points are good

@@ -3,6 +3,7 @@ public import ThreeXors.Compression.RunningTime.GridsAndAtoms
 public import ThreeXors.IndependentFactors.QuadraticGenerator.ListsOfNamedWindows
 public import ThreeXors.IndependentFactors.RunningTime.NamesOfFixedLength
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Finding a window from its name

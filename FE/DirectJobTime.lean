@@ -3,6 +3,7 @@ public import FE.DirectDescription
 public import FE.Widths
 public import FE.SharedPrint
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace CompactFE.Dynamic

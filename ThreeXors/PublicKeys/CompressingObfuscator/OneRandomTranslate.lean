@@ -1,6 +1,7 @@
 module
 public import ThreeXors.PublicKeys.CompressingObfuscator.HybridOverRows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # One sample of the obfuscator

@@ -1,6 +1,7 @@
 module
 public import Foundations.PolyTime.Program.Vector
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Affine maps and programs with several output bits, defined by cases on a computed element of a sum type. -/

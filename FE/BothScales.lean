@@ -1,6 +1,7 @@
 module
 public import FE.Parameters
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! No numerical conjecture about the general construction is required.

@@ -3,6 +3,7 @@ public import ThreeXors.ThinTables.Tables.IndistinguishabilityOnPublicSet
 public import Foundations.Circuit.Local
 public import Foundations.Prob.XorLemma
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Noise systems

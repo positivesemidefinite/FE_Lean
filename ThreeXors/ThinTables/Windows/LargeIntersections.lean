@@ -3,6 +3,7 @@ public import ThreeXors.Pads.Tree.CompatibleSegments
 public import ThreeXors.ThinTables.Windows.DimensionBound
 public import Foundations.Prob.Sample
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Random labels and columns give large intersections
@@ -132,7 +133,7 @@ theorem rare_card_meet_lt (floor : X → τ.Floor) {w T : ℕ}
     fun j _ => by
       have hm : 0 < m := Nat.zero_lt_of_lt cell
       have := cols_pos j.1
-      dsimp only; rw [← mul_pow, ← pow_mul', div_mul_div_comm, one_mul, div_pow, ← mul_div_assoc, le_div_iff₀ (by positivity)]
+      dsimp -failIfUnchanged only; rw [← mul_pow, ← pow_mul', div_mul_div_comm, one_mul, div_pow, ← mul_div_assoc, le_div_iff₀ (by positivity)]
       exact_mod_cast big j.1
   -- The good coordinates lie in the set of the term.
   refine rare.mono fun ω ⟨φ, L, hL, h, h', lt⟩ => ⟨(φ, L), by simp [*], lt_of_le_of_lt (card_le_card fun x hx => ?_) lt⟩

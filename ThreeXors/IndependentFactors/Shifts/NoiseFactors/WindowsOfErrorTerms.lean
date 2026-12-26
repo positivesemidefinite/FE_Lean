@@ -1,6 +1,7 @@
 module
 public import ThreeXors.IndependentFactors.Shifts.NoiseFactors.InclusionsForNoiseSystem
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of an unknown term

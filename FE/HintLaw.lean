@@ -1,6 +1,7 @@
 module
 public import FE.HintAffine
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The exact distribution of the hint instances. Resample all unused

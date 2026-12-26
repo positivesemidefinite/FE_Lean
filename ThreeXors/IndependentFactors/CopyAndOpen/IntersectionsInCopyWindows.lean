@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.CopyAndOpen.MergingCopiedProducts
 public import ThreeXors.IndependentFactors.CopyAndOpen.WindowsOfCopies
 public import ThreeXors.IndependentFactors.Share.ConditionsOnWindows
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # The windows of a copy are large

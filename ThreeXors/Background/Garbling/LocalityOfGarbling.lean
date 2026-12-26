@@ -2,6 +2,7 @@ module
 public import ThreeXors.Background.Garbling.PointAndPermute
 public import Foundations.Circuit.Local
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Each bit of a garbling is cheap

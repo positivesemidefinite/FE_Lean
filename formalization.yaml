@@ -2,7 +2,7 @@ version: "v0.4"
 project:
   name: "Compact functional encryption from LWE"
   description: >-
-    Theorem 4.1 derives compact functional encryption for circuits under
+    The main theorem establishes compact functional encryption for circuits under
     quantitative decisional learning with errors. A common rational exponent
     works for the selective and adaptive games. Each game has a uniform
     family with correctness, security and compactness as defined in the project.
@@ -14,10 +14,10 @@ classification:
   msc2020: ["94A60", "03B35"]
 sources:
   - title: "Functional Encryption for All Circuits from Learning with Errors"
-    id: "https://hexagonmath.org/2612.06763v1"
+    id: "https://hexagonmath.org/2612.06763"
     type: "preprint"
     relationship: "formalizes"
-    note: "Theorem 4.1 and Assumption 2.1"
+    note: "Compact functional encryption for circuits under the quantitative decisional LWE assumption"
 related_formalizations:
   - id: "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9"
     relationship: "adapts"
@@ -39,7 +39,7 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Apple silicon"
-      prompting_notes: "Formalize Theorem 4.1 with the stated LWE premise and prepare an independent statement."
+      prompting_notes: "Formalize the compact functional encryption theorem with the stated LWE premise and prepare an independent statement."
   spend_usd: "not tracked"
   notes: "The author specified the target. AI agents worked on the proof and packaging."
 fidelity:
@@ -50,11 +50,11 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "The original proof was checked for axiom dependencies. No independent human review is claimed."
+  notes: "The Lean 4.36.0-rc1 port passed local export comparison, NanoDa, Lean kernel and con-ron checks on macOS without the Linux sandbox. No independent human review is claimed."
 alignment:
   namespace: "PalomarFE"
   statements:
-    - source: "Theorem 4.1"
+    - source: "Compact functional encryption for circuits from decisional LWE (selective and adaptive security)"
       lean: "PalomarFE.theorem41"
       module: "Solution"
       status: "adapted"

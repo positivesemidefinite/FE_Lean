@@ -3,6 +3,7 @@ public import FE.Base
 public import Foundations.Math.Linear
 public import Foundations.Extra
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! An element of a finite sum of linear images of subspaces over F2 can be decomposed linearly. The linear map

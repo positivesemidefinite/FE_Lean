@@ -2,6 +2,7 @@ module
 public import FE.Dimensions
 public import Shared.Complexity.PolyTime.Binary.Nat
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! Uniform computations of both FE dimensions and of all underlying
@@ -40,8 +41,8 @@ theorem lengths (u : ℕ) (sel : Bool) :
       (fun i => Nat.clog_pos (by decide) (by omega))
   have L : PTime enc (fun i : Index => longDim u sel i) := by
     cases sel
-    · exact dimension u (d := fun i : Index => i.1+i.2+2) (by ptime) (by intro i; dsimp only; omega)
-    · exact dimension u (d := fun i : Index => i.1+2) (by ptime) (by intro i; dsimp only; omega)
+    · exact dimension u (d := fun i : Index => i.1+i.2+2) (by ptime) (by intro i; dsimp -failIfUnchanged only; omega)
+    · exact dimension u (d := fun i : Index => i.1+2) (by ptime) (by intro i; dsimp -failIfUnchanged only; omega)
   apply PTime.polyTime
   exact S.pair (L.pair ((short S).pair (((PTime.const 2).mulNat (short S)).pair (long L))))
 

@@ -5,6 +5,7 @@ public import Foundations.Circuit.ClassW
 public import Foundations.Math.Span
 public import Foundations.PolyTime.Calculus.Finset
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Listing the nodes of the tree

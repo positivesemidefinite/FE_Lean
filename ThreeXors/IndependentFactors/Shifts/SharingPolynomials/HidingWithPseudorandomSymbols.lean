@@ -3,6 +3,7 @@ public import ThreeXors.IndependentFactors.Share.ComposingWithInnerSharing
 public import ThreeXors.IndependentFactors.Shifts.RepeatedOpening.PointwiseEvaluation
 public import ThreeXors.IndependentFactors.Shifts.SharingPolynomials.SplitMasksAndSharings
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! # Symbols whose values only look uniform
